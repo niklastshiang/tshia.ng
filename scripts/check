@@ -28,6 +28,9 @@ step "2+3. No JavaScript, no external resources"
 host="$(sed -n 's/^baseURL *= *"https\?:\/\/\([^/"]*\).*/\1/p' hugo.toml)"
 python3 -I scripts/lib/check_output.py public "$host"
 
+step "4. Translations"
+python3 -I scripts/check-translations
+
 step "5. Links"
 run -v "$root:/test:ro,Z" -w /test "$HTMLTEST_IMAGE" --conf .htmltest.yml
 

@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Reports missing and outdated English translations.
+
+Usage:
+  scripts/check-translations                  check all of content/
+  scripts/check-translations --stamp FILE.en.md
+                                              record that FILE.en.md now
+                                              matches its German original
+
+Niklas writes <name>.de.md; its translation <name>.en.md sits next to it and
+carries `source_hash:` in its front matter, the SHA-256 of the German file at
+the time of translating (SPEC.md, "Übersetzung"). A translation is outdated
+when the German file no longer has that hash. Run --stamp only after the
+translation really was updated.
+"""
+
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+HASH_LINE = re.compile(r"^source_hash:\s*\"?([0-9a-f]{64})\"?\s*$", re.MULTILINE)
+FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def original_of(translation):
+    return translation.with_name(translation.name.replace(".en.md", ".de.md"))
+
+
+def recorded_hash(translation):
+    match = FRONT_MATTER.match(translation.read_text(encoding="utf-8"))
+    found = HASH_LINE.search(match.group(1)) if match else None
+    return found.group(1) if found else None
+
+
+def stamp(translation):
+    translation = Path(translation).resolve()
+    original = original_of(translation)
+    if not translation.name.endswith(".en.md") or not original.exists():
+        sys.exit(f"{translation}: not an .en.md file with a German original next to it")
+    text = translation.read_text(encoding="utf-8")
+    match = FRONT_MATTER.match(text)
+    if not match:
+        sys.exit(f"{translation}: no YAML front matter (--- ... ---)")
+    front = HASH_LINE.sub("", match.group(1)).rstrip("\n")
+    front += f'\nsource_hash: "{sha256(original)}"'
+    translation.write_text(f"---\n{front}\n---\n" + text[match.end():], encoding="utf-8")
+    print(f"stamped {translation.relative_to(ROOT)}")
+
+
+def check():
+    problems = []
+    for original in sorted(CONTENT.rglob("*.de.md")):
+        translation = original.with_name(original.name.replace(".de.md", ".en.md"))
+        name = original.relative_to(ROOT)
+        if not translation.exists():
+            problems.append(f"{name}: translation missing")
+        elif recorded_hash(translation) is None:
+            problems.append(f"{translation.relative_to(ROOT)}: no source_hash")
+        elif recorded_hash(translation) != sha256(original):
+            problems.append(f"{name}: changed since it was translated")
+    for translation in sorted(CONTENT.rglob("*.en.md")):
+        if not original_of(translation).exists():
+            problems.append(f"{translation.relative_to(ROOT)}: no German original")
+
+    for problem in problems:
+        print(problem)
+    if not problems:
+        print("All translations up to date.")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--stamp":
+        stamp(sys.argv[2])
+    elif len(sys.argv) == 1:
+        sys.exit(check())
+    else:
+        sys.exit(__doc__)

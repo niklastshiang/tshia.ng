@@ -73,7 +73,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `.github/workflows/site.yml`
   - Größe: M · Abhängig von: 2, 3
 
-- [ ] **Task 6: `scripts/check-translations`**
+- [x] **Task 6: `scripts/check-translations`**
   - Was: Für jede `*.de.md` muss eine `*.en.md` existieren, deren
     `source_hash` dem SHA-256 der deutschen Datei entspricht. Das Skript
     meldet fehlende und veraltete Übersetzungen. `scripts/check` ruft es auf.
