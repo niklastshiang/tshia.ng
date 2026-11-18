@@ -49,6 +49,8 @@ Wir nehmen **R3** in der Fassung vom 2026-11-18 (Canvas-Artboard
   Projekt hat eine orange Karte und ein „Neu!“-Abzeichen in Pixel-Schrift,
   ohne Icon. Die übrigen Projekte haben dunkle Karten. Bücher bekommen
   „Kaufen“ und „Mehr zum Buch“.
+- Die Abschnittsüberschriften „Projekte“ und „Blog“ stehen mittig
+  (Niklas' Änderung im Canvas, 2026-11-18).
 - Der Blog ist eine Liste aus dunklen, runden Zeilen mit Vorschaubild und
   Datum.
 - Der Fuß ist schlicht: Profile als Textlinks, Rechtstexte und der JS-Satz mit

@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <article class="page">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ with .Lastmod }}
+      <p class="lastmod">{{ T "last_updated" }} <time datetime="{{ .Format "2006-01-02" }}">{{ .Format (T "date_format") }}</time></p>
+    {{ end }}
+  </article>
+{{ end }}
