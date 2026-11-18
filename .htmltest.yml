@@ -1,0 +1,9 @@
+# Link and reference check for scripts/check (step 5).
+DirectoryPath: public
+# Some shops answer bots with 403 (see the old Zola config); external links
+# are checked on demand, not on every build.
+CheckExternal: false
+# Decorative images get alt="" on purpose (SPEC.md, Code Style). A missing
+# alt attribute is still an error.
+IgnoreAltEmpty: true
+OutputDir: /tmp/htmltest

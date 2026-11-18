@@ -3,13 +3,21 @@
 # Builds the site from scratch and runs every check from SPEC.md
 # ("Testing Strategy"). Exits non-zero on the first failing check.
 # Run before every commit; CI runs the same script.
+#
+# Steps 5-7 run in containers pinned by digest, so nothing is installed on
+# the system. They need podman (preinstalled on GitHub's Ubuntu runners).
 
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 
+HTMLTEST_IMAGE="docker.io/wjdp/htmltest@sha256:2215e132582bb1b918981f9920696a5ec2fbffe9a99af6be424f1b90f4bbf0ef" # v0.17.0
+VNU_IMAGE="ghcr.io/validator/validator@sha256:a7446b374135ce30eb9b6ca764b180c48abe7bf74dd45b7f12f79874c276676b" # latest of 2026-11-17
+PA11Y_IMAGE="ghcr.io/puppeteer/puppeteer@sha256:295736410101eefe149e2cf39c54837072d7edb39b9edc4f491b99986b4702e4" # 25.18.1, matches tools/pa11y
+
 step() { printf '\n== %s\n' "$1"; }
+run() { podman run --rm --network none "$@"; }
 
 step "1. Build without warnings"
 rm -rf public
@@ -19,5 +27,38 @@ scripts/hugo build --gc --minify \
 step "2+3. No JavaScript, no external resources"
 host="$(sed -n 's/^baseURL *= *"https\?:\/\/\([^/"]*\).*/\1/p' hugo.toml)"
 python3 -I scripts/lib/check_output.py public "$host"
+
+step "5. Links"
+run -v "$root:/test:ro,Z" -w /test "$HTMLTEST_IMAGE" --conf .htmltest.yml
+
+step "6. Valid HTML and CSS"
+status=0
+out="$(run -v "$root/public:/site:ro,Z" "$VNU_IMAGE" \
+  vnu --skip-non-html --also-check-css --errors-only /site 2>&1)" || status=$?
+# The JVM prints a notice about JAVA_TOOL_OPTIONS on every start; hide it.
+grep -v '^Picked up JAVA_TOOL_OPTIONS' <<<"$out" || true
+(( status == 0 )) || exit "$status"
+
+step "7. Accessibility"
+if [[ ! -d tools/pa11y/node_modules ]]; then
+  podman run --rm --user root -e PUPPETEER_SKIP_DOWNLOAD=1 \
+    -v "$root/tools/pa11y:/work:Z" -w /work "$PA11Y_IMAGE" \
+    npm ci --no-audit --no-fund --ignore-scripts
+fi
+# Every real page; Hugo's alias pages only redirect and have no content.
+mapfile -t pages < <(cd public && grep -rL 'http-equiv=refresh' --include='*.html' . \
+  | sed 's|^\./||; s|index\.html$||' | sort)
+config="$(mktemp)"
+trap 'rm -f "$config"' EXIT
+for scheme in light dark; do
+  printf -- '-- %s\n' "$scheme"
+  python3 -I scripts/lib/pa11y_config.py .pa11yci.json "$scheme" "${pages[@]}" > "$config"
+  run --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+    -v "$root/public:/site:ro,Z" -v "$root/tools/pa11y:/work:ro,Z" \
+    -v "$config:/pa11yci.json:ro,Z" -w /work "$PA11Y_IMAGE" \
+    sh -c 'python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+           sleep 1
+           node_modules/.bin/pa11y-ci --config /pa11yci.json'
+done
 
 printf '\nAll checks passed.\n'

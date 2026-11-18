@@ -62,7 +62,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `i18n/de.yaml`, `i18n/en.yaml`, `assets/css/base.css`
   - Größe: M · Abhängig von: 1
 
-- [ ] **Task 5: Container-Prüfungen für Links, HTML und Barrierefreiheit**
+- [x] **Task 5: Container-Prüfungen für Links, HTML und Barrierefreiheit**
   - Was: `scripts/check` startet `htmltest`, `vnu` und `pa11y-ci` (axe) als
     gepinnte Container: podman lokal, docker in CI.
   - Fertig, wenn: alle drei auf dem aktuellen Stand grün sind und ein toter
