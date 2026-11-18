@@ -48,7 +48,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 
 ## Phase 2: Gerüst und Design-Entscheidung
 
-- [ ] **Task 4: Seitenrahmen mit Head, Navigation, Sprachumschalter und Footer**
+- [x] **Task 4: Seitenrahmen mit Head, Navigation, Sprachumschalter und Footer**
   - Was: Partials für `head` (Title, Description, Canonical, `hreflang` +
     `x-default`, OG/Twitter), `header` mit Navigation, Sprachumschalter auf die
     übersetzte Seite, `footer` mit Profilen (Signal, Telegram, Codeberg,

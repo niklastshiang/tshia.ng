@@ -1,0 +1,15 @@
+{{- /* Links to this page in every other language. Where a translation is
+       missing, falls back to that language's home page, so the switch
+       never disappears. check-translations keeps this rare. */ -}}
+<nav class="language-switch" aria-label="{{ T "language_switch" }}">
+  <ul>
+    {{- range hugo.Sites }}
+    {{- if ne .Language.Lang site.Language.Lang }}
+    {{- $lang := .Language.Lang }}
+    {{- $target := .Home.RelPermalink }}
+    {{- range $.Translations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+    <li><a href="{{ $target }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</nav>

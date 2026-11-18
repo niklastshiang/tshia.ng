@@ -14,10 +14,29 @@ enableRobotsTXT = true
     weight = 1
     locale = "de-DE"
     label = "Deutsch"
+    [languages.de.params]
+      description = "Niklas Tshiang Tshiananga schreibt Bücher und baut Apps. Hier gibt's alles davon."
   [languages.en]
     weight = 2
     locale = "en-US"
     label = "English"
+    [languages.en.params]
+      description = "Niklas Tshiang Tshiananga writes books and builds apps. This is where all of it lives."
 
 [params]
   author = "Niklas Tshiang Tshiananga"
+
+  # Footer and JSON-LD sameAs, in this order (SPEC.md, "Inhalte für V1").
+  # An entry without url is left out.
+  [[params.profiles]]
+    name = "Signal"
+    url = ""
+  [[params.profiles]]
+    name = "Telegram"
+    url = "https://t.me/niklastshiang"
+  [[params.profiles]]
+    name = "Codeberg"
+    url = "https://codeberg.org/niklastshiang"
+  [[params.profiles]]
+    name = "GitHub"
+    url = "https://github.com/niklastshiang"
