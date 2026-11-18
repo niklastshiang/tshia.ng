@@ -46,7 +46,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   (R3 = `KachelnOben.dc.html`, Runde 10). Erreichbar von überall mit Niklas'
   claude.ai-Konto.
 - **Fotos vom Shooting:** `~/Bilder/Fotoshooting (2026-04-11)` auf Niklas'
-  Laptop, nicht im Repo. Startfoto ist `LM108918`. Niklas darf die Fotos ohne
+  Laptop, nicht im Repo. Das Startfoto `LM108918` liegt als `content/hero.jpg`
+  im Repo (3200 px, ohne Metadaten), es ist eine Page Resource der Startseite. Niklas darf die Fotos ohne
   Namensnennung nutzen.
 - **Altes Zola-Repo** (Quelle der Inhalte): `~/Projekte/Website/zola/testing`.
   Alles Nötige ist schon übernommen, nur das Buch-Cover
