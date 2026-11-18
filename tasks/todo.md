@@ -31,7 +31,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `scripts/check`
   - Größe: S · Abhängig von: 1
 
-- [ ] **Task 3: GitHub Actions mit Check und deaktiviertem Deploy**
+- [x] **Task 3: GitHub Actions mit Check und deaktiviertem Deploy**
   - Was: Workflow `site.yml` führt `scripts/check` bei jedem Push und PR aus.
     Der Job `deploy` (rsync über SSH, Ziel aus Secrets) läuft nur auf `main` und
     nur, wenn die Variable `DEPLOY_ENABLED` gesetzt ist.
