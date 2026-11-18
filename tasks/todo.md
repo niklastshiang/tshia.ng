@@ -7,7 +7,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 
 ## Phase 1: Fundament
 
-- [ ] **Task 1: Gepinnter Hugo-Build mit zweisprachigem Grundgerüst**
+- [x] **Task 1: Gepinnter Hugo-Build mit zweisprachigem Grundgerüst**
   - Was: `scripts/hugo` lädt Hugo 0.170.1 nach `.bin/`, prüft die SHA-256 und
     ruft es auf. `hugo.toml` legt DE unter `/` und EN unter `/en/` an. Es gibt
     ein minimales `baseof`/`home`, das auf beiden Startseiten den Titel zeigt.

@@ -1,0 +1,23 @@
+baseURL = "https://tshia.ng/"
+title = "Niklas Tshiang Tshiananga"
+
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+
+# No taxonomies in V1 (SPEC.md, Out of Scope).
+disableKinds = ["taxonomy", "term"]
+
+enableRobotsTXT = true
+
+[languages]
+  [languages.de]
+    weight = 1
+    locale = "de-DE"
+    label = "Deutsch"
+  [languages.en]
+    weight = 2
+    locale = "en-US"
+    label = "English"
+
+[params]
+  author = "Niklas Tshiang Tshiananga"

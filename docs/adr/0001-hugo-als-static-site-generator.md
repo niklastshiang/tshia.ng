@@ -62,8 +62,10 @@ angehoben.
   Rolle, weil er nur Markdown schreibt.
 - Die Inhalte aus `Website/zola/testing/content` werden übernommen. Zola-eigenes
   Front Matter (`[extra]`, Shortcodes) wird dabei umgeschrieben.
-- Ob die Standard- oder die Extended-Variante von Hugo nötig ist, hängt von der
-  Bildverarbeitung ab und wird beim Aufsetzen festgelegt.
+- Gepinnt ist Hugo 0.170.1 in der Standardvariante (`scripts/hugo`). Seit
+  dieser Version sind Standard und Extended identisch (gleiche Prüfsumme im
+  Release). Getestet am 2026-11-18: WebP, AVIF und Nearest-Neighbor-Skalierung
+  funktionieren.
 - Die alten Hugo-Projekte unter `Website/hugo/` (2020) haben mit dieser Seite
   nichts zu tun und bleiben unangetastet.
 
