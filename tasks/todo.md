@@ -42,8 +42,8 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Größe: S · Abhängig von: 2
 
 ### Checkpoint A
-- [ ] Frischer Klon baut ohne lokale Installation
-- [ ] CI ist grün
+- [x] Frischer Klon baut ohne lokale Installation
+- [x] CI ist grün
 - [ ] Kurze Rückmeldung an Niklas
 
 ## Phase 2: Gerüst und Design-Entscheidung
