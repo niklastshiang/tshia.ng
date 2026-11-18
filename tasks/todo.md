@@ -84,7 +84,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `content/_index.en.md`
   - Größe: S · Abhängig von: 2
 
-- [ ] **Task 7: Design-Entwurf zur Entscheidung**
+- [x] **Task 7: Design-Entwurf zur Entscheidung**
   - Was: zwei bis drei klar unterschiedliche Richtungen für „positive
     Aggressivität mit Pixel-Akzent“, als Mockup von Startseite und
     Projektkarte. Jede Richtung umfasst Farben (hell/dunkel), Schriften (mit
