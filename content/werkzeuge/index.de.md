@@ -1,6 +1,9 @@
 ---
 title: "Meine Werkzeuge"
 lastmod: 2026-03-04
+menus:
+  footer:
+    weight: 5
 ---
 
 *Ideen? Verbesserungen? Dummes Gefasel?! [Schreib mir](https://t.me/niklastshiang), um deine Ratschläge loszuwerden.*

@@ -39,6 +39,14 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 5. **Pixel-Art** steht nur noch in Pixelify Sans für Status, Datum und „Neu!“.
    Pixel-Avatar und Pixel-Icons entfallen.
 
+6. **Blogposts mit Teaser.** Jeder Post zeigt in Listen unter dem Titel einen
+   Teaser aus `description` im Front Matter, ersatzweise `.Summary`.
+7. **Tags in V1** (bisher „Out of Scope“ in SPEC.md). Front-Matter-Feld
+   `tags`. Jeder Post zeigt seine Tags als Links, und jeder Tag hat eine eigene
+   Seite pro Sprache (`/tags/<tag>/`, `/en/tags/<tag>/`) mit den Posts dieses
+   Tags. Es gibt keinen eigenen RSS-Feed pro Tag, der Blog-Feed reicht. Tags
+   werden nicht übersetzt, sie sind kurze Schlagwörter in Kleinbuchstaben.
+
 ## Success Criteria
 
 - Alle Kontraste aus ADR 0002 erfüllen WCAG 2.2 AA. pa11y prüft sie, ein
@@ -50,6 +58,8 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 - Lighthouse mobil Performance 100 bleibt Ziel. LCP ist das Foto, es wird mit
   `fetchpriority="high"` geladen und hat feste Maße (kein Layout Shift).
 - Bei zwei `highlight`-Projekten schlägt `scripts/check` fehl.
+- Jeder Post in der Blog-Liste zeigt Datum, Titel, Teaser und Tags. Jede
+  Tag-Seite existiert in beiden Sprachen und verlinkt nur Posts ihrer Sprache.
 - Nichts aus der alten Spec geht verloren außer dem hellen Schema.
 
 ## Boundaries

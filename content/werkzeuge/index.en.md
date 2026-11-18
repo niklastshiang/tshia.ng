@@ -2,7 +2,11 @@
 title: "My tools"
 slug: tools
 lastmod: 2026-03-04
-source_hash: "c5400bf5d145a7deb732b7cf992a1bbf7e9ae571eee4709112fc5c5aa3347f23"
+
+menus:
+  footer:
+    weight: 5
+source_hash: "46e144b76d2ff0539b627bd10813c0d2ced6770260845af72acf15642e5deff1"
 ---
 
 *Ideas? Improvements? Utter drivel?! [Write to me](https://t.me/niklastshiang) and unload your advice.*
