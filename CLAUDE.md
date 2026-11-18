@@ -1,0 +1,15 @@
+# tshia.ng
+
+Niklas' persönliche Website. Hugo (gepinnt über `scripts/hugo`), DE/EN, ohne JavaScript.
+
+**Zuerst lesen:** `tasks/STATUS.md` (aktueller Stand, offene Fragen), dann `tasks/todo.md`.
+Grundlagen: `docs/intent/website.md`, `SPEC.md` (+ `SPEC-design-r3.md`), `docs/adr/`.
+
+## Regeln
+
+- Mit Niklas auf Deutsch sprechen.
+- Niklas schreibt alle Texte der Seite selbst. Claude schreibt nur Rechtstexte und
+  englische Übersetzungen seiner Texte, sonst Platzhalter wie `[DEIN TEXT]`.
+- Übersetzungen nach dem Schreiben stempeln: `scripts/check-translations --stamp <datei>.en.md`.
+- `scripts/check` muss vor jedem Commit grün sein (braucht podman).
+- Commit-Nachrichten auf Deutsch.
