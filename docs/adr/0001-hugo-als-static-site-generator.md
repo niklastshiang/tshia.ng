@@ -62,7 +62,7 @@ angehoben.
   Rolle, weil er nur Markdown schreibt.
 - Die Inhalte aus `Website/zola/testing/content` werden übernommen. Zola-eigenes
   Front Matter (`[extra]`, Shortcodes) wird dabei umgeschrieben.
-- Gepinnt ist Hugo 0.170.1 in der Standardvariante (`scripts/hugo`). Seit
+- Gepinnt ist Hugo 0.170.1 in der Standardvariante (`scripts/hugo`). In
   dieser Version sind Standard und Extended identisch (gleiche Prüfsumme im
   Release). Getestet am 2026-11-18: WebP, AVIF und Nearest-Neighbor-Skalierung
   funktionieren.

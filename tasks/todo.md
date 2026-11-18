@@ -21,7 +21,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `layouts/home.html`, `content/_index.de.md`, `content/_index.en.md`
   - Größe: M · Abhängig von: –
 
-- [ ] **Task 2: `scripts/check` mit den Prüfungen 1 bis 3**
+- [x] **Task 2: `scripts/check` mit den Prüfungen 1 bis 3**
   - Was: baut mit `--panicOnWarning --printI18nWarnings --printPathWarnings`.
     Danach prüft es `public/` auf `<script` (außer `ld+json`), `.js`-Dateien,
     `on*=`-Attribute und externe Ressourcen-URLs.
