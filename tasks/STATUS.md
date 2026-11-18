@@ -36,6 +36,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Werkzeuge-Seite). Das Bild-Partial mit `srcset` kommt in Task 9.
 - Die Kopfnavigation und das Layout sind noch das Basis-CSS. Das Design R3
   wird in Phase 4 umgesetzt (Tasks 13–15).
+- `content/hero.jpg` landet bisher unverarbeitet (1 MB) auch in `public/`. In
+  Task 12 bekommt die Startseite `build: publishResources: false`, damit nur die
+  verkleinerten Varianten ausgeliefert werden.
 - Signal-Link fehlt (`params.profiles` in `hugo.toml`).
 - Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`
   wäre schöner.
