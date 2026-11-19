@@ -289,7 +289,7 @@ einem Blogpost, mobil.
 
 - **Projekte:** Stickler (App), Menschen halten für Anfänger (Buch, Text folgt).
 - **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Signal, Telegram,
-  Codeberg, GitHub.
+  GitHub. (Codeberg entfällt, 2026-11-19.)
 
 ## Open Questions
 

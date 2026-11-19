@@ -102,7 +102,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 
 ## Phase 3: Inhalte
 
-- [ ] **Task 8: Einfache Seiten übernehmen und übersetzen (Werkzeuge zuerst)**
+- [x] **Task 8: Einfache Seiten übernehmen und übersetzen (Werkzeuge zuerst)**
   - Was: Template für Einzelseiten. Werkzeuge, Jetzt, Impressum und
     Datenschutz werden aus dem Zola-Repo übernommen und ins Englische
     übersetzt (Rechtstexte mit Hinweis auf die verbindliche deutsche Fassung).

@@ -1,11 +1,13 @@
 # Spec Delta: Design R3
 
-Status: proposed
+Status: accepted (2026-11-19, Niklas), mit Hell und Dunkel statt „nur dunkel“
 
 ## Objective
 
 Überträgt die Designentscheidung aus
-[ADR 0002](docs/adr/0002-design-r3.md) in die Spec. Die Seite wird dunkel,
+[ADR 0002](docs/adr/0002-design-r3.md) und
+[ADR 0003](docs/adr/0003-hell-und-dunkel.md) in die Spec. Die Seite ist
+dunkel, bekommt ein gleichwertiges helles Schema,
 beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 
 ## Current Behavior
@@ -23,8 +25,10 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 
 ## New Behavior
 
-1. **Nur dunkel.** Es gibt genau ein Farbschema, die Werte stehen in ADR 0002.
-   `color-scheme: dark`. Kein helles Schema, kein `prefers-color-scheme`.
+1. **Hell und Dunkel.** Dunkel ist das Leitschema (Werte in ADR 0002), dazu
+   kommt ein gleichwertiges helles Schema (Werte in ADR 0003). Die Seite folgt
+   `prefers-color-scheme`, `color-scheme: light dark`. Ohne Angabe des Systems
+   ist sie dunkel. Es gibt keinen Umschalter (wie bisher in SPEC.md).
 2. **Startseite beginnt mit einem Vollbild-Foto** (`params.hero` in
    `content/_index.*.md`, Bild als Page Resource). Name und Sprunglinks liegen
    auf dem Foto an einer im Front Matter festgelegten Stelle
@@ -49,8 +53,8 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 
 ## Success Criteria
 
-- Alle Kontraste aus ADR 0002 erfüllen WCAG 2.2 AA. pa11y prüft sie, ein
-  einziger Durchlauf genügt.
+- Alle Kontraste aus ADR 0002 und ADR 0003 erfüllen WCAG 2.2 AA. pa11y prüft
+  beide Schemata.
 - Größenbudget Startseite: **ohne Foto unter 200 KB**. Das Foto wird über
   `srcset` in Breiten von 640 bis 2400 px als WebP ausgeliefert, die größte
   Stufe hat **höchstens 250 KB**. Auf dem Handy werden insgesamt höchstens
@@ -60,7 +64,7 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 - Bei zwei `highlight`-Projekten schlägt `scripts/check` fehl.
 - Jeder Post in der Blog-Liste zeigt Datum, Titel, Teaser und Tags. Jede
   Tag-Seite existiert in beiden Sprachen und verlinkt nur Posts ihrer Sprache.
-- Nichts aus der alten Spec geht verloren außer dem hellen Schema.
+- Nichts aus der alten Spec geht verloren.
 
 ## Boundaries
 

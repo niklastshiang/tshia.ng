@@ -6,7 +6,7 @@ lastmod: 2026-03-04
 menus:
   footer:
     weight: 5
-source_hash: "46e144b76d2ff0539b627bd10813c0d2ced6770260845af72acf15642e5deff1"
+source_hash: "d93a47a8cac8a9686559b3b570d73d5bd1d9603daae4a04059cce061ac4067de"
 ---
 
 *Ideas? Improvements? Utter drivel?! [Write to me](https://t.me/niklastshiang) and unload your advice.*
@@ -28,7 +28,7 @@ Ta-daaa, here's the result.
 
 ## The code
 
-- [Fedora](https://fedoraproject.org/workstation/) is the OS on my mobile computer (after distro-hopping more times than I can count), because it's stable, bleeding-edge enough, and I like [GNOME](https://www.gnome.org)
+- [Project Bluefin](https://projectbluefin.io) is the OS on my mobile computer (after distro-hopping more times than I can count), because it's stable, bleeding-edge enough, and I like [GNOME](https://www.gnome.org)
 - [Bazzite](https://bazzite.gg/) on the Steam Deck, because modding is fun
 - [GrapheneOS](https://grapheneos.org/) on my smartphone
 - [Firefox](https://www.firefox.com/) and [Brave](https://brave.com/download/) (on mobile and desktop) for venturing into the depths of the internet
@@ -40,8 +40,8 @@ Ta-daaa, here's the result.
 ## The daemons
 
 - [Mailbox](https://mailbox.org) for my email
-- [Duckquill theme](https://duckquill.daudix.one/) for my website
-- [Codeberg](https://codeberg.org) to host my code
+- My own theme for my website
+- [GitHub](https://github.com/niklastshiang) to host my code
 
 ## The web
 

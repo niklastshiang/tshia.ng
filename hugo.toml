@@ -35,8 +35,5 @@ enableRobotsTXT = true
     name = "Telegram"
     url = "https://t.me/niklastshiang"
   [[params.profiles]]
-    name = "Codeberg"
-    url = "https://codeberg.org/niklastshiang"
-  [[params.profiles]]
     name = "GitHub"
     url = "https://github.com/niklastshiang"

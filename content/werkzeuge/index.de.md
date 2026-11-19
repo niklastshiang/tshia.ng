@@ -25,7 +25,7 @@ Taaada, das ist das Ergebnis.
 
 ## Der Code
 
-- [Fedora](https://fedoraproject.org/workstation/) ist das Betriebssystem auf meinem mobilen Computer (nach zigfachem Distrohopping), weil stabil, bleeding edge genug und ich mag [GNOME](https://www.gnome.org)
+- [Project Bluefin](https://projectbluefin.io) ist das Betriebssystem auf meinem mobilen Computer (nach zigfachem Distrohopping), weil stabil, bleeding edge genug und ich mag [GNOME](https://www.gnome.org)
 - [Bazzite](https://bazzite.gg/) auf dem Steam Deck, weil Modding Spaß macht
 - [GrapheneOS](https://grapheneos.org/) für mein Smartphone
 - [Firefox](https://www.firefox.com/) und [Brave](https://brave.com/download/) (mobil wie auch am Desktop), um mich in die Weiten des Internets zu wagen
@@ -37,8 +37,8 @@ Taaada, das ist das Ergebnis.
 ## Die Daemons
 
 - [Mailbox](https://mailbox.org) für meine Mails
-- [Duckquill Theme](https://duckquill.daudix.one/) für meine Website
-- [Codeberg](https://codeberg.org), um meinen Code zu hosten
+- Mein eigenes Theme für meine Website
+- [GitHub](https://github.com/niklastshiang), um meinen Code zu hosten
 
 ## Das Netz
 

@@ -44,7 +44,12 @@ grep -v '^Picked up JAVA_TOOL_OPTIONS' <<<"$out" || true
 
 step "7. Accessibility"
 if [[ ! -d tools/pa11y/node_modules ]]; then
-  podman run --rm --user root -e PUPPETEER_SKIP_DOWNLOAD=1 \
+  # Behind a TLS-inspecting proxy npm needs the host's CA bundle.
+  ca=()
+  if [[ -n "${NODE_EXTRA_CA_CERTS:-}" && -f "$NODE_EXTRA_CA_CERTS" ]]; then
+    ca=(-v "$NODE_EXTRA_CA_CERTS:/host-ca.crt:ro,Z" -e NODE_EXTRA_CA_CERTS=/host-ca.crt)
+  fi
+  podman run --rm --user root -e PUPPETEER_SKIP_DOWNLOAD=1 "${ca[@]}" \
     -v "$root/tools/pa11y:/work:Z" -w /work "$PA11Y_IMAGE" \
     npm ci --no-audit --no-fund --ignore-scripts
 fi

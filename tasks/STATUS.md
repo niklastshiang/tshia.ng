@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-11-18, Ende der ersten Session.
+Zuletzt aktualisiert: 2026-11-19, zweite Session.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -9,23 +9,16 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - **Phase 1 und 2 fertig:** Tasks 1–7. Gepinnter Hugo-Build, `scripts/check`
   mit sieben Prüfungen, CI auf GitHub. Design entschieden: R3,
   [ADR 0002](../docs/adr/0002-design-r3.md).
-- **Phase 3 läuft:** Task 8 (einfache Seiten) ist gebaut und wartet auf
-  Niklas' Abnahme.
-- **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** Status
-  „proposed“, wartet auf Freigabe. Sie bringt nur dunkel, `highlight` für das
-  „Neu!“-Projekt, Teaser und Tags im Blog und neue Größenziele.
+- **Phase 3 läuft:** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
+  Als Nächstes kommt Task 9 (Projekte).
+- **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
+  (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
+  [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
+  eingearbeitet werden.
 
 ## Offene Fragen an Niklas
 
-1. **Werkzeuge-Seite auf Englisch** (`content/werkzeuge/index.en.md`): Passt
-   der Ton? Erst danach gilt Task 8 als abgenommen.
-2. **Werkzeuge-Seite auf Deutsch:** Die Zeilen „Duckquill Theme für meine
-   Website“ und „Codeberg, um meinen Code zu hosten“ sind veraltet. Ändert
-   Niklas sie selbst?
-3. **Datenschutz:** Den Satz zu Signal und Telegram unter „Wenn du mir
-   schreibst“ hat Claude formuliert. Niklas soll ihn gegenlesen.
-4. **`SPEC-design-r3.md`** freigeben, danach in `SPEC.md` einarbeiten.
-5. **Für Task 9 (Projekte)** fehlen der Einzeiler und die Beschreibung zu
+1. **Für Task 9 (Projekte)** fehlen der Einzeiler und die Beschreibung zu
    Stickler.
 
 ## Bekannte Platzhalter und Lücken
@@ -39,7 +32,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - `content/hero.jpg` landet bisher unverarbeitet (1 MB) auch in `public/`. In
   Task 12 bekommt die Startseite `build: publishResources: false`, damit nur die
   verkleinerten Varianten ausgeliefert werden.
-- Signal-Link fehlt (`params.profiles` in `hugo.toml`).
+- Signal-Link fehlt (`params.profiles` in `hugo.toml`). Codeberg ist seit
+  2026-11-19 nicht mehr unter den Profilen.
 - Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`
   wäre schöner.
 
