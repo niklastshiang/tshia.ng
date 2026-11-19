@@ -10,8 +10,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   mit sieben Prüfungen, CI auf GitHub. Design entschieden: R3,
   [ADR 0002](../docs/adr/0002-design-r3.md).
 - **Phase 3 läuft:** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
-  Task 9 (Projekte, Stickler, Bild-Partial) ist gebaut und wartet auf
-  Niklas' Abnahme.
+  Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
+  Als Nächstes kommt Task 10 (Buch).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
   (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
   [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
@@ -19,10 +19,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 ## Offene Fragen an Niklas
 
-1. **Task 9 abnehmen:** `/projekte/` und `/projekte/stickler/` ansehen.
-   Bei Stickler ist ausnahmsweise Englisch das Original (Niklas' Text aus dem
-   Repo), die deutsche Fassung hat Claude übersetzt. Niklas soll sie
-   gegenlesen.
+1. **Für Task 10 (Buch):** Welches Cover? Das Zola-Repo mit
+   `content/book/cover.webp` ist hier nicht erreichbar. Im Repo
+   `menschen-halten` liegt `cover/cover_1.jpg`, ein mit Gemini erzeugter
+   Entwurf im Stil des Lustigen Taschenbuchs.
 
 ## Bekannte Platzhalter und Lücken
 

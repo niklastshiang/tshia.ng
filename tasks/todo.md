@@ -114,7 +114,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `layouts/page.html`, `content/{werkzeuge,jetzt,impressum,datenschutz}/index.{de,en}.md`
   - Größe: M · Abhängig von: 4, 6
 
-- [ ] **Task 9: Projekte: Übersicht, Projektseite, Bild-Partial, Stickler**
+- [x] **Task 9: Projekte: Übersicht, Projektseite, Bild-Partial, Stickler**
   - Was: Templates für `/projekte/`, gruppiert nach `kind` und sortiert nach
     `weight`, und für die Projektseite. Dazu das Partial `image` (WebP,
     `srcset`, Breite und Höhe, Nearest-Neighbor für Pixel-Grafiken) und das
@@ -128,7 +128,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `layouts/_partials/project-card.html`, `image.html`,
     `content/projekte/stickler/index.{de,en}.md`
   - Größe: M · Abhängig von: 4 · Braucht von Niklas: Stickler-Texte, Links, Icon
-  - Stand 2026-11-19: gebaut, wartet auf Niklas' Abnahme. Dazu kamen
+  - Abgenommen 2026-11-19. Dazu kamen
     `_partials/projects.html` (Reihenfolge, Abbruch bei zwei `highlight`) und
     `project-meta.html`.
 
