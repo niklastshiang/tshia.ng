@@ -250,8 +250,9 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `scripts/lighthouse` (Lighthouse 13.6.0 im Container): 4×100 auf Start,
     Projekte und einem Testpost. Dabei gefunden und behoben: Favicon fehlte
     (vorläufiges „N“ auf Orange), Vorschaubild fehlte auf den meisten Seiten
-    (jetzt Startfoto als Rückfall, JPEG). Offen in SPEC.md: Tastaturbedienung
-    von Hand prüfen, alte URLs leiten erst mit dem Server weiter.
+    (jetzt Startfoto als Rückfall, JPEG). Tastaturbedienung hat Niklas von
+    Hand geprüft (2026-11-19). Offen in SPEC.md: alte URLs leiten erst mit
+    dem Server weiter.
 
 - [x] **Task 17: Sicherheit im Repo nach SPEC.md, „Sicherheit“**
   - Was: Actions auf Commit-SHAs pinnen, minimale `permissions`, Dependabot

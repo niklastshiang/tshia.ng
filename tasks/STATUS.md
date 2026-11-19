@@ -43,13 +43,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 ## Bekannte Platzhalter und Lücken
 
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist ein
-  vorläufiges „N“ auf Orange von Claude, damit Browser kein 404 bekommen.
-  Niklas entscheidet, ob es bleibt.
+  Platzhalter: ein „N“ auf Orange von Claude, damit Browser kein 404
+  bekommen. Für Niklas als Platzhalter in Ordnung (2026-11-19), ein
+  endgültiges Icon steht aus.
 - `security.txt` läuft am 2027-11-01 ab. `scripts/check` wird ab Anfang
   Oktober 2027 rot, dann das Datum in `static/.well-known/security.txt` um
   ein Jahr verschieben.
-- Tastaturbedienung mit sichtbarem Fokus ist nicht von Hand geprüft
-  (Erfolgskriterium in SPEC.md, noch offen).
 
 - Datenschutz: Der Hosting-Abschnitt ist ein Platzhalter, bis der eigene
   Server steht. Die Server-Spec ist ein eigenes Projekt.

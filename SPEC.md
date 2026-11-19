@@ -296,8 +296,9 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
       (`sameAs`). Der Rich-Results-Test steht aus, bis die Seite online ist.
 - [x] `sitemap.xml` mit beiden Sprachen, `robots.txt`, RSS-Feed für das Blog je
       Sprache.
-- [ ] Kontraste erfüllen WCAG 2.2 AA in Hell und Dunkel. Alles ist per Tastatur
+- [x] Kontraste erfüllen WCAG 2.2 AA in Hell und Dunkel. Alles ist per Tastatur
       bedienbar, mit sichtbarem Fokus.
+      Tastatur von Niklas von Hand geprüft (2026-11-19).
 - [x] Jede Seite hat einen Sprachumschalter, der auf die *übersetzte Seite*
       führt, nicht auf die Startseite.
 - [x] Ein neues Projekt oder ein neuer Blogpost entsteht durch Anlegen von
