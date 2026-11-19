@@ -1,3 +1,25 @@
 ---
 title: "Aloha!"
+image: hero.jpg
+hero: hero.jpg
+hero_alt: "Niklas lehnt an einer Wand aus orangen Kacheln in einem dunklen Tunnel"
+hero_text: right-bottom
+# Only the resized variants of the photo go to public/, not the 3200 px original.
+build:
+  publishResources: false
 ---
+
+## Aloha! 🏝️
+
+Ich bin Niklas und ich schreibe gerne.
+
+Herzlichen Glückwunsch, du hast meine Webseite gefunden!
+Als Belohnung bekommst du einen Cookie 🍪 \#wortspiel
+
+## Ich in Emojis
+
+💡🏋️✍️🍔🧑‍🔬💭📖🚀
+
+## Bunbu Ryōdō
+
+(auf japanisch 文武両道) ist der gemeinsame Weg von Pinsel und Schwert. Während Krieger sich mit Katanas den Weg ins Herz ihres Gegenübers bahnen, nutze ich hingegen diese [Werkzeuge]({{< relref "/werkzeuge" >}}).

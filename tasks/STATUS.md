@@ -12,8 +12,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - **Phase 3 läuft:** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
   Task 10 (Buch) ist als Platzhalter angelegt. Task 11 (Blog mit Teaser,
-  Tags, RSS und Kaomojis) ist abgenommen. Als Nächstes kommt Task 12
-  (Startseite, 404, Metadaten).
+  Tags, RSS und Kaomojis) ist abgenommen. Task 12 (Startseite, 404,
+  Metadaten) ist gebaut und wartet auf Niklas' Abnahme.
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
   (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
   [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
@@ -24,6 +24,11 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 1. **Buchseite:** Text (`[DEIN TEXT]`), Cover und Links fehlen noch. Das
    Buch-Repo liegt aktiv auf Codeberg, der GitHub-Spiegel
    `niklastshiang/menschen-halten` ist veraltet (Stand 2026-09-22).
+
+2. **Startseite abnehmen:** Aus dem Aloha-Text sind Begrüßung, „Ich in
+   Emojis“ und „Bunbu Ryōdō“ übernommen. „Mein neuestes Buch“ und „Was bei
+   mir abgeht“ fallen weg, weil Projekt-Karten und der Jetzt-Link das
+   übernehmen. Alt-Text des Fotos und die 404-Texte sind von Claude.
 
 ## Bekannte Platzhalter und Lücken
 
@@ -36,9 +41,6 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   verlinkt trotzdem darauf.
 - Die Kopfnavigation und das Layout sind noch das Basis-CSS. Das Design R3
   wird in Phase 4 umgesetzt (Tasks 13–15).
-- `content/hero.jpg` landet bisher unverarbeitet (1 MB) auch in `public/`. In
-  Task 12 bekommt die Startseite `build: publishResources: false`, damit nur die
-  verkleinerten Varianten ausgeliefert werden.
 - Signal-Link fehlt (`params.profiles` in `hugo.toml`). Codeberg ist seit
   2026-11-19 nicht mehr unter den Profilen.
 - Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`

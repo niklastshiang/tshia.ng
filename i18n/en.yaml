@@ -27,3 +27,11 @@ reading_time:
   other: "{{ .Count }} minute read"
 tags: Tags
 no_posts: Nothing here yet.
+hero_projects: Projects ↓
+hero_blog: Blog ↓
+all_projects: All projects
+blog_title: Blog
+to_blog: To the blog
+not_found_title: "404: Page not found"
+not_found_text: This page doesn't exist (anymore).
+back_home: Back to the home page

@@ -176,6 +176,11 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `layouts/_partials/jsonld.html`, `content/_index.{de,en}.md`,
     `layouts/robots.txt`
   - Größe: M · Abhängig von: 9, 11
+  - Stand 2026-11-19: gebaut, wartet auf Niklas' Abnahme. Statt Platzhalter
+    gibt es schon das echte Startfoto (srcset bis 2400 px, größte Stufe
+    114 KB). Kurzvorstellung aus dem Aloha-Text; „Mein neuestes Buch“ und
+    „Was bei mir abgeht“ ersetzen die Projekt-Karten und der Jetzt-Link im
+    Foto. Der Rich-Results-Test steht noch aus (braucht die Seite online).
 
 ### Checkpoint C
 - [ ] Alle Seiten aus der Spec existieren in beiden Sprachen

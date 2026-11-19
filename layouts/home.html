@@ -1,4 +1,46 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  {{- /* First screen: full-bleed photo with the name and jump links
+         (SPEC-design-r3.md, 2). The text position comes from hero_text. */}}
+  <section class="hero hero--{{ .Params.hero_text | default "right-bottom" }}">
+    {{- with .Params.hero }}{{ with $.Resources.GetMatch . }}
+    {{ partial "image.html" (dict "img" . "alt" ($.Params.hero_alt | default "") "sizes" "100vw" "class" "hero__photo" "priority" true) }}
+    {{- end }}{{ end }}
+    <div class="hero__text">
+      <h1 class="hero__name">
+        {{- range $i, $word := split site.Title " " }}{{ if $i }} {{ end }}<span>{{ $word }}</span>{{ end -}}
+      </h1>
+      <ul class="hero__links">
+        <li><a href="#projekte">{{ T "hero_projects" }}</a></li>
+        <li><a href="#blog">{{ T "hero_blog" }}</a></li>
+        {{- with site.GetPage "/jetzt" }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+
+  <div class="intro">
+    {{ .Content }}
+  </div>
+
+  {{- $featured := where (partial "projects.html" .) "Params.featured" true }}
+  <section id="projekte" class="home-section" aria-labelledby="projekte-title">
+    <h2 id="projekte-title">{{ T "projects_title" }}</h2>
+    <div class="project-grid">
+      {{- range $featured }}
+      {{ partial "project-card.html" . }}
+      {{- end }}
+    </div>
+    {{- with site.GetPage "/projekte" }}
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "all_projects" }}</a></p>
+    {{- end }}
+  </section>
+
+  {{- with site.GetPage "/blog" }}
+  <section id="blog" class="home-section" aria-labelledby="blog-title">
+    <h2 id="blog-title">{{ T "blog_title" }}</h2>
+    {{ partial "post-list.html" (dict "pages" (first 3 .Pages.ByDate.Reverse) "page" .) }}
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "to_blog" }}</a></p>
+  </section>
+  {{- end }}
 {{ end }}

@@ -1,0 +1,16 @@
+{{- /* JSON-LD Person for the home page: name, photo, profiles (SPEC.md,
+       Success Criteria). */ -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" site.Params.author
+  "url" site.Home.Permalink
+  "description" site.Params.description
+-}}
+{{- with .Params.hero }}{{ with $.Resources.GetMatch . }}
+  {{- $person = merge $person (dict "image" (.Resize "1200x webp").Permalink) }}
+{{- end }}{{ end -}}
+{{- $sameAs := slice -}}
+{{- range site.Params.profiles }}{{ with .url }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end -}}
+{{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

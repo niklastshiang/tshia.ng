@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <article class="not-found">
+    <h1>{{ T "not_found_title" }}</h1>
+    <p>{{ T "not_found_text" }}</p>
+    {{ partial "kaomoji.html" . }}
+    <p><a href="{{ site.Home.RelPermalink }}">{{ T "back_home" }}</a></p>
+  </article>
+{{ end }}
