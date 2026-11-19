@@ -3,6 +3,9 @@
 Usage: python3 -I scripts/lib/check_output.py <public dir> <own host>
 
 SPEC.md promises visitors no JavaScript and no requests to third parties.
+It also plans a Content-Security-Policy without 'unsafe-inline', so inline
+styles are findings too, and links that open a new window need
+rel="noopener" (SPEC.md, "Sicherheit").
 Grepping minified HTML is unreliable (attributes lose their quotes), so the
 HTML is parsed with the standard library. Exits 1 and lists every finding.
 """
@@ -51,6 +54,14 @@ class Checker(HTMLParser):
 
         if tag == "script" and attrs.get("type", "").lower() != "application/ld+json":
             self.report(f"<script> found (type={attrs.get('type', 'none')!r})")
+
+        if tag == "style":
+            self.report("<style> element (the CSP allows only the stylesheet file)")
+        if "style" in attrs:
+            self.report(f"style= attribute on <{tag}> (the CSP allows only the stylesheet file)")
+        if tag in ("a", "area", "form") and attrs.get("target", "").lower() == "_blank":
+            if "noopener" not in attrs.get("rel", "").lower().split():
+                self.report(f'<{tag} target="_blank"> without rel="noopener"')
 
         for name, value in attrs.items():
             if name.startswith("on"):

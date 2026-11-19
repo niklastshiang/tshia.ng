@@ -1,0 +1,6 @@
+# Sicherheitslücke auf tshia.ng gefunden? Danke fürs Melden.
+# Found a security problem on tshia.ng? Thank you for reporting it.
+Contact: mailto:spam@tshia.ng
+Expires: 2027-11-01T00:00:00Z
+Preferred-Languages: de, en
+Canonical: https://tshia.ng/.well-known/security.txt

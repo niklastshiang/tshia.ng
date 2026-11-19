@@ -7,7 +7,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 ## Wo wir stehen
 
 - **Phase 1 und 2 fertig:** Tasks 1–7. Gepinnter Hugo-Build, `scripts/check`
-  mit inzwischen neun Prüfungen, CI auf GitHub. Design entschieden: R3,
+  mit inzwischen zehn Prüfungen, CI auf GitHub. Design entschieden: R3,
   [ADR 0002](../docs/adr/0002-design-r3.md).
 - **Phase 3 fertig (2026-11-19):** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
@@ -24,7 +24,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   geprüft).
 - **Phase 5:** Task 16 (Größenbudget als Prüfung 9, `scripts/lighthouse`,
   [`docs/redirects.md`](../docs/redirects.md)) ist gebaut (2026-11-19).
-  Task 17 (Sicherheit im Repo) ist als Nächstes dran.
+  Task 17 (Sicherheit im Repo: Prüfung 10, Dependabot, `security.txt`,
+  [`docs/security-headers.md`](../docs/security-headers.md)) ist gebaut
+  (2026-11-19). Offen ist Checkpoint E: Freigabe durch Niklas.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
@@ -43,6 +45,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist ein
   vorläufiges „N“ auf Orange von Claude, damit Browser kein 404 bekommen.
   Niklas entscheidet, ob es bleibt.
+- `security.txt` läuft am 2027-11-01 ab. `scripts/check` wird ab Anfang
+  Oktober 2027 rot, dann das Datum in `static/.well-known/security.txt` um
+  ein Jahr verschieben.
 - Tastaturbedienung mit sichtbarem Fokus ist nicht von Hand geprüft
   (Erfolgskriterium in SPEC.md, noch offen).
 

@@ -253,7 +253,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     (jetzt Startfoto als Rückfall, JPEG). Offen in SPEC.md: Tastaturbedienung
     von Hand prüfen, alte URLs leiten erst mit dem Server weiter.
 
-- [ ] **Task 17: Sicherheit im Repo nach SPEC.md, „Sicherheit“**
+- [x] **Task 17: Sicherheit im Repo nach SPEC.md, „Sicherheit“**
   - Was: Actions auf Commit-SHAs pinnen, minimale `permissions`, Dependabot
     für Actions und npm, `security.txt` (Kontakt von Niklas), und
     `docs/security-headers.md` mit den Headern aus der Spec als Eingabe für
@@ -265,6 +265,13 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `.github/workflows/site.yml`, `.github/dependabot.yml`,
     `static/.well-known/security.txt`, `docs/security-headers.md`
   - Größe: S · Abhängig von: 3 · Braucht von Niklas: Kontakt für security.txt
+  - Stand 2026-11-19: gebaut. Actions waren schon gepinnt und `permissions`
+    gesetzt, neu ist die Prüfung 10 dafür (`scripts/lib/check_workflows.py`)
+    und für `security.txt` (Kontakt `spam@tshia.ng`, läuft am 2027-11-01 ab,
+    die Prüfung wird 30 Tage vorher rot). Dazu Dependabot (Actions, npm in
+    `tools/pa11y` und `tools/lighthouse`, eine Woche Wartezeit),
+    `docs/security-headers.md`, und Prüfung 2 lehnt jetzt auch Inline-Styles
+    und `target="_blank"` ohne `rel="noopener"` ab.
 
 ### Checkpoint E
 - [ ] Alle Success Criteria aus SPEC.md erfüllt (Deployment folgt mit der Server-Spec)

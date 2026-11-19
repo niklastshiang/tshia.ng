@@ -24,7 +24,7 @@ rm -rf public
 scripts/hugo build --gc --minify \
   --panicOnWarning --printI18nWarnings --printPathWarnings --quiet
 
-step "2+3. No JavaScript, no external resources"
+step "2+3. No JavaScript, no external resources, nothing inline"
 host="$(sed -n 's/^baseURL *= *"https\?:\/\/\([^/"]*\).*/\1/p' hugo.toml)"
 python3 -I scripts/lib/check_output.py public "$host"
 
@@ -88,5 +88,9 @@ for scheme in light dark; do
            sleep 1
            node /checks/page_weight.js $scheme '' en/"
 done
+
+step "10. Security: workflows and security.txt"
+python3 -I scripts/lib/check_workflows.py .github/workflows
+python3 -I scripts/lib/check_security_txt.py public "$host"
 
 printf '\nAll checks passed.\n'

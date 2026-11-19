@@ -207,7 +207,9 @@ fehlschlägt:
    --printPathWarnings`. Damit fallen auch fehlende i18n-Schlüssel und
    Deprecations auf.
 2. **Kein JavaScript:** Es gibt kein `<script` außer `application/ld+json`,
-   keine `.js`-Datei und keine `on*=`-Attribute in `public/`.
+   keine `.js`-Datei und keine `on*=`-Attribute in `public/`. Wegen der
+   geplanten Content-Security-Policy gibt es auch kein `<style>` und kein
+   `style=`.
 3. **Keine externen Requests:** `src`- und `href`-Attribute für Ressourcen
    (`img`, `link rel=stylesheet`, `font`) zeigen nur auf die eigene Domain.
 4. **Übersetzungen:** `check-translations` meldet nichts.
@@ -220,6 +222,9 @@ fehlschlägt:
    Pixel gemessen (`SPEC-design-r3.md`).
 9. **Größenbudget:** Die Startseite wird in einem Browser geladen und das
    Übertragene gegen das Budget aus `SPEC-design-r3.md` gerechnet.
+10. **Sicherheit im Repo:** Jede GitHub Action ist auf einen Commit-SHA
+    gepinnt, jeder Workflow setzt `permissions`, und `security.txt` ist gültig
+    und läuft nicht in den nächsten 30 Tagen ab.
 
 Die Werkzeuge für 5 bis 7 laufen als Container über podman (lokal) bzw.
 docker (CI). Im System wird nichts installiert, und jedes Image ist auf eine
