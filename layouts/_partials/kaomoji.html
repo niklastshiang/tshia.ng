@@ -1,0 +1,6 @@
+{{- /* One kaomoji from data/kaomoji.yaml, chosen by the page's path: the
+       same page shows the same kaomoji on every build. Decorative, so it is
+       hidden from screen readers. */ -}}
+{{- $list := hugo.Data.kaomoji -}}
+{{- $i := mod (hash.FNV32a .Path) (len $list) -}}
+<p class="kaomoji" aria-hidden="true">{{ index $list $i }}</p>

@@ -144,7 +144,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     Links. Einzeiler aus dem README des Buch-Repos, Text ist `[DEIN TEXT]`.
   - Größe: S · Abhängig von: 9
 
-- [ ] **Task 11: Blog mit Liste, Post, RSS und Kaomojis**
+- [x] **Task 11: Blog mit Liste, Post, RSS und Kaomojis**
   - Was: Blogliste, Post mit Datum und Lesezeit, RSS je Sprache. Das Partial
     `kaomoji` wählt deterministisch pro Seite aus `data/kaomoji.yaml` und
     erscheint am Ende jedes Posts. Der Intro-Text der alten Blogseite wird
@@ -156,6 +156,11 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `layouts/blog/list.html`, `single.html`,
     `layouts/_partials/kaomoji.html`, `data/kaomoji.yaml`,
     `content/blog/_index.{de,en}.md`
+  - Stand 2026-11-19: gebaut (`layouts/blog/section.html`, `page.html`,
+    eigenes `section.rss.xml`). Teaser und Tags aus SPEC-design-r3 (6, 7) sind
+    gleich mit drin, Tag-Seiten über `layouts/term.html`. Es gibt noch keinen
+    Post, die Liste zeigt den leeren Zustand. Mit einem Testpost geprüft und
+    ihn wieder gelöscht.
   - Größe: M · Abhängig von: 4, 6
 
 - [ ] **Task 12: Startseite, 404 und Metadaten für Suchmaschinen**

@@ -11,8 +11,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   [ADR 0002](../docs/adr/0002-design-r3.md).
 - **Phase 3 läuft:** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
-  Task 10 (Buch) ist als Platzhalter angelegt. Als Nächstes kommt Task 11
-  (Blog).
+  Task 10 (Buch) ist als Platzhalter angelegt. Task 11 (Blog mit Teaser,
+  Tags, RSS und Kaomojis) ist gebaut und wartet auf Niklas' Abnahme.
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
   (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
   [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
@@ -23,6 +23,11 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 1. **Buchseite:** Text (`[DEIN TEXT]`), Cover und Links fehlen noch. Das
    Buch-Repo liegt aktiv auf Codeberg, der GitHub-Spiegel
    `niklastshiang/menschen-halten` ist veraltet (Stand 2026-09-22).
+
+2. **Blog:** Englische Fassung des Wortspiels „In der Kürze liegt die
+   Schürze“ ist „Brevity is the soul of wit (and of aprons)“. Passt das? Im
+   deutschen Intro hat Claude „der Bloggens“ zu „des Bloggens“ korrigiert. Der
+   Satz für den leeren Zustand („Hier steht noch nichts.“) ist von Claude.
 
 ## Bekannte Platzhalter und Lücken
 
@@ -53,7 +58,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   im Repo (3200 px, ohne Metadaten), es ist eine Page Resource der Startseite. Niklas darf die Fotos ohne
   Namensnennung nutzen.
 - **Altes Zola-Repo** (Quelle der Inhalte): `~/Projekte/Website/zola/testing`.
-  Alles Nötige ist übernommen. Ein Buch-Cover gibt es noch nicht.
+  Liegt öffentlich auf Codeberg (`niklastshiang/tshia.ng`). Alles Nötige ist
+  übernommen. Das `content/book/cover.webp` dort zeigt ein fremdes Buch
+  („Bring den Müll raus“), es ist nicht Niklas' Cover und wird nicht verwendet.
 - **Stickler** (Screenshots, Icon, Rechtstexte): Repo
   `niklastshiang/stickler`, Bilder unter `site/images/`. Lokal geklont neben
   diesem Repo (`../stickler`). Die verwendeten Bilder liegen als Kopie in

@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="post">
+    <header>
+      <h1>{{ .Title }}</h1>
+      {{ partial "post-meta.html" . }}
+      {{ partial "post-tags.html" . }}
+    </header>
+    {{ .Content }}
+    <footer class="post__end">
+      {{ partial "kaomoji.html" . }}
+    </footer>
+  </article>
+{{ end }}

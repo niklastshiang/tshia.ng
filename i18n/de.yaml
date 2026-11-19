@@ -22,3 +22,8 @@ kind_buch:
 status_in-arbeit: In Arbeit
 status_erschienen: Erschienen
 status_eingestellt: Eingestellt
+reading_time:
+  one: "{{ .Count }} Minute Lesezeit"
+  other: "{{ .Count }} Minuten Lesezeit"
+tags: Tags
+no_posts: Hier steht noch nichts.

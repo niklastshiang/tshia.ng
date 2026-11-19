@@ -1,0 +1,22 @@
+{{- /* A list of posts: date, title, teaser and tags (SPEC-design-r3.md, 6).
+       Shows an empty state with a kaomoji when there are none. Params:
+       pages, page (for the kaomoji). */ -}}
+{{- with .pages }}
+<ol class="post-list">
+  {{- range . }}
+  <li>
+    <article class="post-item">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ partial "post-meta.html" . }}
+      <p class="post-item__teaser">{{ or .Description (.Summary | plainify | truncate 200) }}</p>
+      {{ partial "post-tags.html" . }}
+    </article>
+  </li>
+  {{- end }}
+</ol>
+{{- else }}
+<div class="empty-state">
+  <p>{{ T "no_posts" }}</p>
+  {{ partial "kaomoji.html" $.page }}
+</div>
+{{- end }}

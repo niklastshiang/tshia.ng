@@ -22,3 +22,8 @@ kind_buch:
 status_in-arbeit: In progress
 status_erschienen: Published
 status_eingestellt: Discontinued
+reading_time:
+  one: "{{ .Count }} minute read"
+  other: "{{ .Count }} minute read"
+tags: Tags
+no_posts: Nothing here yet.

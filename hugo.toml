@@ -4,8 +4,9 @@ title = "Niklas Tshiang Tshiananga"
 defaultContentLanguage = "de"
 defaultContentLanguageInSubdir = false
 
-# No taxonomies in V1 (SPEC.md, Out of Scope).
-disableKinds = ["taxonomy", "term"]
+# Tags only (SPEC-design-r3.md, 7): one page per tag, no overview of all
+# tags, no feed per tag; the blog feed is enough.
+disableKinds = ["taxonomy"]
 
 enableRobotsTXT = true
 
@@ -42,3 +43,8 @@ enableRobotsTXT = true
   [[params.profiles]]
     name = "GitHub"
     url = "https://github.com/niklastshiang"
+
+[taxonomies]
+  tag = "tags"
+[outputs]
+  term = ["html"]
