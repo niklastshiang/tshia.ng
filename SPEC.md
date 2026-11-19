@@ -235,6 +235,40 @@ bleibt der Deploy-Job deaktiviert, der Check-Job läuft trotzdem.
 Manuell vor jedem größeren Release: Lighthouse auf Start, Projektübersicht und
 einem Blogpost, mobil.
 
+## Sicherheit
+
+Niklas' Vorgabe (2026-11-19): Alle relevanten Spezifikationen werden nach
+Best Practices erfüllt. Die Seite ist statisch und ohne JavaScript, die
+Angriffsfläche liegt deshalb vor allem bei Server, Auslieferung und
+Lieferkette.
+
+**Auslieferung** (umgesetzt mit der Server-Spec, geprüft vor dem ersten
+Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
+
+- Nur HTTPS mit TLS 1.2 und 1.3 nach dem Mozilla-Profil „intermediate“, HTTP
+  leitet auf HTTPS um. HSTS mit `max-age` von mindestens einem Jahr,
+  `includeSubDomains` und `preload`, danach Eintrag in die HSTS-Preload-Liste.
+- `Content-Security-Policy` streng: `default-src 'none'; style-src 'self';
+  img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none';
+  frame-ancestors 'none'`. Kein `unsafe-inline`, kein Skript erlaubt.
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy:
+  strict-origin-when-cross-origin`, `Permissions-Policy` mit allen Funktionen
+  aus, `Cross-Origin-Opener-Policy: same-origin`,
+  `Cross-Origin-Resource-Policy: same-origin`.
+- `/.well-known/security.txt` nach RFC 9116 mit Kontakt und Ablaufdatum.
+- Keine Server-Banner mit Versionen, kein Directory Listing.
+
+**Im Repo** (Teil von V1):
+
+- Kein JavaScript und keine fremden Ressourcen, wie bisher von
+  `scripts/check` geprüft. Stylesheets mit Subresource Integrity.
+- Externe Links, die neue Fenster öffnen, bekommen `rel="noopener"`.
+- Lieferkette: Hugo mit Prüfsumme, Container-Images per Digest, GitHub
+  Actions auf Commit-SHAs gepinnt, Dependabot für Actions und npm in
+  `tools/pa11y`. Workflows mit minimalen `permissions`.
+- Deploy-Schlüssel nur als GitHub Secret, auf dem Server auf rsync in das
+  Webverzeichnis beschränkt. Keine Geheimnisse im Repo.
+
 ## Success Criteria
 
 - [ ] `public/` enthält kein ausführbares JavaScript (Prüfung 2).

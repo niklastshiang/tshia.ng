@@ -1,5 +1,6 @@
 ---
 title: "Meine Werkzeuge"
+linkTitle: "Werkzeuge"
 lastmod: 2026-03-04
 menus:
   footer:

@@ -1,13 +1,17 @@
 <header class="site-header">
+  {{- /* On the home page the photo carries the name and jump links, so the
+         header only keeps the language switch (ADR 0002, first screen). */}}
+  {{- if not .IsHome }}
   <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
   {{- with site.Menus.main }}
-  <nav aria-label="{{ T "main_nav" }}">
+  <nav class="main-nav" aria-label="{{ T "main_nav" }}">
     <ul>
       {{- range . }}
-      <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{- end }}
     </ul>
   </nav>
+  {{- end }}
   {{- end }}
   {{ partial "language-switch.html" . }}
 </header>

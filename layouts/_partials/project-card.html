@@ -1,14 +1,37 @@
-{{- /* One project as a card: cover, title, one-liner, kind, status, year. */ -}}
-<article class="project-card{{ if .Params.highlight }} project-card--highlight{{ end }}">
-  {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
-  {{ partial "image.html" (dict "img" . "alt" "" "width" 64 "class" "project-card__cover" "sizes" "64px") }}
-  {{- end }}{{ end }}
-  <h3 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-  {{- if .Params.highlight }}
+{{- /* One project as a card (ADR 0002): the highlighted project in orange
+       with "New!" and its first screenshot, the others dark with their
+       cover. The title link covers the whole card. */ -}}
+{{- $hl := .Params.highlight -}}
+<article class="card{{ if $hl }} card--highlight{{ end }}">
+  {{- if $hl }}
   <p class="badge">{{ T "new_badge" }}</p>
+  {{- with index (.Params.gallery | default slice) 0 }}
+    {{- $img := $.Resources.GetMatch .src }}
+    {{- $dark := false }}{{ with .dark }}{{ $dark = $.Resources.GetMatch . }}{{ end }}
+    {{- with $img }}
+  {{ partial "image.html" (dict "img" . "dark" $dark "alt" "" "class" "card__shot" "sizes" "(min-width: 1040px) 480px, 100vw") }}
+    {{- end }}
   {{- end }}
+  {{- else }}
+  {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
+  {{ partial "image.html" (dict "img" . "alt" "" "width" 200 "class" "card__cover" "sizes" "220px") }}
+  {{- end }}{{ end }}
+  {{- end }}
+  <div class="card__meta">
+    {{- if $hl }}{{ with .Params.cover }}{{ with $.Resources.GetMatch . }}
+    {{ partial "image.html" (dict "img" . "alt" "" "width" 44 "class" "card__icon") }}
+    {{- end }}{{ end }}{{ end }}
+    {{ partial "project-meta.html" . }}
+  </div>
+  <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
   {{- with .Params.summary }}
-  <p class="project-card__summary">{{ . }}</p>
+  <p class="card__summary">{{ . }}</p>
   {{- end }}
-  {{ partial "project-meta.html" . }}
+  {{- if not $hl }}{{ with .Params.links }}
+  <ul class="buttons">
+    {{- range $i, $l := . }}
+    <li><a class="button{{ if eq $i 0 }} button--primary{{ end }}" href="{{ $l.url }}">{{ $l.label }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}{{ end }}
 </article>

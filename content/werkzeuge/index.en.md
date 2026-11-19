@@ -1,12 +1,13 @@
 ---
 title: "My tools"
+linkTitle: "Tools"
 slug: tools
 lastmod: 2026-03-04
 
 menus:
   footer:
     weight: 5
-source_hash: "d93a47a8cac8a9686559b3b570d73d5bd1d9603daae4a04059cce061ac4067de"
+source_hash: "90fea20900e541cd6d14d02841dbd07a1474eec879155c7c2ccb74fbddd157cd"
 ---
 
 *Ideas? Improvements? Utter drivel?! [Write to me](https://t.me/niklastshiang) and unload your advice.*

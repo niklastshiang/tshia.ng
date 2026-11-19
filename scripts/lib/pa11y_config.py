@@ -12,7 +12,22 @@ import sys
 
 base, scheme, pages = sys.argv[1], sys.argv[2], sys.argv[3:]
 config = json.load(open(base, encoding="utf-8"))
-config["urls"] = ["http://localhost:8080/" + page for page in pages]
+# Text on the home page photo: axe cannot measure contrast over images and
+# only flags it for review, which pa11y counts as an error. These elements
+# are checked against the real pixels by photo_contrast.js instead
+# (Niklas, 2026-11-19).
+PHOTO_TEXT = ".hero__text, .is-home .site-header"
+HOME_PAGES = {"", "en/"}
+
+
+def url(page):
+    address = "http://localhost:8080/" + page
+    if page in HOME_PAGES:
+        return {"url": address, "hideElements": PHOTO_TEXT}
+    return address
+
+
+config["urls"] = [url(page) for page in pages]
 if scheme == "dark":
     # Blink's PreferredColorScheme: 0 = dark, 1 = light.
     config["defaults"]["chromeLaunchConfig"]["args"].append(

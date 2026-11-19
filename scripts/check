@@ -69,4 +69,14 @@ for scheme in light dark; do
            node_modules/.bin/pa11y-ci --config /pa11yci.json'
 done
 
+step "8. Contrast of text on the photo"
+for scheme in light dark; do
+  run --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+    -v "$root/public:/site:ro,Z" -v "$root/tools/pa11y:/work:ro,Z" \
+    -v "$root/scripts/lib:/checks:ro,Z" "$PA11Y_IMAGE" \
+    sh -c "python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+           sleep 1
+           node /checks/photo_contrast.js $scheme '' en/"
+done
+
 printf '\nAll checks passed.\n'

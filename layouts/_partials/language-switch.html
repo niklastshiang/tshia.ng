@@ -8,7 +8,7 @@
     {{- $lang := .Language.Lang }}
     {{- $target := .Home.RelPermalink }}
     {{- range $.Translations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
-    <li><a href="{{ $target }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+    <li><a href="{{ $target }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ .Language.Label }}">{{ upper .Language.Lang }}</a></li>
     {{- end }}
     {{- end }}
   </ul>

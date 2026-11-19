@@ -43,3 +43,12 @@ Das Orange aus ADR 0002 (`#E8873A`) ist auf hellem Grund als Text zu schwach
 - pa11y muss beide Schemata prüfen.
 - Die Custom Properties stehen einmal für Dunkel, das helle Schema
   überschreibt nur die Farben.
+
+## Nachtrag 2026-11-19: Startfoto auf dem Handy
+
+Auf schmalen Bildschirmen steht der Name nicht mehr unter dem Foto (ADR 0002),
+sondern unten auf einem Hochformat-Ausschnitt, der den ganzen Bildschirm
+füllt. Der Ausschnitt wird von Hugo aus dem Querformat berechnet (etwa 20 %
+bis 58 % der Breite). Der Kontrast des Texts auf dem Foto wird in
+`scripts/check` (Schritt 8) gegen die echten Pixel geprüft, weil axe Text auf
+Bildern nur zur Handprüfung markiert und pa11y das als Fehler zählt.

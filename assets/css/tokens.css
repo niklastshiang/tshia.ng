@@ -1,0 +1,43 @@
+/*
+ * Design tokens. Dark is the lead scheme (ADR 0002), light overrides only
+ * the colours (ADR 0003). Without a system preference the page is dark.
+ */
+:root {
+  color-scheme: dark light;
+
+  --bg: #141110;
+  --card: #211c19;
+  --card-hover: #2a2420;
+  --line: #3a302a;
+  --fg: #f3ede6;
+  --muted: #bdb2a6;
+  --accent: #e8873a;
+
+  /* The same in both schemes: the orange "New!" card and the text on photos. */
+  --orange: #e8873a;
+  --on-orange: #1a120c;
+  --on-photo: #f3ede6;
+
+  --font: "Unbounded", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+
+  --space: 1rem;
+  --gutter: clamp(20px, 5vw, 64px);
+  --container: 1040px;
+  --measure: 62ch;
+  --radius-card: 40px;
+  --radius-row: 28px;
+  --radius-pill: 999px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f1eb;
+    --card: #ece4da;
+    --card-hover: #e3d8cb;
+    --line: #d6cabc;
+    --fg: #1c1613;
+    --muted: #5c5047;
+    --accent: #9e4710;
+  }
+}

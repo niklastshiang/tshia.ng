@@ -32,8 +32,10 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 2. **Startseite beginnt mit einem Vollbild-Foto** (`params.hero` in
    `content/_index.*.md`, Bild als Page Resource). Name und Sprunglinks liegen
    auf dem Foto an einer im Front Matter festgelegten Stelle
-   (`hero_text: right-bottom`). Auf schmalen Bildschirmen (≤ 720 px) steht der
-   Text unter dem Foto.
+   (`hero_text: right-bottom`). Auf schmalen Bildschirmen (≤ 720 px) füllt
+   ein Hochformat-Ausschnitt um Niklas den ganzen Bildschirm, Name und Links
+   stehen unten auf dem Foto (Niklas, 2026-11-19; ursprünglich: Text unter
+   dem Foto).
 3. **Hervorgehobenes Projekt.** Neues Front-Matter-Feld `highlight: true`. Das
    Projekt erscheint als erste Karte, in Orange, mit „Neu!“-Abzeichen. Hat
    mehr als ein Projekt `highlight`, bricht der Build mit einer Fehlermeldung
@@ -54,7 +56,9 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
 ## Success Criteria
 
 - Alle Kontraste aus ADR 0002 und ADR 0003 erfüllen WCAG 2.2 AA. pa11y prüft
-  beide Schemata.
+  beide Schemata. Text auf dem Foto kann axe nicht messen, ihn prüft
+  `scripts/lib/photo_contrast.js` gegen die echten Pixel (Desktop und Handy,
+  hell und dunkel); pa11y lässt diese Elemente auf der Startseite aus.
 - Größenbudget Startseite: **ohne Foto unter 200 KB**. Das Foto wird über
   `srcset` in Breiten von 640 bis 2400 px als WebP ausgeliefert, die größte
   Stufe hat **höchstens 250 KB**. Auf dem Handy werden insgesamt höchstens

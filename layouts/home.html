@@ -3,13 +3,26 @@
          (SPEC-design-r3.md, 2). The text position comes from hero_text. */}}
   <section class="hero hero--{{ .Params.hero_text | default "right-bottom" }}">
     {{- with .Params.hero }}{{ with $.Resources.GetMatch . }}
-    {{ partial "image.html" (dict "img" . "alt" ($.Params.hero_alt | default "") "sizes" "100vw" "class" "hero__photo" "priority" true) }}
+    {{- /* Phones get a portrait crop around Niklas (9:16 out of the landscape
+           photo): first keep the left 58 %, then its right 1200 px, which
+           leaves roughly 20 % to 58 % of the width. */}}
+    {{- $h := .Height }}
+    {{- $left := .Crop (printf "%dx%d Left" (int (mul .Width 0.58)) $h) }}
+    {{- $portrait := $left.Crop (printf "%dx%d Right" (int (div (mul $h 9) 16)) $h) }}
+    {{- $p := partial "inline/image-srcset.html" (dict "img" $portrait "pixel" false) }}
+    {{- $l := partial "inline/image-srcset.html" (dict "img" . "pixel" false) }}
+    <picture>
+      <source media="(max-width: 720px)" srcset="{{ $p.srcset }}" sizes="100vw" width="{{ $p.src.Width }}" height="{{ $p.src.Height }}">
+      <img class="hero__photo" src="{{ $l.src.RelPermalink }}" srcset="{{ $l.srcset }}" sizes="100vw"
+        width="{{ $l.src.Width }}" height="{{ $l.src.Height }}" alt="{{ $.Params.hero_alt | default "" }}"
+        loading="eager" decoding="async" fetchpriority="high">
+    </picture>
     {{- end }}{{ end }}
     <div class="hero__text">
       <h1 class="hero__name">
         {{- range $i, $word := split site.Title " " }}{{ if $i }} {{ end }}<span>{{ $word }}</span>{{ end -}}
       </h1>
-      <ul class="hero__links">
+      <ul class="hero__links jump">
         <li><a href="#projekte">{{ T "hero_projects" }}</a></li>
         <li><a href="#blog">{{ T "hero_blog" }}</a></li>
         {{- with site.GetPage "/jetzt" }}
@@ -19,7 +32,8 @@
     </div>
   </section>
 
-  <div class="intro">
+  <div class="container">
+  <div class="intro prose">
     {{ .Content }}
   </div>
 
@@ -43,4 +57,5 @@
     <p class="more"><a href="{{ .RelPermalink }}">{{ T "to_blog" }}</a></p>
   </section>
   {{- end }}
+  </div>
 {{ end }}

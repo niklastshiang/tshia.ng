@@ -189,7 +189,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 
 ## Phase 4: Design umsetzen
 
-- [ ] **Task 13: Design-Tokens, Typografie und Dark Mode**
+- [x] **Task 13: Design-Tokens, Typografie und Dark Mode**
   - Was: Farben, Abstände und Schriften aus ADR 0002 werden als Custom
     Properties angelegt. Die Schriften sind selbst gehostet und gesubsettet.
     Dark Mode über `prefers-color-scheme`, Fokus-Stile, `prefers-reduced-motion`.
@@ -198,6 +198,8 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Prüfen: `scripts/check`, Sichtprüfung in beiden Modi.
   - Dateien: `assets/css/tokens.css`, `base.css`, `static/fonts/*`
   - Größe: M · Abhängig von: 7, 8
+  - Stand 2026-11-19: zusammen mit Task 14 gebaut. Schriften von Fontsource
+    (Latin-Subset, OFL), `assets/css/fonts.css`.
 
 - [ ] **Task 14: Layout und Komponenten im neuen Stil**
   - Was: Header, Startseite, Projektkarten, Projektseite, Blogliste und Post im
@@ -208,8 +210,11 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `assets/css/layout.css`, `components.css`, gegebenenfalls kleine
     Markup-Anpassungen in `layouts/`
   - Größe: M · Abhängig von: 13, 12
+  - Stand 2026-11-19: gebaut, wartet auf Niklas' Abnahme. Mobil füllt das
+    Foto den Bildschirm (Niklas' Änderung). Neuer Prüfschritt 8 in
+    `scripts/check` für den Kontrast auf dem Foto.
 
-- [ ] **Task 15: Pixel-Akzente**
+- [x] **Task 15: Pixel-Akzente** (entfällt, SPEC-design-r3.md Punkt 5: keine Pixel-Icons und kein Pixel-Avatar)
   - Was: Pixel-Icons für Projektarten, Navigation und Profile (als SVG oder
     PNG mit `image-rendering: pixelated`) und ein Platz für das Avatar mit
     Platzhalter.
@@ -237,6 +242,19 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Prüfen: Lighthouse-Berichte (4×100), `scripts/check`.
   - Dateien: `scripts/check`, `docs/redirects.md`
   - Größe: S · Abhängig von: 15
+
+- [ ] **Task 17: Sicherheit im Repo nach SPEC.md, „Sicherheit“**
+  - Was: Actions auf Commit-SHAs pinnen, minimale `permissions`, Dependabot
+    für Actions und npm, `security.txt` (Kontakt von Niklas), und
+    `docs/security-headers.md` mit den Headern aus der Spec als Eingabe für
+    die Server-Spec. `scripts/check` prüft, dass keine Action per Tag
+    eingebunden ist.
+  - Fertig, wenn: alle Punkte unter „Im Repo“ erfüllt sind und die Header
+    für die Server-Spec feststehen.
+  - Prüfen: `scripts/check`, Durchsicht der Workflows.
+  - Dateien: `.github/workflows/site.yml`, `.github/dependabot.yml`,
+    `static/.well-known/security.txt`, `docs/security-headers.md`
+  - Größe: S · Abhängig von: 3 · Braucht von Niklas: Kontakt für security.txt
 
 ### Checkpoint E
 - [ ] Alle Success Criteria aus SPEC.md erfüllt (Deployment folgt mit der Server-Spec)

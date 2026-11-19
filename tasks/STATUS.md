@@ -13,8 +13,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
   Task 10 (Buch) ist als Platzhalter angelegt. Task 11 (Blog mit Teaser,
   Tags, RSS und Kaomojis) ist abgenommen. Task 12 (Startseite, 404,
-  Metadaten) ist abgenommen. Als Nächstes kommt Phase 4 (Design R3, Tasks
-  13–15).
+  Metadaten) ist abgenommen. Phase 4 (Design R3) ist gebaut und wartet auf
+  Niklas' Abnahme. Task 15 (Pixel-Akzente) entfällt laut SPEC-design-r3.
+- **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
+  2026-11-19).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
   (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
   [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
@@ -37,8 +39,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   verlinkt trotzdem darauf.
 - Die Kopfnavigation und das Layout sind noch das Basis-CSS. Das Design R3
   wird in Phase 4 umgesetzt (Tasks 13–15).
-- Signal-Link fehlt (`params.profiles` in `hugo.toml`). Codeberg ist seit
-  2026-11-19 nicht mehr unter den Profilen.
+- Signal-Link fehlt (`params.profiles` in `hugo.toml`). Benutzername ist
+  `niklastshiang.1337`, gebraucht wird der Link aus der Signal-App. Codeberg
+  ist seit 2026-11-19 nicht mehr unter den Profilen.
 - Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`
   wäre schöner.
 
