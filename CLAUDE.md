@@ -3,7 +3,7 @@
 Niklas' persönliche Website. Hugo (gepinnt über `scripts/hugo`), DE/EN, ohne JavaScript.
 
 **Zuerst lesen:** `tasks/STATUS.md` (aktueller Stand, offene Fragen), dann `tasks/todo.md`.
-Grundlagen: `docs/intent/website.md`, `SPEC.md` (+ `SPEC-design-r3.md`), `docs/adr/`.
+Grundlagen: `docs/intent/website.md`, `SPEC.md`, `docs/adr/`.
 
 ## Regeln
 

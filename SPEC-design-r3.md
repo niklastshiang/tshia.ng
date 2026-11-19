@@ -1,6 +1,9 @@
 # Spec Delta: Design R3
 
-Status: accepted (2026-11-19, Niklas), mit Hell und Dunkel statt „nur dunkel“
+Status: eingearbeitet in [SPEC.md](SPEC.md) am 2026-11-19. Diese Datei ist
+Archiv und wird nicht mehr gepflegt, es gilt SPEC.md. Verweise aus Kommentaren
+im Code auf Punkte dieser Datei bleiben gültig.
+Freigegeben am 2026-11-19 von Niklas, mit Hell und Dunkel statt „nur dunkel“.
 
 ## Objective
 

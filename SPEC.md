@@ -1,6 +1,11 @@
 # Spec: tshia.ng — V1
 
-Status: freigegeben am 2026-11-18.
+Status: freigegeben am 2026-11-18. Am 2026-11-19 ist das Design R3
+eingearbeitet ([ADR 0002](docs/adr/0002-design-r3.md),
+[ADR 0003](docs/adr/0003-hell-und-dunkel.md),
+[ADR 0004](docs/adr/0004-figtree-fuer-fliesstext.md)); die Änderungs-Spec
+dazu liegt als Archiv in [SPEC-design-r3.md](SPEC-design-r3.md). Es gilt
+diese Datei.
 Grundlagen: [docs/intent/website.md](docs/intent/website.md),
 [ADR 0001](docs/adr/0001-hugo-als-static-site-generator.md).
 
@@ -12,7 +17,8 @@ Grundlagen: [docs/intent/website.md](docs/intent/website.md),
 2. Deutsch ist die Hauptsprache und liegt unter `/`. Englisch liegt unter `/en/`.
 3. Es gibt keinen Theme-Umschalter. Hell und Dunkel folgen der
    Systemeinstellung (`prefers-color-scheme`), denn ein dauerhafter Umschalter
-   bräuchte JS oder Cookies.
+   bräuchte JS oder Cookies. Dunkel ist das Leitschema: Ohne Angabe des
+   Systems ist die Seite dunkel.
 4. Schriften werden selbst gehostet. Es gibt keine Requests an Google Fonts
    oder ein CDN.
 5. Die alten Inhalte aus `Website/zola/testing/content` werden übernommen, außer
@@ -44,11 +50,12 @@ ist Beiwerk.
 
 | Seite | DE | EN | Inhalt |
 |---|---|---|---|
-| Start | `/` | `/en/` | Foto, Kurzvorstellung, ausgewählte Projekte, neueste Posts |
+| Start | `/` | `/en/` | Vollbild-Foto mit Name und Sprunglinks, Kurzvorstellung, ausgewählte Projekte, neueste Posts |
 | Projekte | `/projekte/` | `/en/projects/` | Übersicht aller Projekte, gruppiert nach Art (Apps, Bücher) |
 | Projekt | `/projekte/<slug>/` | `/en/projects/<slug>/` | Beschreibung, Bilder, Links, Status |
-| Blog | `/blog/` | `/en/blog/` | Liste der Posts, neueste zuerst |
-| Blogpost | `/blog/<slug>/` | `/en/blog/<slug>/` | Text, Datum, Lesezeit |
+| Blog | `/blog/` | `/en/blog/` | Liste der Posts, neueste zuerst, mit Datum, Teaser und Tags |
+| Blogpost | `/blog/<slug>/` | `/en/blog/<slug>/` | Text, Datum, Lesezeit, Tags |
+| Tag | `/tags/<tag>/` | `/en/tags/<tag>/` | Die Posts mit diesem Tag |
 | Jetzt | `/jetzt/` | `/en/now/` | Was gerade läuft |
 | Werkzeuge | `/werkzeuge/` | `/en/tools/` | Bestehende Tools-Seite |
 | Impressum | `/impressum/` | `/en/legal-notice/` | Pflichtangaben |
@@ -57,6 +64,16 @@ ist Beiwerk.
 
 Die alten Zola-URLs (`/now/`, `/tools/`, `/book/`) leiten per Server-Redirect
 auf die neuen weiter.
+
+### Startseite
+
+Die Startseite beginnt mit einem Foto über den ganzen Bildschirm (`hero` im
+Front Matter von `content/_index.*.md`, das Bild ist eine Page Resource). Name
+und Sprunglinks („Projekte ↓“, „Blog ↓“, „Jetzt“) liegen auf dem Foto, an einer
+im Front Matter festgelegten Stelle (`hero_text: right-bottom`). Auf schmalen
+Bildschirmen (bis 720 px) füllt ein Hochformat-Ausschnitt um Niklas den ganzen
+Bildschirm, Name und Links stehen unten auf dem Foto. Darunter folgen
+Kurzvorstellung, die Projekte mit `featured` und die neuesten Posts.
 
 ### Projekte
 
@@ -72,6 +89,7 @@ summary: "Ein Satz für Karte und Vorschau."
 cover: cover.webp     # liegt im Bundle
 weight: 10            # Reihenfolge in der Übersicht, kleiner = weiter vorn
 featured: true        # erscheint auf der Startseite
+highlight: true       # höchstens ein Projekt: erste Karte, orange, „Neu!“
 links:
   - label: "Kaufen"
     url: "https://..."
@@ -82,6 +100,23 @@ Die Übersicht zeigt Karten mit Cover oder Icon, Titel, Einzeiler, Art und
 Status. Gruppiert wird nach `kind`, sortiert nach `weight`. Eine neue Art (z. B.
 `spiel`) lässt sich hinzufügen, ohne die Templates umzubauen. Dafür kommt nur
 ein Eintrag in `i18n/` dazu.
+
+Das Projekt mit `highlight: true` erscheint als erste Karte, in Orange und mit
+dem Abzeichen „Neu!“. Haben zwei Projekte `highlight`, bricht der Build mit
+einer Fehlermeldung ab. `featured` bestimmt unabhängig davon, was auf die
+Startseite kommt.
+
+### Blog
+
+- Jeder Post zeigt in Listen unter dem Titel einen Teaser aus `description`
+  im Front Matter, ersatzweise Hugos `.Summary`.
+- Tags stehen im Front-Matter-Feld `tags`. Jeder Post zeigt seine Tags als
+  Links, und jeder Tag hat eine eigene Seite pro Sprache mit den Posts dieser
+  Sprache. Tags werden nicht übersetzt, sie sind kurze Schlagwörter in
+  Kleinbuchstaben. Es gibt keine Übersicht aller Tags und keinen Feed pro
+  Tag, der Blog-Feed reicht.
+- Bilder im Text kommen über den Shortcode `figure` und laufen damit durch
+  Hugos Bildverarbeitung.
 
 ### Übersetzung
 
@@ -96,30 +131,37 @@ ein Eintrag in `i18n/` dazu.
 - Impressum und Datenschutz auf Englisch bekommen den Hinweis, dass die
   deutsche Fassung verbindlich ist.
 
-### Design-Rahmen
+### Design
+
+Der Look ist entschieden: Design R3. Die Einzelheiten und Begründungen stehen
+in ADR 0002 (Layout, dunkle Farben), ADR 0003 (helle Farben) und ADR 0004
+(Schrift für Fließtext).
 
 - **Haltung:** positive Aggressivität. Große, fette Typo, harte Kontraste,
-  klare Kanten, selbstbewusste Sprache. Keine abgerundeten Corporate-Karten mit
-  Schatten.
-- **Pixel-Art als Akzent:** ein gepixeltes Avatar von Niklas, Pixel-Icons für
-  Projektarten und Navigation, eventuell eine Pixel-Schrift für Überschriften
-  oder Akzente. Pixel-Grafiken werden mit `image-rendering: pixelated` und
-  Nearest-Neighbor-Skalierung ausgeliefert. Fließtext steht nie in einer
-  Pixel-Schrift.
-- **Fotos:** mindestens eines auf der Startseite. Fotos werden von Hugo in
-  mehrere Größen gerechnet (`srcset`) und als WebP ausgeliefert, mit JPEG als
-  Fallback, falls nötig.
+  selbstbewusste Sprache. Der erste Bildschirm ist ein Foto mit dem Namen, wie
+  bei der Seite eines Musikers.
+- **Hell und Dunkel** sind gleichwertig, das helle Schema ist keine bloße
+  Invertierung. Orange ist der einzige Akzent. Das Vollbild-Foto und die
+  orange „Neu!“-Karte sehen in beiden Schemata gleich aus.
+- **Schriften**, selbst gehostet als WOFF2 im Latin-Subset: Unbounded (500,
+  800) für Überschriften, Navigation, Buttons und Kartentitel, Figtree (400,
+  400 kursiv, 700) für Fließtext, Pixelify Sans (500) für Kleinkram.
+- **Pixel-Art** gibt es nur noch als Schrift: Pixelify Sans für Status, Datum,
+  Tags und „Neu!“. Pixel-Avatar und Pixel-Icons entfallen. Fließtext steht nie
+  in einer Pixel-Schrift.
+- **Karten:** Projekte und Blogposts erscheinen als Flächen mit runden Ecken,
+  ohne Schatten.
+- **Fotos** werden von Hugo in mehrere Größen gerechnet (`srcset`) und als
+  WebP ausgeliefert. Das Startfoto wird mit `fetchpriority="high"` geladen und
+  hat feste Maße, damit nichts springt.
+- **Links nach außen** tragen einen kleinen Pfeil.
 - **Easter Eggs:**
   - Im Footer ein Badge: „Diese Seite läuft ohne JavaScript. Deine auch?“ mit
     Link auf disable-javascript.org.
   - Kaomojis an festen Stellen: 404, Ende eines Posts, leere Zustände. Aus einer
     Liste in `data/kaomoji.yaml`, deterministisch pro Seite gewählt (gleiche
     Seite, gleiches Kaomoji).
-- **Dark Mode:** gleichwertig, keine bloße Invertierung.
 - **Bewegung:** höchstens dezent und nur ohne `prefers-reduced-motion`.
-
-Der konkrete Look (Farben, Schriften, Layout) wird nach der Freigabe dieser
-Spec in einem eigenen Schritt entworfen und Niklas zur Entscheidung vorgelegt.
 
 ## Tech Stack
 
@@ -149,18 +191,20 @@ scripts/check-translations       # nur Übersetzungsstand
 
 ```
 content/
-  _index.de.md, _index.en.md
-  projekte/<slug>/index.de.md, index.en.md, cover.webp
-  blog/<slug>/index.de.md, index.en.md
+  _index.de.md, _index.en.md, hero.jpg (Startfoto)
+  projekte/<slug>/index.de.md, index.en.md, Bilder des Projekts
+  blog/<slug>/index.de.md, index.en.md, Bilder des Posts
   jetzt/, werkzeuge/, impressum/, datenschutz/
-layouts/            → alle Templates (baseof, home, list, single, Partials)
+layouts/            → alle Templates (baseof, home, page, Sektionen, Partials,
+                      Shortcodes)
 assets/css/         → CSS, von Hugo gebündelt
-assets/img/         → Fotos und Pixel-Art, von Hugo verarbeitet
-static/             → Dateien, die unverändert ausgeliefert werden (Favicon, Fonts)
+static/             → Dateien, die unverändert ausgeliefert werden (Favicon,
+                      Schriften, security.txt)
 i18n/de.yaml, en.yaml
 data/kaomoji.yaml
-scripts/            → hugo, check, check-translations
-docs/adr/, docs/intent/
+scripts/            → hugo, check, check-translations, lighthouse, lib/
+tools/              → pa11y und Lighthouse für die Prüfungen, nicht Teil der Seite
+docs/adr/, docs/intent/, docs/redirects.md, docs/security-headers.md
 hugo.toml
 SPEC.md
 ```
@@ -168,6 +212,7 @@ SPEC.md
 Für die Mehrsprachigkeit nutzen wir Dateinamen-Suffixe (`.de.md` / `.en.md`) und
 keine getrennten Content-Ordner pro Sprache. So liegen Original und Übersetzung
 nebeneinander, und `check-translations` findet fehlende Übersetzungen einfach.
+Bilder liegen als Page Resources neben dem Text, zu dem sie gehören.
 Übersetzte URLs bekommen `slug` im Front Matter der englischen Datei.
 
 ## Code Style
@@ -193,8 +238,8 @@ nebeneinander, und `check-translations` findet fehlende Übersetzungen einfach.
 - Semantisches HTML zuerst (`header`, `nav`, `main`, `article`, `footer`).
   Klassen nur, wo das Element allein nicht reicht.
 - Jeder sichtbare Text in Templates kommt aus `i18n/`, nichts ist hart kodiert.
-- CSS mit Custom Properties für Farben und Abstände, definiert in `:root`. Der
-  Dark Mode überschreibt nur diese Properties.
+- CSS mit Custom Properties für Farben und Abstände, definiert in `:root` für
+  das dunkle Schema. Das helle Schema überschreibt nur die Farben.
 - Dekorative Bilder bekommen `alt=""`, inhaltliche einen echten Alt-Text aus dem
   Front Matter.
 
@@ -217,22 +262,25 @@ fehlschlägt:
    nur bei Bedarf geprüft, weil manche Shops Bots blockieren.
 6. **HTML valide:** Prüfung mit einem HTML-Validator.
 7. **Barrierefreiheit:** automatischer Check auf Kontraste, Alt-Texte, Labels
-   und Überschriftenhierarchie.
-8. **Kontrast auf dem Foto:** Text auf dem Startfoto wird gegen die echten
-   Pixel gemessen (`SPEC-design-r3.md`).
+   und Überschriftenhierarchie, in Hell und Dunkel.
+8. **Kontrast auf dem Foto:** Text auf dem Startfoto kann axe nicht messen.
+   `scripts/lib/photo_contrast.js` misst ihn gegen die echten Pixel (Desktop
+   und Handy, hell und dunkel), pa11y lässt diese Elemente aus.
 9. **Größenbudget:** Die Startseite wird in einem Browser geladen und das
-   Übertragene gegen das Budget aus `SPEC-design-r3.md` gerechnet.
+   Übertragene gerechnet: ohne Foto unter 200 KB, auf dem Handy insgesamt
+   höchstens 350 KB, größte Stufe des Fotos höchstens 250 KB.
 10. **Sicherheit im Repo:** Jede GitHub Action ist auf einen Commit-SHA
     gepinnt, jeder Workflow setzt `permissions`, und `security.txt` ist gültig
     und läuft nicht in den nächsten 30 Tagen ab.
 
-Die Werkzeuge für 5 bis 7 laufen als Container über podman (lokal) bzw.
+Die Werkzeuge für 5 bis 9 laufen als Container über podman (lokal) bzw.
 docker (CI). Im System wird nichts installiert, und jedes Image ist auf eine
 Version gepinnt:
 
 - 5: `htmltest` (Link-Checker, Go)
 - 6: Nu HTML Checker (`vnu`, der Validator des W3C)
 - 7: `pa11y-ci` mit axe
+- 8 und 9: Puppeteer aus demselben Image wie 7
 
 ### CI und Deployment
 
@@ -274,7 +322,7 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 - Externe Links, die neue Fenster öffnen, bekommen `rel="noopener"`.
 - Lieferkette: Hugo mit Prüfsumme, Container-Images per Digest, GitHub
   Actions auf Commit-SHAs gepinnt, Dependabot für Actions und npm in
-  `tools/pa11y`. Workflows mit minimalen `permissions`.
+  `tools/pa11y` und `tools/lighthouse`. Workflows mit minimalen `permissions`.
 - Deploy-Schlüssel nur als GitHub Secret, auf dem Server auf rsync in das
   Webverzeichnis beschränkt. Keine Geheimnisse im Repo.
 
@@ -285,10 +333,9 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
       Performance, Accessibility, Best Practices und SEO. Gemessen am
       2026-11-19 mit `scripts/lighthouse`, lokal und ohne Kompression, der
       Blogpost war ein Testpost. Auf dem Server noch einmal messen.
-- [x] Größenbudget der Startseite nach `SPEC-design-r3.md`: ohne Foto unter
-      200 KB, auf dem Handy insgesamt höchstens 350 KB, größte Stufe des Fotos
-      höchstens 250 KB (Prüfung 9). Das ersetzt „insgesamt unter 200 KB
-      inklusive Foto“.
+- [x] Größenbudget der Startseite: ohne Foto unter 200 KB, auf dem Handy
+      insgesamt höchstens 350 KB, größte Stufe des Fotos höchstens 250 KB
+      (Prüfung 9).
 - [x] Jede Seite hat `<title>`, Meta-Description, Canonical, `og:*`- und
       Twitter-Card-Tags mit Bild sowie `hreflang`-Verweise auf die andere
       Sprache und `x-default`.
@@ -303,6 +350,10 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
       führt, nicht auf die Startseite.
 - [x] Ein neues Projekt oder ein neuer Blogpost entsteht durch Anlegen von
       Markdown-Dateien, ohne Änderung an `layouts/`.
+- [x] Bei zwei Projekten mit `highlight` bricht der Build ab.
+- [x] Jeder Post in der Blog-Liste zeigt Datum, Titel, Teaser und Tags. Jede
+      Tag-Seite existiert in beiden Sprachen und verlinkt nur Posts ihrer
+      Sprache.
 - [x] Footer-Badge und Kaomojis sind vorhanden. Die 404-Seite gibt es in beiden
       Sprachen.
 - [ ] Alle bisherigen Inhalte sind übernommen und übersetzt. Die alten URLs
@@ -314,7 +365,8 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 - **Immer:** `scripts/check` vor jedem Commit. UI-Texte über `i18n/`. Bilder über
   Hugos Bildverarbeitung. Neue Entscheidungen von Gewicht als ADR.
 - **Vorher fragen:** neue Abhängigkeiten oder Werkzeuge, Hugo-Version anheben,
-  Schriften (auch wegen Lizenz), Veröffentlichung auf dem Server, Änderungen an
+  Schriften (auch wegen Lizenz), Wechsel des Startfotos, Veröffentlichung auf
+  dem Server, Änderungen an
   Niklas' deutschen Texten, die über Tippfehler hinausgehen.
 - **Nie:** JavaScript für Besucher ausliefern, Tracking oder externe Ressourcen
   einbinden, Fotos von Niklas ohne seine Auswahl verwenden, eine Übersetzung als
@@ -327,7 +379,9 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 - Kommentare, Webmentions: nicht gewünscht (Intent).
 - Newsletter: nicht gewünscht, RSS reicht.
 - Weitere Sprachen: Die Struktur trägt es, aber V1 ist DE/EN.
-- Tags oder Kategorien im Blog: erst, wenn es genug Posts gibt.
+- Kategorien im Blog und eine Übersicht aller Tags: erst, wenn es genug Posts
+  gibt. Tags selbst gehören zu V1.
+- Pixel-Avatar und Pixel-Icons: mit Design R3 entfallen.
 - Webserver aufsetzen (Wahl des Servers, Webserver-Software, TLS, Redirects,
   Härtung): eigene Spec, weil das ein eigenes Projekt ist. V1 liefert den
   Deploy-Job, aktiviert wird er, sobald der Server steht.
@@ -342,8 +396,5 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 
 ## Open Questions
 
-1. **Fotos:** Welche Fotos verwendet werden, klären wir später. Bis dahin gibt es
-   einen Platzhalter.
-2. **Pixel-Avatar:** Vorlage ist ausschließlich ein Foto von Niklas, keine
-   fremde Figur. Wie es entsteht (automatischer Entwurf, Handarbeit), klären
-   wir zusammen mit den Fotos.
+Keine. Die Fotofrage ist entschieden (Startfoto `content/hero.jpg`, ADR 0002),
+der Pixel-Avatar entfällt.

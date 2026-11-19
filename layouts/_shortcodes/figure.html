@@ -1,0 +1,28 @@
+{{- /*
+  An image inside a text, with an optional caption. Replaces Hugo's built-in
+  figure shortcode, which hands out the original file untouched: this one
+  sends the image through _partials/image.html (WebP, srcset, width and
+  height).
+
+  The image is a page resource, a file next to the page's index.*.md.
+
+  Usage: {{< figure src="photo.jpg" alt="What it shows" caption="Optional" >}}
+    src      file name in the page bundle (required)
+    alt      alt text; leave it out only for decorative images
+    caption  optional line below the image, Markdown allowed
+    dark     optional second file, shown when the system is in dark mode
+    pixel    "true" for pixel art
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $img := .Page.Resources.GetMatch $src -}}
+{{- if not $img -}}
+  {{- errorf "figure: %q is not a file in the bundle of %s" $src .Page.File.Path -}}
+{{- end -}}
+{{- $dark := false -}}
+{{- with .Get "dark" }}{{ $dark = $.Page.Resources.GetMatch . }}{{ end -}}
+<figure>
+  {{ partial "image.html" (dict "img" $img "alt" (.Get "alt") "dark" $dark "pixel" (eq (.Get "pixel") "true") "sizes" "(min-width: 44rem) 40rem, 100vw") }}
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>

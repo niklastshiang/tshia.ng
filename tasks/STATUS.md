@@ -34,10 +34,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Rich-Results-Test, Lighthouse auf dem Server.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
-- **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
-  (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
-  [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
-  eingearbeitet werden.
+- **Spec:** `SPEC-design-r3.md` ist seit 2026-11-19 in `SPEC.md`
+  eingearbeitet und nur noch Archiv. Es gilt `SPEC.md`.
 
 ## Offene Fragen an Niklas
 
@@ -56,18 +54,15 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - `security.txt` läuft am 2027-11-01 ab. `scripts/check` wird ab Anfang
   Oktober 2027 rot, dann das Datum in `static/.well-known/security.txt` um
   ein Jahr verschieben.
-
 - Datenschutz: Der Hosting-Abschnitt ist ein Platzhalter, bis der eigene
   Server steht. Die Server-Spec ist ein eigenes Projekt.
-- `memes.jpg` auf der Werkzeuge-Seite wird noch unverarbeitet ausgeliefert.
-  Das Bild-Partial (`_partials/image.html`) gibt es seit Task 9, ein
-  Shortcode dafür fehlt noch.
+- Bilder im Text laufen über den eigenen Shortcode `figure`
+  (`layouts/_shortcodes/figure.html`) durch das Bild-Partial, so auch
+  `memes.jpg` auf der Werkzeuge-Seite.
 - `https://stickler.tshia.ng` antwortet noch mit 404. Die Projektseite
   verlinkt trotzdem darauf.
 - Profile: Signal (Link aus der App, seit 2026-11-19), Telegram, GitHub.
   Codeberg ist seit 2026-11-19 nicht mehr dabei.
-- Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`
-  wäre schöner.
 
 ## Wichtige Orte außerhalb des Repos
 
