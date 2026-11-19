@@ -3,3 +3,5 @@
 /resources/_gen/
 /.hugo_build.lock
 /tools/pa11y/node_modules/
+/tools/lighthouse/node_modules/
+/.lighthouse/

@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+#
+# Runs Lighthouse (mobile) against pages of the built site and fails unless
+# every category scores 100 (SPEC.md, "Success Criteria"). Not part of
+# scripts/check: SPEC.md asks for it by hand before larger releases.
+#
+# Usage: scripts/lighthouse [path...]
+#   Paths are relative to public/, e.g. "" (home), projekte/, blog/<slug>/.
+#   Default: home, project list and the first blog post that exists.
+#
+# Builds the site first. Lighthouse and Chrome run in the same pinned
+# container as the accessibility check, without network. The site is served
+# without compression, so real numbers on the server are a little better.
+# Reports (HTML and JSON) land in .lighthouse/.
+
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+
+IMAGE="$(sed -n 's/^PA11Y_IMAGE="\([^"]*\)".*/\1/p' scripts/check)"
+
+rm -rf public
+scripts/hugo build --gc --minify --quiet
+
+if (( $# )); then
+  pages=("$@")
+else
+  pages=("" "projekte/")
+  post="$(cd public && find blog -mindepth 2 -name index.html | sort | head -n 1)"
+  if [[ -n "$post" ]]; then
+    pages+=("${post%index.html}")
+  else
+    echo "Note: there is no blog post yet, so none is measured." >&2
+  fi
+fi
+
+if [[ ! -d tools/lighthouse/node_modules ]]; then
+  # Behind a TLS-inspecting proxy npm needs the host's CA bundle.
+  ca=()
+  if [[ -n "${NODE_EXTRA_CA_CERTS:-}" && -f "$NODE_EXTRA_CA_CERTS" ]]; then
+    ca=(-v "$NODE_EXTRA_CA_CERTS:/host-ca.crt:ro,Z" -e NODE_EXTRA_CA_CERTS=/host-ca.crt)
+  fi
+  podman run --rm --user root -e PUPPETEER_SKIP_DOWNLOAD=1 "${ca[@]}" \
+    -v "$root/tools/lighthouse:/work:Z" -w /work "$IMAGE" \
+    npm ci --no-audit --no-fund --ignore-scripts
+fi
+
+rm -rf .lighthouse
+mkdir -p .lighthouse
+names=()
+pairs=()
+for page in "${pages[@]}"; do
+  name="${page%/}"
+  name="${name//\//_}"
+  names+=("${name:-home}")
+  pairs+=("$page" "${name:-home}")
+done
+
+podman run --rm --network none --user root \
+  -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+  -v "$root/public:/site:ro,Z" -v "$root/tools/lighthouse:/work:ro,Z" \
+  -v "$root/.lighthouse:/out:Z" -w /work "$IMAGE" \
+  sh -c '
+    export CHROME_PATH="$(find "$PUPPETEER_CACHE_DIR/chrome" -name chrome -type f | head -n 1)"
+    python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+    sleep 1
+    while [ "$#" -gt 0 ]; do
+      node_modules/.bin/lighthouse "http://localhost:8080/$1" --quiet \
+        --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
+        --output json --output html --output-path "/out/$2" || exit 1
+      shift 2
+    done' sh "${pairs[@]}"
+
+python3 -I - "${names[@]}" <<'PY'
+import json
+import sys
+
+failed = False
+for name in sys.argv[1:]:
+    report = json.load(open(f".lighthouse/{name}.report.json", encoding="utf-8"))
+    scores = {c["title"]: round((c["score"] or 0) * 100) for c in report["categories"].values()}
+    ok = all(score == 100 for score in scores.values())
+    failed |= not ok
+    print(("ok   " if ok else "FAIL ") + report["finalDisplayedUrl"] + ": "
+          + ", ".join(f"{title} {score}" for title, score in scores.items()))
+    if not ok:
+        for category in report["categories"].values():
+            for ref in category["auditRefs"]:
+                audit = report["audits"][ref["id"]]
+                if ref.get("weight") and audit["score"] is not None and audit["score"] < 1:
+                    print(f"       {category['title']}: {audit['title']}"
+                          + (f" ({audit['displayValue']})" if audit.get("displayValue") else ""))
+print("Reports: .lighthouse/*.report.html")
+sys.exit(1 if failed else 0)
+PY

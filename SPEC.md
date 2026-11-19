@@ -216,6 +216,10 @@ fehlschlägt:
 6. **HTML valide:** Prüfung mit einem HTML-Validator.
 7. **Barrierefreiheit:** automatischer Check auf Kontraste, Alt-Texte, Labels
    und Überschriftenhierarchie.
+8. **Kontrast auf dem Foto:** Text auf dem Startfoto wird gegen die echten
+   Pixel gemessen (`SPEC-design-r3.md`).
+9. **Größenbudget:** Die Startseite wird in einem Browser geladen und das
+   Übertragene gegen das Budget aus `SPEC-design-r3.md` gerechnet.
 
 Die Werkzeuge für 5 bis 7 laufen als Container über podman (lokal) bzw.
 docker (CI). Im System wird nichts installiert, und jedes Image ist auf eine
@@ -233,7 +237,7 @@ schiebt. Der SSH-Schlüssel liegt als GitHub Secret. Bis der Server existiert,
 bleibt der Deploy-Job deaktiviert, der Check-Job läuft trotzdem.
 
 Manuell vor jedem größeren Release: Lighthouse auf Start, Projektübersicht und
-einem Blogpost, mobil.
+einem Blogpost, mobil, mit `scripts/lighthouse`.
 
 ## Sicherheit
 
@@ -271,28 +275,33 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 
 ## Success Criteria
 
-- [ ] `public/` enthält kein ausführbares JavaScript (Prüfung 2).
-- [ ] Lighthouse mobil auf Start, Projekte und Blogpost: jeweils 100 in
-      Performance, Accessibility, Best Practices und SEO.
-- [ ] Startseite insgesamt unter 200 KB übertragen, inklusive Foto und Schriften.
-- [ ] Jede Seite hat `<title>`, Meta-Description, Canonical, `og:*`- und
+- [x] `public/` enthält kein ausführbares JavaScript (Prüfung 2).
+- [x] Lighthouse mobil auf Start, Projekte und Blogpost: jeweils 100 in
+      Performance, Accessibility, Best Practices und SEO. Gemessen am
+      2026-11-19 mit `scripts/lighthouse`, lokal und ohne Kompression, der
+      Blogpost war ein Testpost. Auf dem Server noch einmal messen.
+- [x] Größenbudget der Startseite nach `SPEC-design-r3.md`: ohne Foto unter
+      200 KB, auf dem Handy insgesamt höchstens 350 KB, größte Stufe des Fotos
+      höchstens 250 KB (Prüfung 9). Das ersetzt „insgesamt unter 200 KB
+      inklusive Foto“.
+- [x] Jede Seite hat `<title>`, Meta-Description, Canonical, `og:*`- und
       Twitter-Card-Tags mit Bild sowie `hreflang`-Verweise auf die andere
       Sprache und `x-default`.
-- [ ] Die Startseite hat JSON-LD `Person` mit Name, Foto und Profil-Links
-      (`sameAs`).
-- [ ] `sitemap.xml` mit beiden Sprachen, `robots.txt`, RSS-Feed für das Blog je
+- [x] Die Startseite hat JSON-LD `Person` mit Name, Foto und Profil-Links
+      (`sameAs`). Der Rich-Results-Test steht aus, bis die Seite online ist.
+- [x] `sitemap.xml` mit beiden Sprachen, `robots.txt`, RSS-Feed für das Blog je
       Sprache.
 - [ ] Kontraste erfüllen WCAG 2.2 AA in Hell und Dunkel. Alles ist per Tastatur
       bedienbar, mit sichtbarem Fokus.
-- [ ] Jede Seite hat einen Sprachumschalter, der auf die *übersetzte Seite*
+- [x] Jede Seite hat einen Sprachumschalter, der auf die *übersetzte Seite*
       führt, nicht auf die Startseite.
-- [ ] Ein neues Projekt oder ein neuer Blogpost entsteht durch Anlegen von
+- [x] Ein neues Projekt oder ein neuer Blogpost entsteht durch Anlegen von
       Markdown-Dateien, ohne Änderung an `layouts/`.
-- [ ] Footer-Badge und Kaomojis sind vorhanden. Die 404-Seite gibt es in beiden
+- [x] Footer-Badge und Kaomojis sind vorhanden. Die 404-Seite gibt es in beiden
       Sprachen.
 - [ ] Alle bisherigen Inhalte sind übernommen und übersetzt. Die alten URLs
       leiten weiter.
-- [ ] `scripts/check` läuft grün.
+- [x] `scripts/check` läuft grün.
 
 ## Boundaries
 

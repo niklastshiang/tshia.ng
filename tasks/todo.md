@@ -234,7 +234,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 
 ## Phase 5: Abnahme
 
-- [ ] **Task 16: Größenbudget, Lighthouse und Weiterleitungsliste**
+- [x] **Task 16: Größenbudget, Lighthouse und Weiterleitungsliste**
   - Was: `scripts/check` prüft, dass die Startseite einschließlich Ressourcen
     unter 200 KB bleibt. Lighthouse läuft mobil auf Start, Projekte und einem
     Post. Die Weiterleitungen alter URLs (`/now/`, `/tools/`, `/book/`)
@@ -245,6 +245,13 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Prüfen: Lighthouse-Berichte (4×100), `scripts/check`.
   - Dateien: `scripts/check`, `docs/redirects.md`
   - Größe: S · Abhängig von: 15
+  - Stand 2026-11-19: gebaut. Budget nach SPEC-design-r3 als Prüfung 9
+    (`scripts/lib/page_weight.js`): Start mobil 190 KB mit Foto, 110 KB ohne.
+    `scripts/lighthouse` (Lighthouse 13.6.0 im Container): 4×100 auf Start,
+    Projekte und einem Testpost. Dabei gefunden und behoben: Favicon fehlte
+    (vorläufiges „N“ auf Orange), Vorschaubild fehlte auf den meisten Seiten
+    (jetzt Startfoto als Rückfall, JPEG). Offen in SPEC.md: Tastaturbedienung
+    von Hand prüfen, alte URLs leiten erst mit dem Server weiter.
 
 - [ ] **Task 17: Sicherheit im Repo nach SPEC.md, „Sicherheit“**
   - Was: Actions auf Commit-SHAs pinnen, minimale `permissions`, Dependabot

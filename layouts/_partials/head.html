@@ -22,10 +22,15 @@
 {{- end }}
 
 {{- /* Open Graph and Twitter card. The image comes from the page's
-       front matter (image: in its bundle) or site.Params.image. */}}
+       front matter (image: in its bundle), then site.Params.image, then the
+       photo of the home page, so every page has one. JPEG, because not every
+       service that builds link previews reads WebP. Twitter takes title,
+       description and image from the og: tags. */}}
 {{- $image := "" }}
-{{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $image = (.Fill "1200x630 webp").Permalink }}{{ end }}{{ end }}
-{{- if and (not $image) site.Params.image }}{{ with resources.Get site.Params.image }}{{ $image = (.Fill "1200x630 webp").Permalink }}{{ end }}{{ end }}
+{{- $format := "1200x630 jpg q82" }}
+{{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
+{{- if and (not $image) site.Params.image }}{{ with resources.Get site.Params.image }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
+{{- if not $image }}{{ with site.Home.Params.hero }}{{ with site.Home.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}{{ end }}
 <meta property="og:title" content="{{ .Title | default site.Title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
@@ -37,6 +42,8 @@
 {{- end }}
 {{- with $image }}
 <meta property="og:image" content="{{ . }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {{- else }}
 <meta name="twitter:card" content="summary">
@@ -44,6 +51,9 @@
 
 {{- $css := slice "css/fonts.css" "css/tokens.css" "css/base.css" "css/layout.css" "css/components.css" -}}
 {{- $css = apply $css "resources.Get" "." | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

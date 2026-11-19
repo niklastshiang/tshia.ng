@@ -4,7 +4,7 @@
 # ("Testing Strategy"). Exits non-zero on the first failing check.
 # Run before every commit; CI runs the same script.
 #
-# Steps 5-7 run in containers pinned by digest, so nothing is installed on
+# Steps 5-9 run in containers pinned by digest, so nothing is installed on
 # the system. They need podman (preinstalled on GitHub's Ubuntu runners).
 
 set -euo pipefail
@@ -77,6 +77,16 @@ for scheme in light dark; do
     sh -c "python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
            sleep 1
            node /checks/photo_contrast.js $scheme '' en/"
+done
+
+step "9. Size budget of the home page"
+for scheme in light dark; do
+  run --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+    -v "$root/public:/site:ro,Z" -v "$root/tools/pa11y:/work:ro,Z" \
+    -v "$root/scripts/lib:/checks:ro,Z" "$PA11Y_IMAGE" \
+    sh -c "python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+           sleep 1
+           node /checks/page_weight.js $scheme '' en/"
 done
 
 printf '\nAll checks passed.\n'

@@ -7,7 +7,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 ## Wo wir stehen
 
 - **Phase 1 und 2 fertig:** Tasks 1–7. Gepinnter Hugo-Build, `scripts/check`
-  mit sieben Prüfungen, CI auf GitHub. Design entschieden: R3,
+  mit inzwischen neun Prüfungen, CI auf GitHub. Design entschieden: R3,
   [ADR 0002](../docs/adr/0002-design-r3.md).
 - **Phase 3 fertig (2026-11-19):** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
@@ -21,7 +21,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   ([ADR 0004](../docs/adr/0004-figtree-fuer-fliesstext.md)), mehr Abstand um
   Überschriften im Blog und auf Listenseiten, Fuß ohne Trennpunkte, Pfeil
   hinter jedem Link nach außen (CSS, `a[href^="http"]`, nur in Chromium
-  geprüft). Als Nächstes: Phase 5 (Tasks 16 und 17).
+  geprüft).
+- **Phase 5:** Task 16 (Größenbudget als Prüfung 9, `scripts/lighthouse`,
+  [`docs/redirects.md`](../docs/redirects.md)) ist gebaut (2026-11-19).
+  Task 17 (Sicherheit im Repo) ist als Nächstes dran.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
@@ -36,6 +39,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `niklastshiang/menschen-halten` ist veraltet (Stand 2026-09-22).
 
 ## Bekannte Platzhalter und Lücken
+
+- Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist ein
+  vorläufiges „N“ auf Orange von Claude, damit Browser kein 404 bekommen.
+  Niklas entscheidet, ob es bleibt.
+- Tastaturbedienung mit sichtbarem Fokus ist nicht von Hand geprüft
+  (Erfolgskriterium in SPEC.md, noch offen).
 
 - Datenschutz: Der Hosting-Abschnitt ist ein Platzhalter, bis der eigene
   Server steht. Die Server-Spec ist ein eigenes Projekt.
