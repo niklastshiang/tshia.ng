@@ -27,7 +27,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "9c02523c0921778c3fa03589aeb3e57d1a2b3f701aca63abd48f34567488c0af"
+source_hash: "fe814b7fd78875d362b1412c25dcc123981742b162fdd08c65aa9e63691eea78"
 ---
 
 I'm a beginner on the drums. Do you know how hard it is to find sheet music for even slightly niche music? I do, because I looked.

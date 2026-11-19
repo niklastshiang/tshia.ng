@@ -31,8 +31,8 @@ gallery:
 
 Ich bin Anfänger am Schlagzeug. Weißt du, wie schwer es ist, Noten für auch nur ein bisschen abseitige Musik zu finden? Ich schon, denn ich habe gesucht.
 
-Dann habe ich ein paar Dienste gefunden, die Songs in Noten umschreiben. Aber ich bin nicht verrückt genug, 20 € auszugeben, wenn ich schon ein laufendes KI-Abo habe.
+Dann habe ich ein paar Dienste gefunden, die Songs in Noten umschreiben. Aber ich bin nicht bescheuert genug, 20 € auszugeben, wenn ich schon ein laufendes KI-Abo habe.
 
-Und schwupps war der Gedanke geboren: Das nachzubauen kann ja kein Hexenwerk sein. Noch besser: lokal, damit es auf meinem eigenen PC läuft.
+Und zack war der Gedanke geboren: Das nachzubauen kann ja kein Hexenwerk sein. Noch besser: lokal, damit es auf meinem eigenen PC läuft.
 
-Ein wahr gewordener Traum.
+Ein Träumchen, das wahr wird.
