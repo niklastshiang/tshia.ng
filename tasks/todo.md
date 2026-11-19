@@ -156,7 +156,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `layouts/blog/list.html`, `single.html`,
     `layouts/_partials/kaomoji.html`, `data/kaomoji.yaml`,
     `content/blog/_index.{de,en}.md`
-  - Stand 2026-11-19: gebaut (`layouts/blog/section.html`, `page.html`,
+  - Abgenommen 2026-11-19. Gebaut als `layouts/blog/section.html`, `page.html`,
     eigenes `section.rss.xml`). Teaser und Tags aus SPEC-design-r3 (6, 7) sind
     gleich mit drin, Tag-Seiten über `layouts/term.html`. Es gibt noch keinen
     Post, die Liste zeigt den leeren Zustand. Mit einem Testpost geprüft und
