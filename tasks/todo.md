@@ -275,5 +275,6 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     und `target="_blank"` ohne `rel="noopener"` ab.
 
 ### Checkpoint E
-- [ ] Alle Success Criteria aus SPEC.md erfüllt (Deployment folgt mit der Server-Spec)
-- [ ] Freigabe durch Niklas
+- [x] Alle Success Criteria aus SPEC.md erfüllt (Deployment folgt mit der Server-Spec).
+      Offen bleibt nur „Die alten URLs leiten weiter“, das geht erst mit dem Server.
+- [x] Freigabe durch Niklas (2026-11-19)

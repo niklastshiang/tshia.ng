@@ -26,7 +26,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   [`docs/redirects.md`](../docs/redirects.md)) ist gebaut (2026-11-19).
   Task 17 (Sicherheit im Repo: Prüfung 10, Dependabot, `security.txt`,
   [`docs/security-headers.md`](../docs/security-headers.md)) ist gebaut
-  (2026-11-19). Offen ist Checkpoint E: Freigabe durch Niklas.
+  (2026-11-19).
+- **V1 ist freigegeben (Niklas, 2026-11-19, Checkpoint E).** Alle 17 Tasks
+  sind erledigt. Online geht die Seite erst mit der Server-Spec (eigenes
+  Projekt), Eingaben dafür: `docs/redirects.md` und
+  `docs/security-headers.md`. Danach noch: Weiterleitungen prüfen,
+  Rich-Results-Test, Lighthouse auf dem Server.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
