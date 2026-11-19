@@ -40,8 +40,10 @@ beginnt mit einem Vollbild-Foto und bekommt ein hervorgehobenes Projekt.
    Projekt erscheint als erste Karte, in Orange, mit „Neu!“-Abzeichen. Hat
    mehr als ein Projekt `highlight`, bricht der Build mit einer Fehlermeldung
    ab. `featured` bestimmt weiterhin, was auf die Startseite kommt.
-4. **Schriften:** Unbounded (400, 500, 800) und Pixelify Sans (500), selbst
-   gehostet als WOFF2, auf Latin Basic und Latin-1 gesubsettet.
+4. **Schriften:** Unbounded (500, 800) für Überschriften und Navigation,
+   Figtree (400, 400 kursiv, 700) für Fließtext
+   ([ADR 0004](docs/adr/0004-figtree-fuer-fliesstext.md)) und Pixelify Sans
+   (500), selbst gehostet als WOFF2, auf Latin Basic und Latin-1 gesubsettet.
 5. **Pixel-Art** steht nur noch in Pixelify Sans für Status, Datum und „Neu!“.
    Pixel-Avatar und Pixel-Icons entfallen.
 

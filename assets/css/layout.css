@@ -16,6 +16,7 @@ main,
   gap: 0.75rem 1.5rem;
   align-items: center;
   padding-block: 22px;
+  font-family: var(--font);
 }
 
 .site-title {
@@ -63,7 +64,42 @@ main > article,
 
 main > article h2,
 .prose h2 {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  line-height: 1.15;
+}
+
+main > article h3,
+.prose h3 {
+  margin-top: 1rem;
+  line-height: 1.2;
+}
+
+/* Title, date and tags of a post. */
+.post > header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 1rem;
+}
+
+/* List pages (blog, projects, tags) put title, intro and list straight
+   into main. */
+main > * + * {
+  margin-top: 1.25rem;
+}
+
+main > h1 + h2 {
+  margin-top: 1.75rem;
+  line-height: 1.15;
+}
+
+main > p {
+  max-width: var(--measure);
+}
+
+main > .post-list,
+main > .empty-state {
+  margin-top: 2.5rem;
 }
 
 main > article ul,
@@ -74,9 +110,11 @@ main > article ul,
 .site-footer {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   padding-block: 28px 48px;
   color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .site-footer::before {
@@ -88,17 +126,20 @@ main > article ul,
 .site-footer ul {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px 1.5em;
   padding: 0;
   list-style: none;
 }
 
-.site-footer li + li::before {
-  content: "·";
-  padding-inline: 0.5em;
+.site-footer a {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
 }
 
 .site-footer .profiles {
   color: var(--fg);
+  font-family: var(--font);
+  font-weight: 500;
 }
 
 /* Home page: the hero is full-bleed, so main has no frame of its own. */
@@ -195,6 +236,7 @@ main > article ul,
 }
 
 .more {
+  font-family: var(--font);
   text-align: center;
   font-weight: 500;
 }

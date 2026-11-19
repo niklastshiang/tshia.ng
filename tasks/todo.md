@@ -201,7 +201,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Stand 2026-11-19: zusammen mit Task 14 gebaut. Schriften von Fontsource
     (Latin-Subset, OFL), `assets/css/fonts.css`.
 
-- [ ] **Task 14: Layout und Komponenten im neuen Stil**
+- [x] **Task 14: Layout und Komponenten im neuen Stil**
   - Was: Header, Startseite, Projektkarten, Projektseite, Blogliste und Post im
     gewählten Stil, mobil zuerst.
   - Fertig, wenn: alle Seitentypen bei 360 px und bei 1440 px dem Entwurf
@@ -210,9 +210,12 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Dateien: `assets/css/layout.css`, `components.css`, gegebenenfalls kleine
     Markup-Anpassungen in `layouts/`
   - Größe: M · Abhängig von: 13, 12
-  - Stand 2026-11-19: gebaut, wartet auf Niklas' Abnahme. Mobil füllt das
+  - Abgenommen 2026-11-19. Mobil füllt das
     Foto den Bildschirm (Niklas' Änderung). Neuer Prüfschritt 8 in
     `scripts/check` für den Kontrast auf dem Foto.
+  - Nach Niklas' erster Durchsicht (2026-11-19): Figtree für Fließtext
+    (ADR 0004), Abstände um Überschriften, Fuß aufgeräumt (Unterstrich in
+    Textfarbe), Pfeil an Links nach außen. Der Pfeil ist nur in Chromium geprüft, nicht in Firefox.
 
 - [x] **Task 15: Pixel-Akzente** (entfällt, SPEC-design-r3.md Punkt 5: keine Pixel-Icons und kein Pixel-Avatar)
   - Was: Pixel-Icons für Projektarten, Navigation und Profile (als SVG oder
@@ -226,8 +229,8 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Größe: M · Abhängig von: 14
 
 ### Checkpoint D
-- [ ] Die Seite sieht aus wie entschieden, in Hell und Dunkel
-- [ ] Review mit Niklas
+- [x] Die Seite sieht aus wie entschieden, in Hell und Dunkel
+- [x] Review mit Niklas (2026-11-19)
 
 ## Phase 5: Abnahme
 

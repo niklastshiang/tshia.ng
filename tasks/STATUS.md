@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-11-19, zweite Session.
+Zuletzt aktualisiert: 2026-11-19, dritte Session.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -13,8 +13,15 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
   Task 10 (Buch) ist als Platzhalter angelegt. Task 11 (Blog mit Teaser,
   Tags, RSS und Kaomojis) ist abgenommen. Task 12 (Startseite, 404,
-  Metadaten) ist abgenommen. Phase 4 (Design R3) ist gebaut und wartet auf
-  Niklas' Abnahme. Task 15 (Pixel-Akzente) entfällt laut SPEC-design-r3.
+  Metadaten) ist abgenommen.
+- **Phase 4 fertig (2026-11-19):** Design R3 ist gebaut und abgenommen
+  (Tasks 13 und 14, Checkpoint D). Task 15 (Pixel-Akzente) entfällt laut SPEC-design-r3.
+- **Änderungen bei der Abnahme von Phase 4 (Niklas, 2026-11-19):**
+  Fließtext jetzt in Figtree statt Unbounded
+  ([ADR 0004](../docs/adr/0004-figtree-fuer-fliesstext.md)), mehr Abstand um
+  Überschriften im Blog und auf Listenseiten, Fuß ohne Trennpunkte, Pfeil
+  hinter jedem Link nach außen (CSS, `a[href^="http"]`, nur in Chromium
+  geprüft). Als Nächstes: Phase 5 (Tasks 16 und 17).
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
@@ -37,8 +44,6 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Shortcode dafür fehlt noch.
 - `https://stickler.tshia.ng` antwortet noch mit 404. Die Projektseite
   verlinkt trotzdem darauf.
-- Die Kopfnavigation und das Layout sind noch das Basis-CSS. Das Design R3
-  wird in Phase 4 umgesetzt (Tasks 13–15).
 - Profile: Signal (Link aus der App, seit 2026-11-19), Telegram, GitHub.
   Codeberg ist seit 2026-11-19 nicht mehr dabei.
 - Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`
