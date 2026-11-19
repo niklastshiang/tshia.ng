@@ -1,5 +1,6 @@
-# Kaomojis for fixed spots: end of a post, empty states, 404 (SPEC.md,
-# "Easter Eggs"). The partial kaomoji.html picks one per page, the same
+# Kaomojis for fixed spots: end of a post and empty states (SPEC.md,
+# "Easter Eggs"). The 404 page has its own shrug (layouts/404.html).
+# The partial kaomoji.html picks one per page, the same
 # one on every build.
 - "\\(^-^)/"
 - "d(ᴗ_ᴗ)b"
@@ -10,6 +11,5 @@
 - "(╯°□°)╯︵ ┻━┻"
 - "┬─┬ノ( º _ ºノ)"
 - "(•_•) ( •_•)>⌐■-■ (⌐■_■)"
-- "¯\\_(ツ)_/¯"
 - "(っ˘ڡ˘ς)"
 - "ᕕ( ᐛ )ᕗ"

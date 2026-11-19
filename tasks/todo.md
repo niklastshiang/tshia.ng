@@ -163,7 +163,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     ihn wieder gelöscht.
   - Größe: M · Abhängig von: 4, 6
 
-- [ ] **Task 12: Startseite, 404 und Metadaten für Suchmaschinen**
+- [x] **Task 12: Startseite, 404 und Metadaten für Suchmaschinen**
   - Was: Die Startseite bekommt Foto-Platzhalter, Kurzvorstellung (aus dem
     alten Aloha-Text), Projekte mit `featured` und die neuesten Posts. Dazu
     JSON-LD `Person` mit `sameAs`, 404 in beiden Sprachen mit Kaomoji,
@@ -176,16 +176,16 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `layouts/_partials/jsonld.html`, `content/_index.{de,en}.md`,
     `layouts/robots.txt`
   - Größe: M · Abhängig von: 9, 11
-  - Stand 2026-11-19: gebaut, wartet auf Niklas' Abnahme. Statt Platzhalter
+  - Abgenommen 2026-11-19. Statt Platzhalter
     gibt es schon das echte Startfoto (srcset bis 2400 px, größte Stufe
     114 KB). Kurzvorstellung aus dem Aloha-Text; „Mein neuestes Buch“ und
     „Was bei mir abgeht“ ersetzen die Projekt-Karten und der Jetzt-Link im
     Foto. Der Rich-Results-Test steht noch aus (braucht die Seite online).
 
 ### Checkpoint C
-- [ ] Alle Seiten aus der Spec existieren in beiden Sprachen
-- [ ] Neues Projekt und neuer Post ohne Änderung an `layouts/` möglich
-- [ ] Review mit Niklas
+- [x] Alle Seiten aus der Spec existieren in beiden Sprachen
+- [x] Neues Projekt und neuer Post ohne Änderung an `layouts/` möglich
+- [x] Review mit Niklas (2026-11-19)
 
 ## Phase 4: Design umsetzen
 
