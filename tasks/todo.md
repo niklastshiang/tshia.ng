@@ -132,7 +132,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `_partials/projects.html` (Reihenfolge, Abbruch bei zwei `highlight`) und
     `project-meta.html`.
 
-- [ ] **Task 10: Buch als Projekt mit Platzhalter**
+- [x] **Task 10: Buch als Projekt mit Platzhalter**
   - Was: „Menschen halten für Anfänger“ wird mit Cover aus dem Zola-Repo,
     Platzhaltertext und Status `in-arbeit` angelegt. Links sind ausgeblendet,
     solange keine existieren.
@@ -140,6 +140,8 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     `example.org`-Links mehr vorkommen.
   - Prüfen: `scripts/check`, `grep -r example.org public/` ist leer.
   - Dateien: `content/projekte/menschen-halten-fuer-anfaenger/{index.de.md,index.en.md,cover.webp}`
+  - Stand 2026-11-19: angelegt ohne Cover (Niklas hat noch keins) und ohne
+    Links. Einzeiler aus dem README des Buch-Repos, Text ist `[DEIN TEXT]`.
   - Größe: S · Abhängig von: 9
 
 - [ ] **Task 11: Blog mit Liste, Post, RSS und Kaomojis**

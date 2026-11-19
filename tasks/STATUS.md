@@ -11,7 +11,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   [ADR 0002](../docs/adr/0002-design-r3.md).
 - **Phase 3 läuft:** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
   Task 9 (Projekte, Stickler, Bild-Partial) ist abgenommen (2026-11-19).
-  Als Nächstes kommt Task 10 (Buch).
+  Task 10 (Buch) ist als Platzhalter angelegt. Als Nächstes kommt Task 11
+  (Blog).
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
   (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
   [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
@@ -19,10 +20,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 ## Offene Fragen an Niklas
 
-1. **Für Task 10 (Buch):** Welches Cover? Das Zola-Repo mit
-   `content/book/cover.webp` ist hier nicht erreichbar. Im Repo
-   `menschen-halten` liegt `cover/cover_1.jpg`, ein mit Gemini erzeugter
-   Entwurf im Stil des Lustigen Taschenbuchs.
+1. **Buchseite:** Text (`[DEIN TEXT]`), Cover und Links fehlen noch. Das
+   Buch-Repo liegt aktiv auf Codeberg, der GitHub-Spiegel
+   `niklastshiang/menschen-halten` ist veraltet (Stand 2026-09-22).
 
 ## Bekannte Platzhalter und Lücken
 
@@ -53,8 +53,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   im Repo (3200 px, ohne Metadaten), es ist eine Page Resource der Startseite. Niklas darf die Fotos ohne
   Namensnennung nutzen.
 - **Altes Zola-Repo** (Quelle der Inhalte): `~/Projekte/Website/zola/testing`.
-  Alles Nötige ist schon übernommen, nur das Buch-Cover
-  (`content/book/cover.webp`) kommt in Task 10 noch dazu.
+  Alles Nötige ist übernommen. Ein Buch-Cover gibt es noch nicht.
 - **Stickler** (Screenshots, Icon, Rechtstexte): Repo
   `niklastshiang/stickler`, Bilder unter `site/images/`. Lokal geklont neben
   diesem Repo (`../stickler`). Die verwendeten Bilder liegen als Kopie in
