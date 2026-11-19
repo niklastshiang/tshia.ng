@@ -39,9 +39,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   verlinkt trotzdem darauf.
 - Die Kopfnavigation und das Layout sind noch das Basis-CSS. Das Design R3
   wird in Phase 4 umgesetzt (Tasks 13–15).
-- Signal-Link fehlt (`params.profiles` in `hugo.toml`). Benutzername ist
-  `niklastshiang.1337`, gebraucht wird der Link aus der Signal-App. Codeberg
-  ist seit 2026-11-19 nicht mehr unter den Profilen.
+- Profile: Signal (Link aus der App, seit 2026-11-19), Telegram, GitHub.
+  Codeberg ist seit 2026-11-19 nicht mehr dabei.
 - Im Fußmenü steht „Meine Werkzeuge“ (Seitentitel). Ein kürzerer `linkTitle`
   wäre schöner.
 

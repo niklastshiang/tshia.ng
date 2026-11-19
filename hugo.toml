@@ -36,7 +36,7 @@ enableRobotsTXT = true
   # An entry without url is left out.
   [[params.profiles]]
     name = "Signal"
-    url = ""
+    url = "https://signal.me/#eu/qZ60Ry-DRayopbMHJjjkUTjgCZDgsfWLhMkQNytS-4dZNMJfFiZDoak-DYhF0nW3"
   [[params.profiles]]
     name = "Telegram"
     url = "https://t.me/niklastshiang"
