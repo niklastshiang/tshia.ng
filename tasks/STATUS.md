@@ -10,7 +10,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   mit sieben Prüfungen, CI auf GitHub. Design entschieden: R3,
   [ADR 0002](../docs/adr/0002-design-r3.md).
 - **Phase 3 läuft:** Task 8 (einfache Seiten) ist abgenommen (2026-11-19).
-  Als Nächstes kommt Task 9 (Projekte).
+  Task 9 (Projekte, Stickler, Bild-Partial) ist gebaut und wartet auf
+  Niklas' Abnahme.
 - **Änderungs-Spec [`SPEC-design-r3.md`](../SPEC-design-r3.md):** freigegeben
   (2026-11-19), mit Hell und Dunkel statt „nur dunkel“, siehe
   [ADR 0003](../docs/adr/0003-hell-und-dunkel.md). Sie muss noch in `SPEC.md`
@@ -18,15 +19,20 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 ## Offene Fragen an Niklas
 
-1. **Für Task 9 (Projekte)** fehlen der Einzeiler und die Beschreibung zu
-   Stickler.
+1. **Task 9 abnehmen:** `/projekte/` und `/projekte/stickler/` ansehen.
+   Bei Stickler ist ausnahmsweise Englisch das Original (Niklas' Text aus dem
+   Repo), die deutsche Fassung hat Claude übersetzt. Niklas soll sie
+   gegenlesen.
 
 ## Bekannte Platzhalter und Lücken
 
 - Datenschutz: Der Hosting-Abschnitt ist ein Platzhalter, bis der eigene
   Server steht. Die Server-Spec ist ein eigenes Projekt.
-- Bilder werden noch unverarbeitet ausgeliefert (`memes.jpg` auf der
-  Werkzeuge-Seite). Das Bild-Partial mit `srcset` kommt in Task 9.
+- `memes.jpg` auf der Werkzeuge-Seite wird noch unverarbeitet ausgeliefert.
+  Das Bild-Partial (`_partials/image.html`) gibt es seit Task 9, ein
+  Shortcode dafür fehlt noch.
+- `https://stickler.tshia.ng` antwortet noch mit 404. Die Projektseite
+  verlinkt trotzdem darauf.
 - Die Kopfnavigation und das Layout sind noch das Basis-CSS. Das Design R3
   wird in Phase 4 umgesetzt (Tasks 13–15).
 - `content/hero.jpg` landet bisher unverarbeitet (1 MB) auch in `public/`. In
@@ -49,8 +55,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - **Altes Zola-Repo** (Quelle der Inhalte): `~/Projekte/Website/zola/testing`.
   Alles Nötige ist schon übernommen, nur das Buch-Cover
   (`content/book/cover.webp`) kommt in Task 10 noch dazu.
-- **Stickler** (Screenshots, Icon, Rechtstexte):
-  `~/Projekte/Coding/2026-11-11_Stickler`, dort unter `site/images/`.
+- **Stickler** (Screenshots, Icon, Rechtstexte): Repo
+  `niklastshiang/stickler`, Bilder unter `site/images/`. Lokal geklont neben
+  diesem Repo (`../stickler`). Die verwendeten Bilder liegen als Kopie in
+  `content/projekte/stickler/`.
 
 ## Arbeitsregeln, die sich ergeben haben
 

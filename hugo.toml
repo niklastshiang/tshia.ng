@@ -22,6 +22,11 @@ enableRobotsTXT = true
     label = "English"
     [languages.en.params]
       description = "Niklas Tshiang Tshiananga writes books and builds apps. This is where all of it lives."
+    # English URLs for the German section names (SPEC.md, "Seiten").
+    [languages.en.permalinks.section]
+      projekte = "/projects/"
+    [languages.en.permalinks.page]
+      projekte = "/projects/:slug/"
 
 [params]
   author = "Niklas Tshiang Tshiananga"

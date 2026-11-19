@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- /* Groups by kind. The group of the highlighted project comes first,
+         the others follow in the order of their first project. */}}
+  {{- $kinds := slice }}
+  {{- range partial "projects.html" . }}
+    {{- if not (in $kinds .Params.kind) }}{{ $kinds = $kinds | append .Params.kind }}{{ end }}
+  {{- end }}
+  {{- range $kinds }}
+    {{- $kind := . }}
+    <section class="project-group" aria-labelledby="kind-{{ $kind }}">
+      <h2 id="kind-{{ $kind }}">{{ T (printf "kind_%s" $kind) 2 }}</h2>
+      <div class="project-grid">
+        {{- range where (partial "projects.html" $) "Params.kind" $kind }}
+        {{ partial "project-card.html" . }}
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+{{ end }}

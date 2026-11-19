@@ -1,0 +1,14 @@
+{{- /*
+  The projects of the current language, in display order: the highlighted
+  project first, then by weight (SPEC-design-r3.md, "Hervorgehobenes
+  Projekt"). Fails the build if more than one project has highlight: true.
+*/ -}}
+{{- $all := where site.RegularPages "Section" "projekte" -}}
+{{- $highlighted := where $all "Params.highlight" true -}}
+{{- if gt (len $highlighted) 1 -}}
+  {{- $paths := slice }}{{ range $highlighted }}{{ $paths = $paths | append .File.Path }}{{ end -}}
+  {{- errorf "Only one project may have highlight: true, found %d: %s" (len $highlighted) (delimit $paths ", ") -}}
+{{- end -}}
+{{- $rest := where $all "Params.highlight" "!=" true -}}
+{{- $ordered := $highlighted | append $rest.ByWeight -}}
+{{- return $ordered -}}

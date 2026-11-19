@@ -1,0 +1,58 @@
+{{- /*
+  Responsive image from a page resource (SPEC.md, "Fotos").
+
+  Raster images become WebP in several widths with srcset, width and height
+  (no layout shift). SVGs are passed through as they are.
+
+  Params (dict):
+    img       the resource (required)
+    alt       alt text; "" marks the image as decorative
+    sizes     sizes attribute, default "100vw"
+    dark      optional resource shown when the system is in dark mode
+    pixel     true for pixel art: Nearest-Neighbor scaling, image-rendering: pixelated
+    width     display width for SVGs (they have no intrinsic size here)
+    class     class for the img element
+    priority  true for the LCP image: eager loading, fetchpriority="high"
+*/ -}}
+{{- $img := .img -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- if .pixel }}{{ $class = trim (printf "%s pixelated" $class) " " }}{{ end -}}
+{{- $loading := cond (.priority | default false) "eager" "lazy" -}}
+{{- if eq $img.MediaType.SubType "svg" -}}
+  {{- $w := .width | default 128 -}}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" width="{{ $w }}" height="{{ $w }}"
+    {{- with $class }} class="{{ . }}"{{ end }} loading="{{ $loading }}">
+{{- else -}}
+  {{- $opts := dict "pixel" (.pixel | default false) -}}
+  {{- $main := partial "inline/image-srcset.html" (merge $opts (dict "img" $img)) -}}
+  {{- $sizes := .sizes | default "100vw" -}}
+  {{- with .dark }}<picture>
+    {{- $d := partial "inline/image-srcset.html" (merge $opts (dict "img" .)) }}
+    <source media="(prefers-color-scheme: dark)" srcset="{{ $d.srcset }}" sizes="{{ $sizes }}" width="{{ $d.src.Width }}" height="{{ $d.src.Height }}">
+  {{- end }}
+  <img src="{{ $main.src.RelPermalink }}" srcset="{{ $main.srcset }}" sizes="{{ $sizes }}"
+    width="{{ $main.src.Width }}" height="{{ $main.src.Height }}" alt="{{ $alt }}"
+    {{- with $class }} class="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async"
+    {{- if .priority }} fetchpriority="high"{{ end }}>
+  {{- with .dark }}</picture>{{ end -}}
+{{- end -}}
+
+{{- define "_partials/inline/image-srcset.html" -}}
+  {{- /* WebP in the standard widths up to the original width (at most
+         2400 px). Returns the srcset string and the largest variant. */ -}}
+  {{- $img := .img -}}
+  {{- $filter := cond .pixel "NearestNeighbor" "Lanczos" -}}
+  {{- $max := cond (gt $img.Width 2400) 2400 $img.Width -}}
+  {{- $widths := slice -}}
+  {{- range slice 320 640 960 1280 1600 2400 }}{{ if lt . $max }}{{ $widths = $widths | append . }}{{ end }}{{ end -}}
+  {{- $widths = $widths | append $max -}}
+  {{- $set := slice -}}
+  {{- $src := false -}}
+  {{- range $widths -}}
+    {{- $r := $img.Resize (printf "%dx webp %s" . $filter) -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- $src = $r -}}
+  {{- end -}}
+  {{- return dict "srcset" (delimit $set ", ") "src" $src -}}
+{{- end -}}

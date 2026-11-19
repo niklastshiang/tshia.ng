@@ -124,10 +124,13 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     ausgeliefert werden.
   - Prüfen: `scripts/check`, Testprojekt anlegen und wieder löschen, ohne
     `layouts/` anzufassen.
-  - Dateien: `layouts/projekte/list.html`, `single.html`,
+  - Dateien: `layouts/projekte/section.html`, `page.html`,
     `layouts/_partials/project-card.html`, `image.html`,
     `content/projekte/stickler/index.{de,en}.md`
   - Größe: M · Abhängig von: 4 · Braucht von Niklas: Stickler-Texte, Links, Icon
+  - Stand 2026-11-19: gebaut, wartet auf Niklas' Abnahme. Dazu kamen
+    `_partials/projects.html` (Reihenfolge, Abbruch bei zwei `highlight`) und
+    `project-meta.html`.
 
 - [ ] **Task 10: Buch als Projekt mit Platzhalter**
   - Was: „Menschen halten für Anfänger“ wird mit Cover aus dem Zola-Repo,

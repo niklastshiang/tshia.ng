@@ -7,3 +7,18 @@ legal_nav: Legal
 no_js_badge: This site runs without JavaScript. Does yours?
 last_updated: "Last updated:"
 date_format: "January 2, 2006"
+projects_title: Projects
+new_badge: New!
+links: Links
+screenshots: Screenshots
+more_projects: More projects
+# One entry per project kind: "one" names a single project, "other" heads the group.
+kind_app:
+  one: App
+  other: Apps
+kind_buch:
+  one: Book
+  other: Books
+status_in-arbeit: In progress
+status_erschienen: Published
+status_eingestellt: Discontinued

@@ -1,0 +1,14 @@
+{{- /* One project as a card: cover, title, one-liner, kind, status, year. */ -}}
+<article class="project-card{{ if .Params.highlight }} project-card--highlight{{ end }}">
+  {{- with .Params.cover }}{{ with $.Resources.GetMatch . }}
+  {{ partial "image.html" (dict "img" . "alt" "" "width" 64 "class" "project-card__cover" "sizes" "64px") }}
+  {{- end }}{{ end }}
+  <h3 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- if .Params.highlight }}
+  <p class="badge">{{ T "new_badge" }}</p>
+  {{- end }}
+  {{- with .Params.summary }}
+  <p class="project-card__summary">{{ . }}</p>
+  {{- end }}
+  {{ partial "project-meta.html" . }}
+</article>
