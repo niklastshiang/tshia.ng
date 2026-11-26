@@ -390,9 +390,10 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 
 ## Inhalte für V1
 
-- **Projekte:** Stickler (App), Menschen halten für Anfänger (Buch, Text folgt).
+- **Projekte:** Stickler (App), Menschen halten für Anfänger (Buch, Text folgt,
+  bis dahin mit `draft: true` ausgeblendet, 2026-11-26).
 - **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Signal, Telegram,
-  GitHub. (Codeberg entfällt, 2026-11-19.)
+  GitHub, im Footer jeweils mit Icon vor dem Namen. (Codeberg entfällt, 2026-11-19.)
 
 ## Open Questions
 

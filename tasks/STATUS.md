@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-11-19, dritte Session.
+Zuletzt aktualisiert: 2026-11-26, vierte Session.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -39,7 +39,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 ## Offene Fragen an Niklas
 
-1. **Buchseite:** Text (`[DEIN TEXT]`), Cover und Links fehlen noch. Das
+1. **Buchseite:** Text (`[DEIN TEXT]`), Cover und Links fehlen noch. Die
+   Seite ist deshalb seit 2026-11-26 ausgeblendet (`draft: true` in beiden
+   Sprachen, Niklas). Zum Veröffentlichen die Zeile entfernen und die
+   englische Fassung neu stempeln. Das
    Buch-Repo liegt aktiv auf Codeberg, der GitHub-Spiegel
    `niklastshiang/menschen-halten` ist veraltet (Stand 2026-09-22).
 
@@ -59,7 +62,15 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - Bilder im Text laufen über den eigenen Shortcode `figure`
   (`layouts/_shortcodes/figure.html`) durch das Bild-Partial, so auch
   `memes.jpg` auf der Werkzeuge-Seite.
-- `https://stickler.tshia.ng` ist seit 2026-11-26 online (Niklas).
+- `https://stickler.tshia.ng` ist seit 2026-11-26 online (Niklas). Die
+  Projektseite steht seitdem auf „Erschienen“, hat einen Download-Link und
+  die Bilder der Live-Seite (Stickler 10, Zweig `main`). Summary und
+  Fließtext sind unverändert, die schreibt Niklas.
+- Solange das Buch ausgeblendet ist, zeigt die Startseite nur Stickler, und
+  das Ziel der Weiterleitung von `/book/` (`docs/redirects.md`) gibt es nicht.
+- Die Profile im Fuß haben seit 2026-11-26 Icons (Simple Icons, CC0,
+  `data/icons.yaml`, als Inline-SVG). Ein Profil nennt sein Icon in
+  `hugo.toml` mit `icon`.
 - Profile: Signal (Link aus der App, seit 2026-11-19), Telegram, GitHub.
   Codeberg ist seit 2026-11-19 nicht mehr dabei.
 
