@@ -46,6 +46,19 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Buch-Repo liegt aktiv auf Codeberg, der GitHub-Spiegel
    `niklastshiang/menschen-halten` ist veraltet (Stand 2026-09-22).
 
+2. **Tab-Scherz von disable-javascript.org (Niklas, 2026-11-26):** Niklas will
+   das Skript der Initiative einbauen: Liegt der Tab im Hintergrund, zeigt er
+   einen anderen Titel und ein anderes Icon, beim Zurückkommen erklärt ein
+   Hinweis den Scherz und verlinkt auf disable-javascript.org. Das ändert V1:
+   `SPEC.md` („ohne JavaScript“), Prüfung 2 in `scripts/check`, die
+   Content-Security-Policy (`script-src 'self'`, in `docs/security-headers.md`)
+   und den Satz im Fuß. Noch nicht gebaut, braucht eine eigene Spec
+   (`SPEC-disable-js.md`). Offen: eigene Titel und Icons oder die der Vorlage,
+   die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
+3. **Datenschutz, Hosting-Abschnitt:** Der Server schreibt kein
+   Zugriffsprotokoll und speichert keine IP-Adressen (Niklas, 2026-11-26,
+   `infra/SPEC.md`). Der Text folgt, sobald der Anbieter feststeht.
+
 ## Bekannte Platzhalter und Lücken
 
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist
