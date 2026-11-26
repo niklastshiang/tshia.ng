@@ -44,7 +44,7 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 ### Checkpoint A
 - [x] Frischer Klon baut ohne lokale Installation
 - [x] CI ist grün
-- [ ] Kurze Rückmeldung an Niklas
+- [x] Kurze Rückmeldung an Niklas
 
 ## Phase 2: Gerüst und Design-Entscheidung
 
@@ -96,9 +96,9 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Größe: M · Abhängig von: –
 
 ### Checkpoint B
-- [ ] `scripts/check` mit allen sieben Prüfungen grün, lokal und in CI
-- [ ] Designrichtung entschieden
-- [ ] Review mit Niklas
+- [x] `scripts/check` mit allen sieben Prüfungen grün, lokal und in CI
+- [x] Designrichtung entschieden
+- [x] Review mit Niklas
 
 ## Phase 3: Inhalte
 

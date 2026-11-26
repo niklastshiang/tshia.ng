@@ -59,8 +59,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - Bilder im Text laufen über den eigenen Shortcode `figure`
   (`layouts/_shortcodes/figure.html`) durch das Bild-Partial, so auch
   `memes.jpg` auf der Werkzeuge-Seite.
-- `https://stickler.tshia.ng` antwortet noch mit 404. Die Projektseite
-  verlinkt trotzdem darauf.
+- `https://stickler.tshia.ng` ist seit 2026-11-26 online (Niklas).
 - Profile: Signal (Link aus der App, seit 2026-11-19), Telegram, GitHub.
   Codeberg ist seit 2026-11-19 nicht mehr dabei.
 
