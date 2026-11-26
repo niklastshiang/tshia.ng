@@ -148,6 +148,15 @@ main > article ul,
   font-weight: 500;
 }
 
+/* The brand mark sits before the name and takes the link's colour. */
+.site-footer .icon {
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.4em;
+  vertical-align: -0.18em;
+  fill: currentColor;
+}
+
 /* Home page: the hero is full-bleed, so main has no frame of its own. */
 
 .is-home main {
