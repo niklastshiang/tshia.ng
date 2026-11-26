@@ -1,7 +1,7 @@
 ---
 title: "Stickler"
 kind: app
-status: in-arbeit
+status: erschienen
 year: 2026
 summary: "Input: Song (mp3/flac/...). Output: Drum Sheet Music (MusicXML/PDF). Runs locally with open-source models, picked by benchmark."
 cover: icon.svg
@@ -15,19 +15,21 @@ build:
 links:
   - label: "Website"
     url: "https://stickler.tshia.ng"
+  - label: "Download"
+    url: "https://stickler.tshia.ng/#get"
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/stickler"
 gallery:
   - src: sheet.png
     dark: sheet-dark.png
-    alt: "Stickler showing the drum sheet music of Fluffing a Duck, bar 5 marked"
+    alt: "Stickler showing the drum sheet music of Eyesplit, bar 6 marked"
   - src: analysing.png
     dark: analysing-dark.png
     alt: "The analysis steps: the hits found, the beat being found, the notes waiting"
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "fe814b7fd78875d362b1412c25dcc123981742b162fdd08c65aa9e63691eea78"
+source_hash: "c46cf28aa44bcb9375ed24d3e843762500e85882da4ade5a266f4ae6e68241bd"
 ---
 
 I'm a beginner on the drums. Do you know how hard it is to find sheet music for even slightly niche music? I do, because I looked.

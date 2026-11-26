@@ -1,7 +1,7 @@
 ---
 title: "Stickler"
 kind: app
-status: in-arbeit
+status: erschienen
 year: 2026
 summary: "Input: ein Song (mp3/flac/…). Output: Schlagzeug-Noten (MusicXML/PDF). Läuft lokal mit Open-Source-Modellen, ausgewählt per Benchmark."
 cover: icon.svg
@@ -14,13 +14,15 @@ build:
   publishResources: false
 links:
   - label: "Website"
-    url: "https://stickler.tshia.ng"
+    url: "https://stickler.tshia.ng/de/"
+  - label: "Download"
+    url: "https://stickler.tshia.ng/de/#get"
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/stickler"
 gallery:
   - src: sheet.png
     dark: sheet-dark.png
-    alt: "Stickler zeigt die Schlagzeugnoten von Fluffing a Duck, Takt 5 ist markiert"
+    alt: "Stickler zeigt die Schlagzeugnoten von Eyesplit, Takt 6 ist markiert"
   - src: analysing.png
     dark: analysing-dark.png
     alt: "Die Schritte der Analyse: Schläge gefunden, Takt wird gesucht, Noten warten"
