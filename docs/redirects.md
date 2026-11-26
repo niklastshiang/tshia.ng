@@ -11,7 +11,7 @@ JavaScript nicht selbst weiterleiten, das macht der Webserver.
 |---|---|---|
 | `/now/` | `/jetzt/` | |
 | `/tools/` | `/werkzeuge/` | |
-| `/book/` | `/projekte/menschen-halten-fuer-anfaenger/` | Die alte Buchseite zeigte nur dieses Buch. |
+| `/book/` | `/projekte/menschen-halten-fuer-anfaenger/` | Die alte Buchseite zeigte nur dieses Buch. Die neue ist ausgeblendet, bis Text und Cover da sind (2026-11-26): solange nach `/projekte/` leiten. |
 | `/rss.xml` | `/blog/index.xml` | Zolas Feed der ganzen Seite, enthielt nur Blogposts. |
 | `/atom.xml` | `/blog/index.xml` | Das neue Blog hat nur RSS. Feedreader folgen der Weiterleitung. |
 
