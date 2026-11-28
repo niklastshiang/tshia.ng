@@ -353,9 +353,16 @@ gelesen am 2026-11-28):
   - TXT-Eintrag `_flathub.tshia.ng` mit dem Token, ohne Änderung an der Seite.
 
   Die Datei wird erst angelegt, wenn es das Token gibt, nicht als Platzhalter.
-- **Offen in Flathubs Doku:** ob eine reine Weiterleitung als „erreichbar“
-  gilt und ob der DNS-Weg die Erreichbarkeit über HTTPS ersetzt. Deshalb
-  liefert `tshia.ng` die Seite selbst aus und leitet nicht nur um.
+- **`stickler.tshia.ng` zählt nicht**, auch nicht mit einer anderen App-ID:
+  Flathubs Linter (`flatpak-builder-lint` aus `org.flatpak.Builder`,
+  ausprobiert am 2026-11-28) kürzt jede ID unter `ng.tshia.` auf die
+  registrierbare Domain `tshia.ng`, auch `ng.tshia.stickler.Stickler`.
+- **Weiterleitung:** Die Doku sagt nichts dazu. Der Linter ruft
+  `https://tshia.ng` ab, ohne Weiterleitungen zu folgen, und nimmt jede
+  Antwort mit Status 2xx oder 3xx an; eine Weiterleitung würde ihm also
+  reichen. Die Reviewer wünschen aber den sichtbaren Bezug, deshalb liefert
+  `tshia.ng` die Seite selbst aus. Offen bleibt, ob der DNS-Weg der
+  Verifizierung die Erreichbarkeit über HTTPS ersetzt.
 
 ## Success Criteria
 
