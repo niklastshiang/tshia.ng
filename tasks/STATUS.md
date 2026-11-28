@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-11-26, vierte Session.
+Zuletzt aktualisiert: 2026-11-28 (Flathub, Frage 4), davor 2026-11-26, vierte Session.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -58,6 +58,16 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 3. **Datenschutz, Hosting-Abschnitt:** Der Server schreibt kein
    Zugriffsprotokoll und speichert keine IP-Adressen (Niklas, 2026-11-26,
    `infra/SPEC.md`). Der Text folgt, sobald der Anbieter feststeht.
+
+4. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
+   Flathub. Aus der App-ID `ng.tshia.Stickler` leitet Flathub die Domain
+   `tshia.ng` ab und verlangt, dass `https://tshia.ng/` erreichbar ist.
+   Geprüft am 2026-11-28: Die Zone hat keinen A- oder AAAA-Eintrag, nur Mail;
+   `stickler.tshia.ng` läuft, zählt dafür aber nicht. Die Einreichung hängt
+   damit am Server (`infra`, Anbieter noch offen). Nach der Annahme kommt das
+   Token aus Flathubs Developer Portal entweder nach
+   `static/.well-known/org.flathub.VerifiedApps.txt` oder als TXT-Eintrag
+   `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
 
 ## Bekannte Platzhalter und Lücken
 
