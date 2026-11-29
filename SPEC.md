@@ -157,7 +157,8 @@ in ADR 0002 (Layout, dunkle Farben), ADR 0003 (helle Farben) und ADR 0004
 - **Links nach außen** tragen einen kleinen Pfeil.
 - **Easter Eggs:**
   - Im Footer ein Badge: „Diese Seite läuft ohne JavaScript. Deine auch?“ mit
-    Link auf disable-javascript.org.
+    Link auf disable-javascript.org, dahinter die Katze `/ᐠ. .ᐟ\ฅ` (fest, nicht
+    aus der Liste; Niklas, 2026-11-29).
   - Kaomojis an festen Stellen: 404, Ende eines Posts, leere Zustände. Aus einer
     Liste in `data/kaomoji.yaml`, deterministisch pro Seite gewählt (gleiche
     Seite, gleiches Kaomoji).
@@ -392,8 +393,8 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 
 - **Projekte:** Stickler (App), Menschen halten für Anfänger (Buch, Text folgt,
   bis dahin mit `draft: true` ausgeblendet, 2026-11-26).
-- **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Signal, Telegram,
-  GitHub, Mastodon, im Footer jeweils mit Icon vor dem Namen. (Codeberg entfällt,
+- **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Mastodon, Signal,
+  Telegram, GitHub, im Footer jeweils mit Icon vor dem Namen. (Codeberg entfällt,
   2026-11-19; Mastodon dazu, 2026-11-29.) Jeder Link trägt `rel="me"`; damit
   bestätigt Mastodon die Website im Profil mit einem grünen Haken.
 
