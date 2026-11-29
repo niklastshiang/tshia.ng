@@ -125,8 +125,6 @@
   width: 100%;
   aspect-ratio: 10 / 7;
   object-fit: cover;
-  border-radius: 26px;
-  background: #141110;
 }
 
 .badge {

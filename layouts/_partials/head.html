@@ -24,10 +24,11 @@
 {{- /* Open Graph and Twitter card. The image comes from the page's
        front matter (image: in its bundle), then site.Params.image, then the
        photo of the home page, so every page has one. JPEG, because not every
-       service that builds link previews reads WebP. Twitter takes title,
+       service that builds link previews reads WebP. The orange fills transparent
+       areas (the Stickler preview has a transparent background). Twitter takes title,
        description and image from the og: tags. */}}
 {{- $image := "" }}
-{{- $format := "1200x630 jpg q82" }}
+{{- $format := "1200x630 jpg q82 #e8873a" }}
 {{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
 {{- if and (not $image) site.Params.image }}{{ with resources.Get site.Params.image }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
 {{- if not $image }}{{ with site.Home.Params.hero }}{{ with site.Home.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}{{ end }}

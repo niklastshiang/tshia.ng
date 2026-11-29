@@ -4,23 +4,26 @@
 # Aufruf: scripts/showcase   (aus dem Repo-Root, braucht ImageMagick 7)
 # Gebaut mit ImageMagick 7.1.2-36 (Q16-HDRI). Die Screenshots haben schon
 # abgerundete Ecken (Alpha), sie werden nur skaliert.
-# Hintergrund: --orange aus assets/css/tokens.css (#e8873a). Die Karte auf der
-# Startseite ist in beiden Farbschemata orange, deshalb nutzt auch die dunkle
-# Variante diesen Hintergrund, nur mit den dunklen Screenshots.
+# Hintergrund: transparent. Die Fenster mit ihren weichen Schatten schweben
+# über dem, was dahinter liegt (orange Karte, Seitenhintergrund hell und
+# dunkel). Rundum ist Rand, damit jeder Schatten vor der Bildkante ganz
+# ausgeblendet ist. Gemalt wird auf einer größeren Leinwand, am Ende auf
+# 2400 px Breite verkleinert. Die dunkle Variante nutzt die dunklen Screenshots.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 dir=content/projekte/stickler
-bg='#e8873a'
-W=2400 H=1680   # 10:7, wie die Screenshots und .card__shot
+W=2600 H=1820   # 10:7, wie die Screenshots und .card__shot
+X=190 Y=80      # Versatz der Anordnung auf der Leinwand (Schattenrand)
 
 compose() {
   local s=$1 out=$2
-  magick -size ${W}x${H} "xc:$bg" \
+  magick -size ${W}x${H} xc:none \
     -respect-parenthesis \
-    \( "$dir/analysing$s.png"   -filter Lanczos -resize 1200x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry -20+15   -composite \
-    \( "$dir/corrections$s.png" -filter Lanczos -resize 1150x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry +1060+555 -composite \
-    \( "$dir/sheet$s.png"       -filter Lanczos -resize 1300x \( +clone -background black -shadow 50x50+0+40 \) +swap -background none -layers merge +repage \) -geometry +440+610  -composite \
+    \( "$dir/analysing$s.png"   -filter Lanczos -resize 1200x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry +$((X-20))+$((Y+15))   -composite \
+    \( "$dir/corrections$s.png" -filter Lanczos -resize 1150x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry +$((X+1060))+$((Y+555)) -composite \
+    \( "$dir/sheet$s.png"       -filter Lanczos -resize 1300x \( +clone -background black -shadow 50x50+0+40 \) +swap -background none -layers merge +repage \) -geometry +$((X+440))+$((Y+610))  -composite \
+    -filter Lanczos -resize 2400x \
     -strip -depth 8 -define png:compression-level=9 "$out"
 }
 compose ""      "$dir/showcase.png"
