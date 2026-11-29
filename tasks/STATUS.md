@@ -87,6 +87,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    zwei, drei Kandidaten als Screenshot nebeneinander, wie bei Figtree. Die
    Wahl wird ein neues ADR, das ADR 0004 in diesem Punkt ändert.
 
+7. **Besucherzähler erklären (Niklas, 2026-11-29):** Ein Klick auf den
+   90er-Zähler in der Fußzeile (`layouts/_partials/counter.html`) führt zu
+   einer eigenen Seite, die ihn erklärt: erfundene Zahl, gezählt wird nichts,
+   keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
+   neben dem Zähler ist dafür entfallen.
+
 ## Bekannte Platzhalter und Lücken
 
 - **Lizenz (Niklas, 2026-11-29):** Code GPL-3.0-or-later (`LICENSE`), Texte

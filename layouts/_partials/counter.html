@@ -1,4 +1,4 @@
 {{- /* The made-up visitor counter in the footer (SPEC.md, "Besucherzähler"). */ -}}
 {{- $n := site.Params.counter | default 42 -}}
 {{- $svg := resources.Get "counter.svg" | resources.ExecuteAsTemplate "counter.svg" (dict "n" $n) | minify | fingerprint -}}
-<p class="counter"><img src="{{ $svg.RelPermalink }}" width="98" height="28" alt="{{ T "counter_alt" (dict "n" (printf "%06d" $n)) }}"> <span>{{ T "counter_text" }}</span></p>
+<p class="counter"><img src="{{ $svg.RelPermalink }}" width="98" height="28" alt="{{ T "counter_alt" (dict "n" (printf "%06d" $n)) }}"></p>

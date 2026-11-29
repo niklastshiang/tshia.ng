@@ -42,6 +42,5 @@ not_found_title: "404: Seite nicht gefunden"
 not_found_text: Diese Seite gibt es nicht (mehr).
 back_home: Zur Startseite
 counter_alt: "Besucherzähler: {{ .n }}"
-counter_text: Besucherzähler wie 1999. Ohne Cookies, ohne IP-Adressen und ohne zu zählen.
 terminal_footer: Kein JavaScript, keine Cookies, nur Text.
 terminal_other: "English: curl tshia.ng/en/ · Im Browser: https://tshia.ng/"
