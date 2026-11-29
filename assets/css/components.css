@@ -184,6 +184,17 @@
   color: var(--on-orange);
 }
 
+/* On the orange card the primary button is dark, like the badge. */
+.card--highlight .button--primary,
+.card--highlight .button--primary:hover {
+  background: var(--on-orange);
+  color: var(--on-photo);
+}
+
+.card--highlight .button:focus-visible {
+  outline-color: var(--on-orange);
+}
+
 /* Blog list: dark rounded rows (ADR 0002). */
 
 .post-list {
