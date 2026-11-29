@@ -60,6 +60,17 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    (Abschnitt „Die Daemons“) darauf verlinkt, in `index.de.md` und
    `index.en.md`. Dafür fehlt noch die Adresse des Repositorys.
 
+4. **Projektseite Website und Server (Niklas, 2026-11-29):** Skelett liegt
+   unter `content/projekte/tshia-ng/` (DE/EN, `draft: true`, Platzhalter
+   `[DEIN TITEL]`, `[DEIN TEXT]`, nicht hervorgehoben). Offen: Titel,
+   Einzeiler und Text schreiben, dann `draft` entfernen und die englische
+   Fassung neu stempeln. Sobald die Repositories `niklastshiang/tshia.ng` und
+   `niklastshiang/infra` öffentlich sind, die beiden GitHub-Links eintragen
+   (Hinweis im Front Matter) und den Link auf das Repository im README und
+   Impressum prüfen. Die Art `website` hat einen eigenen Eintrag in `i18n/`;
+   die Übersicht gruppiert nach Art, ob die Karte neben Stickler steht, ist
+   nach dem Veröffentlichen zu prüfen.
+
 ## Bekannte Platzhalter und Lücken
 
 - **Lizenz (Niklas, 2026-11-29):** Code GPL-3.0-or-later (`LICENSE`), Texte
