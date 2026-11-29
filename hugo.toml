@@ -35,6 +35,10 @@ enableRobotsTXT = true
   # Footer and JSON-LD sameAs, in this order (SPEC.md, "Inhalte für V1").
   # An entry without url is left out. `icon` names a mark in data/icons.yaml.
   [[params.profiles]]
+    name = "Mastodon"
+    icon = "mastodon"
+    url = "https://mastodon.social/@niklastshiang"
+  [[params.profiles]]
     name = "Signal"
     icon = "signal"
     url = "https://signal.me/#eu/qZ60Ry-DRayopbMHJjjkUTjgCZDgsfWLhMkQNytS-4dZNMJfFiZDoak-DYhF0nW3"
@@ -46,10 +50,6 @@ enableRobotsTXT = true
     name = "GitHub"
     icon = "github"
     url = "https://github.com/niklastshiang"
-  [[params.profiles]]
-    name = "Mastodon"
-    icon = "mastodon"
-    url = "https://mastodon.social/@niklastshiang"
 
 [taxonomies]
   tag = "tags"

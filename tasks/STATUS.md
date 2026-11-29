@@ -58,6 +58,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 3. **Datenschutz, Hosting-Abschnitt:** Der Server schreibt kein
    Zugriffsprotokoll und speichert keine IP-Adressen (Niklas, 2026-11-26,
    `infra/SPEC.md`). Der Text folgt, sobald der Anbieter feststeht.
+4. **Werkzeuge, eigenes Theme (Niklas, 2026-11-29):** Sobald das Repository
+   des Themes öffentlich ist, wird „Mein eigenes Theme für meine Website“
+   (Abschnitt „Die Daemons“) darauf verlinkt, in `index.de.md` und
+   `index.en.md`. Dafür fehlt noch die Adresse des Repositorys.
 
 ## Bekannte Platzhalter und Lücken
 
