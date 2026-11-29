@@ -398,6 +398,14 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
   2026-11-19; Mastodon dazu, 2026-11-29.) Jeder Link trägt `rel="me"`; damit
   bestätigt Mastodon die Website im Profil mit einem grünen Haken.
 
+## Lizenz
+
+Code GPL-3.0-or-later (`LICENSE`), Texte unter `content/` CC BY-NC-SA 4.0
+(`LICENSE-TEXTS`), Fremdes mit eigenen Bedingungen (Schriften, Icons, Startfoto,
+Meme, Stickler-Bilder). Entschieden von Niklas am 2026-11-29,
+[ADR 0005](docs/adr/0005-lizenz.md). Die Aufteilung im README (Abschnitt
+„LICENSE“) bleibt aktuell, wenn Dateien dazukommen.
+
 ## Open Questions
 
 Keine. Die Fotofrage ist entschieden (Startfoto `content/hero.jpg`, ADR 0002),

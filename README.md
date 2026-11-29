@@ -11,6 +11,8 @@
   <img src="https://img.shields.io/badge/Hugo-0.170.1_pinned-ff4088" alt="Hugo 0.170.1, pinned" />
   <img src="https://img.shields.io/badge/JavaScript-none-brightgreen" alt="JavaScript: none" />
   <img src="https://img.shields.io/badge/cookies-none-brightgreen" alt="cookies: none" />
+  <img src="https://img.shields.io/badge/code-GPL--3.0--or--later-blue" alt="code: GPL-3.0-or-later" />
+  <img src="https://img.shields.io/badge/texts-CC_BY--NC--SA_4.0-blue" alt="texts: CC BY-NC-SA 4.0" />
   <img src="https://img.shields.io/badge/Mozilla_Observatory-A%2B_(140)-brightgreen" alt="Mozilla Observatory A+, score 140" />
   <img src="https://img.shields.io/badge/securityheaders.com-A%2B-brightgreen" alt="securityheaders.com A+" />
 </p>
@@ -22,7 +24,8 @@
   <a href="#-build-and-check">Build and check</a> ·
   <a href="#-deployment">Deployment</a> ·
   <a href="SPEC.md">Spec</a> ·
-  <a href="docs/adr/">Decisions</a>
+  <a href="docs/adr/">Decisions</a> ·
+  <a href="#-license">License</a>
 </p>
 
 ---
@@ -123,10 +126,27 @@ the result.
 
 ## `> LICENSE`
 
-This repository has no licence file; none has been chosen yet. The texts and photos of the site
-are Niklas' own. The fonts are under the SIL Open Font License
-([ADR 0002](docs/adr/0002-design-r3.md), [ADR 0004](docs/adr/0004-figtree-fuer-fliesstext.md)); the
-profile icons in the footer come from [Simple Icons](https://simpleicons.org) (CC0).
+- **Code: GPL-3.0-or-later** ([`LICENSE`](LICENSE)). This covers `layouts/`, `assets/`, `scripts/`,
+  `tools/`, `data/kaomoji.yaml`, `i18n/` (the interface strings), `hugo.toml`, `.github/` and the
+  build configuration.
+- **Texts: CC BY-NC-SA 4.0** ([`LICENSE-TEXTS`](LICENSE-TEXTS)). This covers the Markdown files in
+  `content/` (pages, blog, legal texts, German and English), including the English translations.
+- Copyright © 2026 Niklas Tshiang Tshiananga.
+
+Not covered, each keeps its own terms:
+
+- **Fonts** (`static/fonts/`): Figtree, Unbounded and Pixelify Sans, SIL Open Font License 1.1
+  (texts next to the files).
+- **Footer icons** (`data/icons.yaml`): from [Simple Icons](https://simpleicons.org), CC0.
+- **Start photo** (`content/hero.jpg`): by Demian Pleuler. He allowed Niklas to use it without
+  attribution; that is a permission for this site, not a licence for others. All rights reserved.
+- **`content/werkzeuge/memes.jpg`**: a meme found online, author unknown. Not licensed here.
+- **Stickler images** (`content/projekte/stickler/*.png`, `icon.svg`): screenshots and icon of
+  [Stickler](https://github.com/niklastshiang/stickler), taken from its repository, where the
+  project (including its documentation) is under GPL-3.0-or-later. Here they stay under that
+  licence, not under CC BY-NC-SA.
+
+The favicon files in `static/` are Niklas' own and fall under the texts' licence.
 
 ---
 

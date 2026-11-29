@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-11-26, vierte Session.
+Zuletzt aktualisiert: 2026-11-29.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -62,6 +62,13 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 ## Bekannte Platzhalter und Lücken
 
+- **Lizenz (Niklas, 2026-11-29):** Code GPL-3.0-or-later (`LICENSE`), Texte
+  CC BY-NC-SA 4.0 (`LICENSE-TEXTS`), Fremdes bleibt unter eigenen Bedingungen,
+  siehe [ADR 0005](../docs/adr/0005-lizenz.md) und README. Offen: Das Meme
+  `content/werkzeuge/memes.jpg` hat keinen bekannten Urheber und ist nicht
+  lizenziert; `content/hero.jpg` ist ein Foto von Demian Pleuler, nur für diese
+  Seite erlaubt.
+
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist
   „ntt“ in Bitter Bold auf dem Orange der Seite, Variante 1 aus Niklas'
   Logo-Canvas (claude.ai-Artefakt, privat; Artboard
@@ -98,7 +105,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - **Fotos vom Shooting:** `~/Bilder/Fotoshooting (2026-04-11)` auf Niklas'
   Laptop, nicht im Repo. Das Startfoto `LM108918` liegt als `content/hero.jpg`
   im Repo (3200 px, ohne Metadaten), es ist eine Page Resource der Startseite. Niklas darf die Fotos ohne
-  Namensnennung nutzen.
+  Namensnennung nutzen (Fotograf Demian Pleuler; Erlaubnis, keine Lizenz für andere).
 - **Altes Zola-Repo** (Quelle der Inhalte): `~/Projekte/Website/zola/testing`.
   Liegt öffentlich auf Codeberg (`niklastshiang/tshia.ng`). Alles Nötige ist
   übernommen. Das `content/book/cover.webp` dort zeigt ein fremdes Buch
