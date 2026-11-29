@@ -19,6 +19,7 @@ links:
     url: "https://stickler.tshia.ng/de/#get"
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/stickler"
+credit: "Song in den Bildern: „Eyesplit“ von Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de); die Noten sind Sticklers Transkription des Schlagzeugs."
 gallery:
   - src: showcase.png
     dark: showcase-dark.png
@@ -93,5 +94,3 @@ Ebenfalls würde ich die App gerne in ein paar der größeren App Stores bekomme
 
 Und bis dahin klopfe ich eifrig auf mein E-Schlagzeug und versuche, ein paar komplexere Songs zu lernen.
 Happy Drumming!
-
-Song in den Bildern: „Eyesplit“ von Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de); die Noten sind Sticklers Transkription des Schlagzeugs.

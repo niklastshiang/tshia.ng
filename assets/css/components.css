@@ -391,6 +391,14 @@
   background: var(--fg);
 }
 
+/* Credits under the gallery: small print, muted. */
+.project__credit {
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .carousel::scroll-marker-group {
   display: flex;
   justify-content: center;

@@ -45,6 +45,11 @@
         {{- end }}
         </ul>
       </div>
+      {{- /* Credits for what the pictures show (e.g. a song's licence),
+             small under the carousel. Markdown, so links work. */}}
+      {{- with $.Params.credit }}
+      <p class="project__credit">{{ $.RenderString . }}</p>
+      {{- end }}
     </section>
     {{- end }}
   </article>

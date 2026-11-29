@@ -19,6 +19,7 @@ links:
     url: "https://stickler.tshia.ng/#get"
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/stickler"
+credit: "Song in the images: “Eyesplit” by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en); the notes are Stickler’s transcription of its drums."
 gallery:
   - src: showcase.png
     dark: showcase-dark.png
@@ -32,7 +33,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "cd7b57618abdd75ca96415d26046f1d683325586502dc16a8392ea6b35c95f11"
+source_hash: "a4d84696cf88f485c5fd5b71be9f82e2a3cef329be38817e41a7322168070da4"
 ---
 
 How nice it would be to simply download the sheet music for a piece you like.
@@ -94,5 +95,3 @@ I'd also like to get the app into a few of the bigger app stores, so it reaches 
 
 And until then, I'll be busily hammering away at my electronic drum kit, trying to learn a few more complex songs.
 Happy drumming!
-
-Song in the images: “Eyesplit” by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en); the notes are Stickler’s transcription of its drums.
