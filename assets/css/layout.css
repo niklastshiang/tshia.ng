@@ -151,7 +151,7 @@ main > article ul,
 /* The brand mark sits before the name and takes the link's colour; the
    feed's icon too. */
 .site-footer .icon,
-.feed-link .icon {
+.feed .icon {
   width: 1.1em;
   height: 1.1em;
   margin-right: 0.4em;
@@ -258,10 +258,14 @@ main > article ul,
   font-weight: 500;
 }
 
-/* The blog's feeds under its intro (SPEC.md, RSS). */
-.feed {
-  font-family: var(--font);
-  font-weight: 500;
+/* The blog's feeds as buttons: under the blog's intro, and centred under
+   "Zum Blog" on the home page (SPEC.md, RSS). */
+.buttons.feed {
+  margin-top: 24px;
+}
+
+.home-section .buttons.feed {
+  justify-content: center;
 }
 
 /* Phones: the portrait crop fills the screen, name and links stay on the

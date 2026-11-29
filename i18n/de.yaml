@@ -36,6 +36,8 @@ all_projects: Alle Projekte
 blog_title: Blog
 to_blog: Zum Blog
 feed_subscribe: Feed abonnieren
+feed_rss: RSS-Feed
+feed_atom: Atom-Feed
 not_found_title: "404: Seite nicht gefunden"
 not_found_text: Diese Seite gibt es nicht (mehr).
 back_home: Zur Startseite
