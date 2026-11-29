@@ -82,7 +82,7 @@ Jedes Projekt ist ein Page Bundle mit diesem Front Matter:
 ```yaml
 ---
 title: "Menschen halten für Anfänger"
-kind: buch            # app | buch
+kind: buch            # app | buch | website
 status: erschienen    # in-arbeit | erschienen | eingestellt
 year: 2025
 summary: "Ein Satz für Karte und Vorschau."

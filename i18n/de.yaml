@@ -19,6 +19,9 @@ kind_app:
 kind_buch:
   one: Buch
   other: Bücher
+kind_website:
+  one: Website
+  other: Websites
 status_in-arbeit: In Arbeit
 status_erschienen: Erschienen
 status_eingestellt: Eingestellt
