@@ -388,7 +388,7 @@ gelesen am 2026-11-28):
       `assets/css/feed.css`) zeigt „Was ist RSS?“ und die Beiträge; kein XSLT,
       das Chrome seit 2026-11-17 abschaltet (Niklas, 2026-11-29).
 - [x] Druck: helle Farben, keine Navigation, am Ende „Du druckst Websites
-      aus? Respekt!“ mit Kaomoji (`assets/css/print.css`, Niklas, 2026-11-29).
+      aus? Okay?“ mit Kaomoji (`assets/css/print.css`, Niklas, 2026-11-29).
 - [x] Besucherzähler: eine 90er-SVG in der Fußzeile mit erfundener Zahl
       (`counter` in `hugo.toml`), gezählt wird nichts (Niklas, 2026-11-29).
 - [x] Terminal: `/terminal.txt` und `/en/terminal.txt`, die Startseite als
