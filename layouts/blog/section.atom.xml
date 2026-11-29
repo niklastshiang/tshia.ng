@@ -6,6 +6,7 @@
 {{- with $pages.ByLastmod.Reverse }}{{ $updated = (index . 0).Lastmod }}{{ end -}}
 {{- if $updated.IsZero }}{{ $updated = now }}{{ end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{ with partial "feed-css.html" . }}{{ printf "<?xml-stylesheet type=\"text/css\" href=\"%s\"?>" .RelPermalink | safeHTML }}{{ end }}
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.Language.Locale }}">
   <title>{{ $title }}</title>
   <subtitle>{{ or .Description site.Params.description | transform.XMLEscape | safeHTML }}</subtitle>

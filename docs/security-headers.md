@@ -11,7 +11,8 @@ Deploy.
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
+Referrer-Policy: no-referrer
+X-Frame-Options: DENY
 Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Resource-Policy: same-origin
@@ -27,13 +28,13 @@ heißt das `add_header … always`.
 | `Strict-Transport-Security` | Zwei Jahre. `includeSubDomains` und `preload` sind Bedingung für die HSTS-Preload-Liste (hstspreload.org). |
 | `Content-Security-Policy` | Die Seite lädt nur ihr eigenes Stylesheet, eigene Bilder und eigene Schriften. Skripte sind gar nicht erlaubt, auch kein `unsafe-inline`. |
 | `X-Content-Type-Options` | Der Browser rät keine Dateitypen. |
-| `Referrer-Policy` | Fremde Seiten erfahren nur die Domain, nicht die Seite, von der ein Besuch kommt. |
+| `Referrer-Policy` | Fremde Seiten erfahren nicht, dass ein Besuch von hier kommt (`no-referrer`, seit 2026-11-29; vorher erfuhren sie die Domain). |
+| `X-Frame-Options` | Doppelt zu `frame-ancestors 'none'`, für ältere Browser und Prüfdienste wie internet.nl (seit 2026-11-29). |
 | `Permissions-Policy` | Die Seite braucht keine Gerätefunktion, alle sind aus. |
 | `Cross-Origin-Opener-Policy` | Fremde Fenster bekommen keinen Zugriff auf das Fenster der Seite. |
 | `Cross-Origin-Resource-Policy` | Fremde Seiten können Bilder und Schriften nicht einbetten. |
 
-`X-Frame-Options` und `X-XSS-Protection` sind nicht nötig:
-`frame-ancestors 'none'` ersetzt das erste, das zweite ist abgeschafft.
+`X-XSS-Protection` ist nicht nötig, der Header ist abgeschafft.
 
 ## Was das Repo dafür garantiert
 

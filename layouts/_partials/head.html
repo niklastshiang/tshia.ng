@@ -53,7 +53,7 @@
 <meta name="twitter:card" content="summary">
 {{- end }}
 
-{{- $css := slice "css/fonts.css" "css/tokens.css" "css/base.css" "css/layout.css" "css/components.css" -}}
+{{- $css := slice "css/fonts.css" "css/tokens.css" "css/base.css" "css/layout.css" "css/components.css" "css/print.css" -}}
 {{- $css = apply $css "resources.Get" "." | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -55,7 +55,6 @@
     <h2 id="blog-title">{{ T "blog_title" }}</h2>
     {{ partial "post-list.html" (dict "pages" (first 3 .Pages.ByDate.Reverse) "page" .) }}
     <p class="more"><a href="{{ .RelPermalink }}">{{ T "to_blog" }}</a></p>
-    {{ partial "feed-links.html" . }}
   </section>
   {{- end }}
   </div>

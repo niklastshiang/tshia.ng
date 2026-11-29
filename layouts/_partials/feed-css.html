@@ -1,0 +1,9 @@
+{{- /* The stylesheet of the blog's feeds in this language (assets/css/feed.css):
+       the site's fonts and colours, then the feed's own rules. Not minified:
+       the minifier writes element names in lower case, and XML's pubDate is
+       case-sensitive. Returns the
+       resource; the feed templates link it with <?xml-stylesheet?>. */ -}}
+{{- $own := resources.Get "css/feed.css" | resources.ExecuteAsTemplate (printf "css/feed-words.%s.css" site.Language.Lang) site.Language -}}
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/tokens.css") $own -}}
+{{- $css = $css | resources.Concat (printf "css/feed.%s.css" site.Language.Lang) | fingerprint -}}
+{{- return $css -}}

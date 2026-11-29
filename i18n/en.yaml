@@ -41,3 +41,7 @@ feed_atom: Atom feed
 not_found_title: "404: Page not found"
 not_found_text: This page doesn't exist (anymore).
 back_home: Back to the home page
+counter_alt: "Visitor counter: {{ .n }}"
+counter_text: A visitor counter like it is 1999. No cookies, no IP addresses, and no counting.
+terminal_footer: No JavaScript, no cookies, just text.
+terminal_other: "Deutsch: curl tshia.ng · In the browser: https://tshia.ng/en/"

@@ -382,8 +382,18 @@ gelesen am 2026-11-28):
       (`sameAs`). Der Rich-Results-Test steht aus, bis die Seite online ist.
 - [x] `sitemap.xml` mit beiden Sprachen, `robots.txt`, RSS-Feed für das Blog je
       Sprache. Daneben ein Atom-Feed (`/blog/atom.xml`, `/en/blog/atom.xml`);
-      beide stehen als Link mit RSS-Icon auf der Blog-Seite und im
-      Blog-Abschnitt der Startseite (Niklas, 2026-11-29).
+      beide stehen als Buttons auf der Blog-Seite und als Textlinks „RSS ·
+      Atom“ rechts unten in der Fußzeile (Niklas, 2026-11-29).
+- [x] Feeds im Browser: ein CSS-Stylesheet am Feed (`<?xml-stylesheet?>`,
+      `assets/css/feed.css`) zeigt „Was ist RSS?“ und die Beiträge; kein XSLT,
+      das Chrome seit 2026-11-17 abschaltet (Niklas, 2026-11-29).
+- [x] Druck: helle Farben, keine Navigation, am Ende „Du druckst Websites
+      aus? Respekt!“ mit Kaomoji (`assets/css/print.css`, Niklas, 2026-11-29).
+- [x] Besucherzähler: eine 90er-SVG in der Fußzeile mit erfundener Zahl
+      (`counter` in `hugo.toml`), gezählt wird nichts (Niklas, 2026-11-29).
+- [x] Terminal: `/terminal.txt` und `/en/terminal.txt`, die Startseite als
+      Text mit ANSI-Farben und ASCII-Logo; der Server liefert sie an `curl`
+      (infra, `sites.yml`, Option `curl`; Niklas, 2026-11-29).
 - [x] Kontraste erfüllen WCAG 2.2 AA in Hell und Dunkel. Alles ist per Tastatur
       bedienbar, mit sichtbarem Fokus.
       Tastatur von Niklas von Hand geprüft (2026-11-19).

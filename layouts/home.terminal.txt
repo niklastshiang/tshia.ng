@@ -1,0 +1,66 @@
+{{- /* tshia.ng for the terminal (SPEC.md, "Terminal"): `curl tshia.ng` gets
+       this text with ANSI colours instead of the HTML; the server picks it by
+       the User-Agent (infra, sites.yml, curl). Plain text, one file per
+       language: /terminal.txt and /en/terminal.txt. */ -}}
+{{- $e := "\x1b" -}}
+{{- $o := printf "%s[1;38;2;232;135;58m" $e -}}
+{{- $b := printf "%s[1m" $e -}}
+{{- $d := printf "%s[2m" $e -}}
+{{- $u := printf "%s[4;38;2;232;135;58m" $e -}}
+{{- $r := printf "%s[0m" $e -}}
+{{- define "_partials/inline/terminal-rule.txt" }}{{ .d }}── {{ .r }}{{ .b }}{{ .title }}{{ .r }} {{ .d }}{{ strings.Repeat (sub 62 (strings.RuneCount .title)) "─" }}{{ .r }}{{ end -}}
+{{- $style := dict "d" $d "b" $b "r" $r }}
+
+{{ $o }}████████╗███████╗██╗  ██╗██╗ █████╗    ███╗   ██╗ ██████╗ {{ $r }}{{ $b }}       ██╗    ██╗{{ $r }}
+{{ $o }}╚══██╔══╝██╔════╝██║  ██║██║██╔══██╗   ████╗  ██║██╔════╝ {{ $r }}{{ $b }}██╗   ██╔╝   ██╔╝{{ $r }}
+{{ $o }}   ██║   ███████╗███████║██║███████║   ██╔██╗ ██║██║  ███╗{{ $r }}{{ $b }}╚═╝  ██╔╝   ██╔╝{{ $r }}
+{{ $o }}   ██║   ╚════██║██╔══██║██║██╔══██║   ██║╚██╗██║██║   ██║{{ $r }}{{ $b }}██╗ ██╔╝   ██╔╝{{ $r }}
+{{ $o }}   ██║   ███████║██║  ██║██║██║  ██║██╗██║ ╚████║╚██████╔╝{{ $r }}{{ $b }}╚═╝██╔╝   ██╔╝{{ $r }}
+{{ $o }}   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝ ╚═════╝ {{ $r }}{{ $b }}   ╚═╝    ╚═╝{{ $r }}
+
+  {{ $b }}{{ site.Title }}{{ $r }}
+  {{ $d }}{{ site.Params.description }}{{ $r }}
+
+{{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "projects_title"))) }}
+{{- with site.GetPage "/projekte" }}
+{{- range .Pages.ByWeight }}
+
+  {{ $o }}▸{{ $r }} {{ $b }}{{ .Title }}{{ $r }}  {{ $d }}{{ with .Params.kind }}{{ T (printf "kind_%s" .) 1 }} · {{ end }}{{ with .Params.status }}{{ T (printf "status_%s" .) }} · {{ end }}{{ .Params.year }}{{ $r }}
+  {{- with .Params.summary }}
+    {{ . }}
+  {{- end }}
+    {{ $u }}{{ .Permalink }}{{ $r }}
+{{- end }}
+{{- end }}
+
+{{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "blog_title"))) }}
+{{- with site.GetPage "/blog" }}
+{{- with first 3 .Pages.ByDate.Reverse }}
+{{- range . }}
+
+  {{ $o }}▸{{ $r }} {{ $b }}{{ .Title }}{{ $r }}  {{ $d }}{{ .Date.Format "2006-01-02" }}{{ $r }}
+    {{ $u }}{{ .Permalink }}{{ $r }}
+{{- end }}
+{{- else }}
+
+  {{ T "no_posts" }} {{ $o }}\(^-^)/{{ $r }}
+{{- end }}
+{{- with .OutputFormats.Get "rss" }}
+  {{ $d }}{{ T "feed_rss" }}:{{ $r }} {{ $u }}{{ .Permalink }}{{ $r }}
+{{- end }}
+{{- end }}
+{{- with site.GetPage "/jetzt" }}
+
+{{ partial "inline/terminal-rule.txt" (merge $style (dict "title" .LinkTitle)) }}
+
+  {{ $u }}{{ .Permalink }}{{ $r }}
+{{- end }}
+
+{{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "profiles"))) }}
+{{ range site.Params.profiles }}{{ if .url }}
+  {{ $b }}{{ printf "%-10s" .name }}{{ $r }}{{ $u }}{{ .url }}{{ $r }}
+{{- end }}{{ end }}
+
+  {{ $d }}{{ T "terminal_footer" }}{{ $r }} {{ $o }}/ᐠ. .ᐟ\ฅ{{ $r }}
+  {{ $d }}{{ T "terminal_other" }}{{ $r }}
+

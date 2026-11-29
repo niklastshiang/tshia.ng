@@ -2,6 +2,7 @@
        template, with a title that works in both languages. */ -}}
 {{- $title := printf "Blog · %s" site.Title -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{ with partial "feed-css.html" . }}{{ printf "<?xml-stylesheet type=\"text/css\" href=\"%s\"?>" .RelPermalink | safeHTML }}{{ end }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ $title }}</title>

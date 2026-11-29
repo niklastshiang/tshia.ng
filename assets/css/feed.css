@@ -1,0 +1,159 @@
+{{- /* The look of the blog's feeds when someone opens one in a browser
+       (SPEC.md, RSS): an XML stylesheet, no XSLT and no JavaScript. Executed
+       as a template once per language (layouts/_partials/feed-css.html), so
+       the words come from here; fonts.css and tokens.css come before it. */ -}}
+{{- if eq .Lang "de" }}
+:root {
+  --t-what: "Das ist ein Feed. Was ist RSS?";
+  --t-explain: "Ein Abo ohne Konto: Kopiere die Adresse dieser Seite in einen Feedreader, etwa NetNewsWire, Feedly oder Thunderbird. Neue Beiträge kommen dann von allein zu dir. Kein Algorithmus, keine Werbung, kein Newsletter.";
+  --t-site: "Zur Website: ";
+  --t-empty: "Noch keine Beiträge. Abonnieren lohnt sich trotzdem: Der erste kommt von allein. \\(^-^)/";
+}
+{{- else }}
+:root {
+  --t-what: "This is a feed. What is RSS?";
+  --t-explain: "A subscription without an account: copy this page's address into a feed reader such as NetNewsWire, Feedly or Thunderbird. New posts then come to you by themselves. No algorithm, no ads, no newsletter.";
+  --t-site: "To the website: ";
+  --t-empty: "No posts yet. Subscribing still pays off: the first one comes to you by itself. \\(^-^)/";
+}
+{{- end }}
+
+/* Only what a reader needs is shown; the rest of the XML stays hidden.
+   Element names are case-sensitive here (pubDate): this file is not minified. */
+rss *,
+feed * {
+  display: none;
+}
+
+rss,
+feed {
+  display: block;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px) var(--gutter);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* RSS puts the link before the description, Atom its id after the links:
+   a column with an order puts both into title, card, website, posts. */
+channel,
+feed,
+item,
+entry {
+  display: flex;
+  flex-direction: column;
+}
+
+channel > title,
+feed > title {
+  display: block;
+  order: 0;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* "What is RSS?" as a card. The site's own description is not shown; the
+   element only carries the card's two lines. */
+channel > description,
+feed > subtitle {
+  display: block;
+  order: 1;
+  margin-top: 32px;
+  padding: 24px 28px;
+  border-radius: var(--radius-row);
+  background: var(--card);
+  font-size: 0;
+}
+
+channel > description::before,
+feed > subtitle::before {
+  display: block;
+  margin-bottom: 8px;
+  content: var(--t-what);
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+channel > description::after,
+feed > subtitle::after {
+  display: block;
+  content: var(--t-explain);
+  font-size: 18px;
+}
+
+channel > link,
+feed > id {
+  display: block;
+  order: 2;
+  margin: 16px 0 32px;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+/* RSS's own atom:link (rel="self") has the same name and no text. */
+channel > link:empty {
+  display: none;
+}
+
+channel > link::before,
+feed > id::before {
+  color: var(--muted);
+  content: var(--t-site);
+}
+
+item,
+entry {
+  order: 3;
+  margin-top: 10px;
+  padding: 20px 24px;
+  border-radius: var(--radius-row);
+  background: var(--card);
+}
+
+item > title,
+entry > title {
+  display: block;
+  order: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+item > pubDate,
+entry > published {
+  display: block;
+  order: 1;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+item > link,
+entry > id {
+  display: block;
+  order: 2;
+  color: var(--accent);
+  font-size: 15px;
+  word-break: break-all;
+}
+
+channel:not(:has(item))::after,
+feed:not(:has(entry))::after {
+  display: block;
+  order: 3;
+  padding: 32px;
+  border-radius: var(--radius-row);
+  background: var(--card);
+  color: var(--muted);
+  content: var(--t-empty);
+  text-align: center;
+}

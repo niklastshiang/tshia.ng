@@ -31,6 +31,8 @@ enableRobotsTXT = true
 
 [params]
   author = "Niklas Tshiang Tshiananga"
+  # The made-up visitor counter in the footer: nothing is counted (SPEC.md).
+  counter = 42
 
   # Footer and JSON-LD sameAs, in this order (SPEC.md, "Inhalte für V1").
   # An entry without url is left out. `icon` names a mark in data/icons.yaml.
@@ -55,6 +57,8 @@ enableRobotsTXT = true
   tag = "tags"
 [outputs]
   term = ["html"]
+  # The home page also as text for the terminal (SPEC.md, "Terminal").
+  home = ["html", "rss", "terminal"]
 
 # The blog has an Atom feed beside RSS (SPEC.md, RSS): blog/atom.xml.
 [mediaTypes."application/atom+xml"]
@@ -63,6 +67,11 @@ enableRobotsTXT = true
   mediaType = "application/atom+xml"
   baseName = "atom"
   rel = "alternate"
+[outputFormats.terminal]
+  mediaType = "text/plain"
+  baseName = "terminal"
+  isPlainText = true
+  notAlternative = true
 [[cascade]]
   outputs = ["html", "rss", "atom"]
   [cascade.target]

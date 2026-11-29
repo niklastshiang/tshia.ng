@@ -258,14 +258,18 @@ main > article ul,
   font-weight: 500;
 }
 
-/* The blog's feeds as buttons: under the blog's intro, and centred under
-   "Zum Blog" on the home page (SPEC.md, RSS). */
+/* The blog's feeds as buttons under the blog's intro (SPEC.md, RSS). */
 .buttons.feed {
   margin-top: 24px;
 }
 
-.home-section .buttons.feed {
-  justify-content: center;
+/* The last footer line: the no-JS badge on the left, the feeds as text on
+   the right; on a narrow screen one under the other. */
+.footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 /* Phones: the portrait crop fills the screen, name and links stay on the
@@ -292,4 +296,23 @@ main > article ul,
   .hero__name {
     font-size: clamp(36px, 11vw, 56px);
   }
+}
+
+/* The made-up visitor counter, in the style of 1999 (SPEC.md). */
+.counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.counter img {
+  image-rendering: pixelated;
+}
+
+/* A kaomoji does not break in the middle. */
+.nowrap {
+  white-space: nowrap;
 }
