@@ -22,7 +22,9 @@ E-Mail: [spam@tshia.ng](mailto:spam@tshia.ng)
 
 Diese Seite setzt keine Cookies, verfolgt niemanden und lädt nichts von anderen Servern: Schriften und Bilder kommen von der Seite selbst. Ich erfasse keine personenbezogenen Daten von dir.
 
-**[PLATZHALTER HOSTING: Wird ergänzt, sobald der eigene Server steht. Hier gehört hin, wer den Server betreibt und wo er steht, welche Protokolle der Webserver mit deiner IP-Adresse führt, wie lange sie aufbewahrt werden und die Rechtsgrundlage (Artikel 6 Absatz 1 f DSGVO).]**
+### Hosting
+
+Die Seite liegt auf einem Server der Windcloud 4.0 GmbH in Deutschland, die in meinem Auftrag arbeitet (Vertrag nach Artikel 28 DSGVO). Um dir eine Seite zu senden, verarbeitet er deine IP-Adresse und die Angaben deines Browsers; ein Zugriffsprotokoll führt er nicht. Nur Fehlermeldungen, die vereinzelt eine IP-Adresse enthalten können, bleiben 14 Tage im Systemprotokoll. Rechtsgrundlage ist Artikel 6 Absatz 1 f DSGVO: die Seite auszuliefern und sicher zu betreiben.
 
 ## Wenn du mir schreibst
 

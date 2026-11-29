@@ -4,7 +4,7 @@ slug: privacy
 menus:
   footer:
     weight: 20
-source_hash: "815ecbdb704302c01518a26d449f8411de6e4311c0b2de63066032244eefdbcf"
+source_hash: "95b0983b389766cd17580655f37a2b821b0d414a20db038c00515afb48b85a04"
 ---
 
 *This is a translation. The [German version](/datenschutz/) is legally binding.*
@@ -26,7 +26,9 @@ Email: [spam@tshia.ng](mailto:spam@tshia.ng)
 
 This site sets no cookies, uses no tracking and loads nothing from other servers: its fonts and pictures come from the site itself. I collect no personal data about you.
 
-**[PLACEHOLDER HOSTING: to be added once the own server is running: who operates the server and where it is, which logs the web server keeps with your IP address, how long they are kept, and the legal basis (Article 6(1)(f) GDPR).]**
+### Hosting
+
+The site runs on a server of Windcloud 4.0 GmbH in Germany, which works on my behalf (agreement under Article 28 GDPR). To send you a page, it processes your IP address and the details your browser sends; it keeps no access log. Only error messages, which may occasionally contain an IP address, stay in the system log for 14 days. The legal basis is Article 6(1)(f) GDPR: delivering the site and running it securely.
 
 ## If you write to me
 

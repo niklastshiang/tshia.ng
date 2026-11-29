@@ -55,10 +55,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    und den Satz im Fuß. Noch nicht gebaut, braucht eine eigene Spec
    (`SPEC-disable-js.md`). Offen: eigene Titel und Icons oder die der Vorlage,
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
-3. **Datenschutz, Hosting-Abschnitt:** Der Server schreibt kein
-   Zugriffsprotokoll und speichert keine IP-Adressen (Niklas, 2026-11-26,
-   `infra/SPEC.md`). Der Text folgt, sobald der Anbieter feststeht.
-4. **Werkzeuge, eigenes Theme (Niklas, 2026-11-29):** Sobald das Repository
+3. **Werkzeuge, eigenes Theme (Niklas, 2026-11-29):** Sobald das Repository
    des Themes öffentlich ist, wird „Mein eigenes Theme für meine Website“
    (Abschnitt „Die Daemons“) darauf verlinkt, in `index.de.md` und
    `index.en.md`. Dafür fehlt noch die Adresse des Repositorys.
@@ -74,8 +71,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 - `security.txt` läuft am 2027-11-01 ab. `scripts/check` wird ab Anfang
   Oktober 2027 rot, dann das Datum in `static/.well-known/security.txt` um
   ein Jahr verschieben.
-- Datenschutz: Der Hosting-Abschnitt ist ein Platzhalter, bis der eigene
-  Server steht. Die Server-Spec ist ein eigenes Projekt.
+- Datenschutz, Hosting (2026-11-29): Windcloud 4.0 GmbH, Server in
+  Deutschland, AV-Vertrag abgeschlossen (Niklas). Kein Zugriffsprotokoll,
+  das Systemprotokoll hält 14 Tage (`infra`, base-5). Ändert sich am Server
+  etwas davon, muss der Abschnitt mit.
 - Bilder im Text laufen über den eigenen Shortcode `figure`
   (`layouts/_shortcodes/figure.html`) durch das Bild-Partial, so auch
   `memes.jpg` auf der Werkzeuge-Seite.
