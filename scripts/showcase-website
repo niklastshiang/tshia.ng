@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Baut die Bilder für das Projekt "Website und Server"
+# (content/projekte/tshia-ng) und daraus das Vorschaubild aus gestaffelten
+# Fenstern, wie scripts/showcase für Stickler. Es zeigt das Konzept: eine
+# statische Seite, geprüft von scripts/check, auf einem Server, den Ansible
+# aufsetzt.
+#
+#   check.png                        Terminal: scripts/check dieses Repos
+#   ansible.png                      Terminal: Aufgaben des Playbooks aus infra
+#   home.png, home-dark.png          Startseite dieser Seite
+#   showcase.png, showcase-dark.png  die beiden Terminals oben nebeneinander,
+#                                    die Startseite unten davor
+#
+# Aufruf: scripts/showcase-website   (aus dem Repo-Root)
+# Braucht podman, uv, ImageMagick 7 und das infra-Repo neben diesem. Beide
+# Ausgaben sind echt und werden bei jedem Aufruf neu erzeugt; scripts/check
+# läuft dafür einmal ganz durch und muss grün sein. Das Playbook listet nur
+# seine Aufgaben auf (--list-tasks) und fasst keinen Server an.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+root=$PWD
+
+dir=content/projekte/tshia-ng
+IMAGE="$(sed -n 's/^PA11Y_IMAGE="\([^"]*\)".*/\1/p' scripts/check)"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir "$tmp/site" "$tmp/in" "$tmp/out"
+
+scripts/check > "$tmp/in/check.txt" 2>&1
+(cd ../infra && uv run --locked ansible-playbook site.yml --list-tasks) > "$tmp/in/ansible.txt" 2>&1
+scripts/hugo --quiet --destination "$tmp/site" >/dev/null
+
+podman run --rm --network none --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+  -v "$tmp/site:/site:ro,z" -v "$root/tools/pa11y:/work:ro,Z" \
+  -v "$root/scripts/lib:/checks:ro,Z" -v "$tmp/in:/in:ro,z" -v "$tmp/out:/out:z" "$IMAGE" \
+  sh -c 'python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+         sleep 1
+         node /checks/website_shots.js'
+
+# Rounded corners, like the app windows in Stickler's screenshots.
+for f in "$tmp"/out/*.png; do
+  magick "$f" -filter Lanczos -resize 1000x \
+    \( +clone -alpha extract -fill black -colorize 100 -fill white \
+       -draw "roundrectangle 0,0,%[fx:w-1],%[fx:h-1],22,22" \) \
+    -alpha off -compose CopyOpacity -composite \
+    -strip -depth 8 -define png:compression-level=9 "$dir/$(basename "$f")"
+done
+
+W=2600 H=1820   # 10:7, wie .card__shot
+window() {      # Bild, Breite, Schatten
+  printf '%s\n' "(" "$1" -filter Lanczos -resize "${2}x" "(" +clone -background black -shadow "$3" ")" \
+    +swap -background none -layers merge +repage ")"
+}
+
+compose() {
+  local s=$1 out=$2
+  # shellcheck disable=SC2046
+  magick -size ${W}x${H} xc:none -respect-parenthesis \
+    $(window "$dir/check.png" 1150 45x45+0+35)   -geometry +150+90   -composite \
+    $(window "$dir/ansible.png" 1150 45x45+0+35) -geometry +1300+170 -composite \
+    $(window "$dir/home$s.png" 1300 50x50+0+40)  -geometry +650+760  -composite \
+    -filter Lanczos -resize 2400x \
+    -strip -depth 8 -define png:compression-level=9 "$out"
+}
+compose ""      "$dir/showcase.png"
+compose "-dark" "$dir/showcase-dark.png"

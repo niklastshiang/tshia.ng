@@ -60,16 +60,14 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    (Abschnitt „Die Daemons“) darauf verlinkt, in `index.de.md` und
    `index.en.md`. Dafür fehlt noch die Adresse des Repositorys.
 
-4. **Projektseite Website und Server (Niklas, 2026-11-29):** Skelett liegt
-   unter `content/projekte/tshia-ng/` (DE/EN, `draft: true`, Platzhalter
-   `[DEIN TITEL]`, `[DEIN TEXT]`, nicht hervorgehoben). Offen: Titel,
-   Einzeiler und Text schreiben, dann `draft` entfernen und die englische
-   Fassung neu stempeln. Sobald die Repositories `niklastshiang/tshia.ng` und
-   `niklastshiang/infra` öffentlich sind, die beiden GitHub-Links eintragen
-   (Hinweis im Front Matter) und den Link auf das Repository im README und
-   Impressum prüfen. Die Art `website` hat einen eigenen Eintrag in `i18n/`;
-   die Übersicht gruppiert nach Art, ob die Karte neben Stickler steht, ist
-   nach dem Veröffentlichen zu prüfen.
+4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
+   `content/projekte/tshia-ng/` und ist sichtbar (kein `draft` mehr), auf der
+   Startseite rechts neben Stickler, nicht hervorgehoben. Bilder, Icon („ntt“)
+   und die GitHub-Links auf `tshia.ng` und `infra` sind drin; die Bilder baut
+   `scripts/showcase-website` aus echten Ausgaben neu (scripts/check und die
+   Aufgabenliste des Playbooks). **Offen und vor dem nächsten Push nötig:**
+   Titel, Einzeiler und Text stehen noch als `[DEIN TITEL]` / `[DEIN TEXT]`
+   da; danach die englische Fassung neu stempeln.
 
 4. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
    Flathub. Aus der App-ID `ng.tshia.Stickler` leitet Flathub die Domain
