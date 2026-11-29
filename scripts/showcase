@@ -1,30 +1,28 @@
 #!/usr/bin/env bash
-# Baut das Vorschaubild für Stickler aus den drei Screenshots ("gestaffelte
-# Fenster"): content/projekte/stickler/showcase.png und showcase-dark.png.
-# Aufruf: scripts/showcase   (aus dem Repo-Root, braucht ImageMagick 7)
-# Gebaut mit ImageMagick 7.1.2-36 (Q16-HDRI). Die Screenshots haben schon
-# abgerundete Ecken (Alpha), sie werden nur skaliert.
-# Hintergrund: transparent. Die Fenster mit ihren weichen Schatten schweben
-# über dem, was dahinter liegt (orange Karte, Seitenhintergrund hell und
-# dunkel). Rundum ist Rand, damit jeder Schatten vor der Bildkante ganz
-# ausgeblendet ist. Gemalt wird auf einer größeren Leinwand, am Ende auf
-# 2400 px Breite verkleinert. Die dunkle Variante nutzt die dunklen Screenshots.
+# Baut das Vorschaubild für Stickler: fünf App-Fenster als Fächer in
+# Perspektive, macOS links, Linux in der Mitte, Windows rechts
+# (content/projekte/stickler/showcase.png und showcase-dark.png).
+# Aufruf: scripts/showcase   (aus dem Repo-Root, braucht podman)
+#
+# Die Screenshots stammen aus dem Stickler-Repo (site/images) und liegen im
+# Bundle; sie haben schon abgerundete Ecken (Alpha). Hintergrund: transparent,
+# die Fenster mit ihren weichen Schatten schweben über der orangen Karte und
+# beiden Seitenhintergründen. Die Anordnung steht in scripts/lib/stickler_fan.js.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+root=$PWD
 
 dir=content/projekte/stickler
-W=2600 H=1820   # 10:7, wie die Screenshots und .card__shot
-X=190 Y=80      # Versatz der Anordnung auf der Leinwand (Schattenrand)
+IMAGE="$(sed -n 's/^PA11Y_IMAGE="\([^"]*\)".*/\1/p' scripts/check)"
 
-compose() {
-  local s=$1 out=$2
-  magick -size ${W}x${H} xc:none \
-    -respect-parenthesis \
-    \( "$dir/analysing$s.png"   -filter Lanczos -resize 1200x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry +$((X-20))+$((Y+15))   -composite \
-    \( "$dir/corrections$s.png" -filter Lanczos -resize 1150x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry +$((X+1060))+$((Y+555)) -composite \
-    \( "$dir/sheet$s.png"       -filter Lanczos -resize 1300x \( +clone -background black -shadow 50x50+0+40 \) +swap -background none -layers merge +repage \) -geometry +$((X+440))+$((Y+610))  -composite \
-    -filter Lanczos -resize 2400x \
-    -strip -depth 8 -define png:compression-level=9 "$out"
-}
-compose ""      "$dir/showcase.png"
-compose "-dark" "$dir/showcase-dark.png"
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+
+podman run --rm --network none --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+  -v "$root/$dir:/img:ro,z" -v "$root/tools/pa11y:/work:ro,Z" \
+  -v "$root/scripts/lib:/checks:ro,Z" -v "$out:/out:z" "$IMAGE" \
+  node /checks/stickler_fan.js
+
+for f in showcase showcase-dark; do
+  magick "$out/$f.png" -strip -depth 8 -define png:compression-level=9 "$dir/$f.png"
+done

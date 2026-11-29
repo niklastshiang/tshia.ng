@@ -17,13 +17,14 @@ links:
     url: "https://stickler.tshia.ng/de/"
   - label: "Download"
     url: "https://stickler.tshia.ng/de/#get"
+    card: true
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/stickler"
 credit: "Song in den Bildern: „Eyesplit“ von Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de); die Noten sind Sticklers Transkription des Schlagzeugs."
 gallery:
   - src: showcase.png
     dark: showcase-dark.png
-    alt: "Stickler in drei überlappenden Fenstern: die Analyse, die Korrekturen und die fertigen Schlagzeugnoten"
+    alt: "Stickler auf drei Systemen, fünf Fenster als Fächer: links macOS, in der Mitte Linux mit den fertigen Schlagzeugnoten, rechts Windows mit den Korrekturen und der Analyse"
   - src: sheet.png
     dark: sheet-dark.png
     alt: "Stickler zeigt die Schlagzeugnoten von Eyesplit, Takt 6 ist markiert"

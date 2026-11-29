@@ -17,13 +17,14 @@ links:
     url: "https://stickler.tshia.ng"
   - label: "Download"
     url: "https://stickler.tshia.ng/#get"
+    card: true
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/stickler"
 credit: "Song in the images: “Eyesplit” by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en); the notes are Stickler’s transcription of its drums."
 gallery:
   - src: showcase.png
     dark: showcase-dark.png
-    alt: "Stickler in three overlapping windows: the analysis, the corrections and the finished drum sheet music"
+    alt: "Stickler on three systems, five windows fanned out: macOS on the left, Linux in the middle with the finished drum sheet music, Windows on the right with the corrections and the analysis"
   - src: sheet.png
     dark: sheet-dark.png
     alt: "Stickler showing the drum sheet music of Eyesplit, bar 6 marked"
@@ -33,7 +34,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "a4d84696cf88f485c5fd5b71be9f82e2a3cef329be38817e41a7322168070da4"
+source_hash: "58d881305e67bacb257c472a2304b88a896d0556d333ec52f0dff9dc19d7704d"
 ---
 
 How nice it would be to simply download the sheet music for a piece you like.
