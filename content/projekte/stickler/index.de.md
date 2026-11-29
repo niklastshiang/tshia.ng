@@ -41,3 +41,5 @@ Dann habe ich ein paar Dienste gefunden, die Songs in Noten umschreiben. Aber ic
 Und zack war der Gedanke geboren: Das nachzubauen kann ja kein Hexenwerk sein. Noch besser: lokal, damit es auf meinem eigenen PC läuft.
 
 Ein Träumchen, das wahr wird.
+
+Song in den Bildern: „Eyesplit“ von Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de); die Noten sind Sticklers Transkription des Schlagzeugs.

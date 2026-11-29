@@ -32,7 +32,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "d8f0b1a0533b991810c716835749423d63ccfe24551d0ce481ae3914ae8681e1"
+source_hash: "0f64b0f14829870a19c47159343937917fcb9af8b2602b2a1a7ae6fa261894bf"
 ---
 
 I'm a beginner on the drums. Do you know how hard it is to find sheet music for even slightly niche music? I do, because I looked.
@@ -42,3 +42,5 @@ Then I found a few services that can transcribe songs into sheet music. But I'm 
 And just like that, the thought was born: rebuilding this can't be rocket science. Even better: locally, so it runs on my own PC.
 
 A dream come true.
+
+Song in the images: “Eyesplit” by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en); the notes are Stickler’s transcription of its drums.
