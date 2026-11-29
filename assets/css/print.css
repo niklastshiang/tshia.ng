@@ -35,12 +35,12 @@
     margin-top: 48px;
     padding-top: 16px;
     border-top: 1px solid var(--line);
-    content: "Du druckst Websites aus? Respekt! ᕦ(ò_ó)ᕤ";
+    content: "Du druckst Websites aus? Respekt! •⩊•";
     font-family: var(--font-text);
     text-align: center;
   }
 
   html:lang(en) body::after {
-    content: "You print websites? Respect! ᕦ(ò_ó)ᕤ";
+    content: "You print websites? Respect! •⩊•";
   }
 }
