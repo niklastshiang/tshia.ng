@@ -71,7 +71,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `draft` in beiden Dateien entfernen und die englische Fassung übersetzen
    und neu stempeln.
 
-4. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
+5. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
    Flathub. Aus der App-ID `ng.tshia.Stickler` leitet Flathub die Domain
    `tshia.ng` ab und verlangt, dass `https://tshia.ng/` erreichbar ist.
    Geprüft am 2026-11-28: Die Zone hat keinen A- oder AAAA-Eintrag, nur Mail;
@@ -80,6 +80,13 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Token aus Flathubs Developer Portal entweder nach
    `static/.well-known/org.flathub.VerifiedApps.txt` oder als TXT-Eintrag
    `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
+
+6. **Feed-Button (Niklas, 2026-11-29):** Ein sichtbarer Knopf für den Feed des
+   Blogs, für später. Den Feed gibt es schon, je Sprache unter
+   `/blog/index.xml` (RSS 2.0, `layouts/blog/section.rss.xml`), angekündigt
+   nur per `<link rel="alternate">` im Kopf; `/rss.xml` und `/atom.xml`
+   leiten auf ihn um (infra, `sites.yml`). Offen: wo der Knopf sitzt (Blog,
+   Fußzeile), das Icon, und ob es zusätzlich einen echten Atom-Feed braucht.
 
 ## Bekannte Platzhalter und Lücken
 
