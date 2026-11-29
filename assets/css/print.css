@@ -15,7 +15,8 @@
   .site-footer nav,
   .hero__links,
   .buttons,
-  .no-js-badge {
+  .no-js-badge,
+  .feed-text {
     display: none !important;
   }
 
@@ -36,7 +37,8 @@
     padding-top: 16px;
     border-top: 1px solid var(--line);
     content: "Du druckst Websites aus? Respekt! •⩊•";
-    font-family: var(--font-text);
+    /* ⩊ (U+2A4A) is in no web font of the site: the system's maths fonts. */
+    font-family: "Figtree", "Noto Sans Math", "STIX Two Math", "Cambria Math", "Apple Symbols", "Symbola", system-ui, sans-serif;
     text-align: center;
   }
 
