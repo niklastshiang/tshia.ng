@@ -8,16 +8,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Hugo-0.170.1_pinned-ff4088" alt="Hugo 0.170.1, pinned" />
-  <img src="https://img.shields.io/badge/JavaScript-none-brightgreen" alt="JavaScript: none" />
-  <img src="https://img.shields.io/badge/cookies-none-brightgreen" alt="cookies: none" />
-  <img src="https://img.shields.io/badge/code-GPL--3.0--or--later-blue" alt="code: GPL-3.0-or-later" />
-  <img src="https://img.shields.io/badge/texts-CC_BY--NC--SA_4.0-blue" alt="texts: CC BY-NC-SA 4.0" />
-  <img src="https://img.shields.io/badge/Mozilla_Observatory-A%2B_(140)-brightgreen" alt="Mozilla Observatory A+, score 140" />
-  <img src="https://img.shields.io/badge/securityheaders.com-A%2B-brightgreen" alt="securityheaders.com A+" />
+  <img src="docs/badges/facts-hugo.svg" alt="Hugo 0.170.1, pinned" />
+  <img src="docs/badges/facts-javascript.svg" alt="JavaScript: none" />
+  <img src="docs/badges/facts-cookies.svg" alt="cookies: none" />
+  <img src="docs/badges/facts-observatory.svg" alt="Mozilla Observatory A+, score 140" />
+  <img src="docs/badges/facts-securityheaders.svg" alt="securityheaders.com A+" />
+  <a href="LICENSE"><img src="docs/badges/facts-license-code.svg" alt="code: GPL-3.0-or-later" /></a>
+  <a href="LICENSE-TEXTS"><img src="docs/badges/facts-license-texts.svg" alt="texts: CC BY-NC-SA 4.0" /></a>
 </p>
 
-<p align="center"><sub>Both security scores measured on 2026-11-29.</sub></p>
+<p align="center"><sub>Both security scores measured on 2026-11-29. Badges: <a href="scripts/badges">scripts/badges</a>, rendered with <a href="https://shieldcn.dev">shieldcn</a>.</sub></p>
 
 <p align="center">
   <a href="#-what-is-this"><strong>What is this</strong></a> ·
@@ -101,7 +101,8 @@ The GitHub Actions workflow [`.github/workflows/site.yml`](.github/workflows/sit
 rsync over SSH to the site's own server. The actions are pinned to commit SHAs, the deploy key can
 only write to the web root.
 
-The server is set up by the separate `infra` repository. It serves the static files with
+The server is set up by the separate [`TSHIA.NG://INFRA`](https://github.com/niklastshiang/infra)
+repository. It serves the static files with
 [Caddy](https://caddyserver.com), with real Let's Encrypt certificates and HSTS.
 
 The security headers (HSTS with preload, a Content Security Policy without scripts, and the rest)
