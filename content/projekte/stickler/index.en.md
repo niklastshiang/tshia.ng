@@ -5,7 +5,7 @@ status: erschienen
 year: 2026
 summary: "Input: Song (mp3/flac/...). Output: Drum Sheet Music (MusicXML/PDF). Runs locally with open-source models, picked by benchmark."
 cover: icon.svg
-image: sheet.png
+image: showcase.png
 weight: 10
 featured: true
 highlight: true
@@ -20,6 +20,9 @@ links:
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/stickler"
 gallery:
+  - src: showcase.png
+    dark: showcase-dark.png
+    alt: "Stickler in three overlapping windows: the analysis, the corrections and the finished drum sheet music"
   - src: sheet.png
     dark: sheet-dark.png
     alt: "Stickler showing the drum sheet music of Eyesplit, bar 6 marked"
@@ -29,7 +32,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "c46cf28aa44bcb9375ed24d3e843762500e85882da4ade5a266f4ae6e68241bd"
+source_hash: "d8f0b1a0533b991810c716835749423d63ccfe24551d0ce481ae3914ae8681e1"
 ---
 
 I'm a beginner on the drums. Do you know how hard it is to find sheet music for even slightly niche music? I do, because I looked.

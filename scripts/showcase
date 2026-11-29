@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Baut das Vorschaubild für Stickler aus den drei Screenshots ("gestaffelte
+# Fenster"): content/projekte/stickler/showcase.png und showcase-dark.png.
+# Aufruf: scripts/showcase   (aus dem Repo-Root, braucht ImageMagick 7)
+# Gebaut mit ImageMagick 7.1.2-36 (Q16-HDRI). Die Screenshots haben schon
+# abgerundete Ecken (Alpha), sie werden nur skaliert.
+# Hintergrund: --orange aus assets/css/tokens.css (#e8873a). Die Karte auf der
+# Startseite ist in beiden Farbschemata orange, deshalb nutzt auch die dunkle
+# Variante diesen Hintergrund, nur mit den dunklen Screenshots.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+dir=content/projekte/stickler
+bg='#e8873a'
+W=2400 H=1680   # 10:7, wie die Screenshots und .card__shot
+
+compose() {
+  local s=$1 out=$2
+  magick -size ${W}x${H} "xc:$bg" \
+    -respect-parenthesis \
+    \( "$dir/analysing$s.png"   -filter Lanczos -resize 1200x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry -20+15   -composite \
+    \( "$dir/corrections$s.png" -filter Lanczos -resize 1150x \( +clone -background black -shadow 45x45+0+35 \) +swap -background none -layers merge +repage \) -geometry +1060+555 -composite \
+    \( "$dir/sheet$s.png"       -filter Lanczos -resize 1300x \( +clone -background black -shadow 50x50+0+40 \) +swap -background none -layers merge +repage \) -geometry +440+610  -composite \
+    -strip -depth 8 -define png:compression-level=9 "$out"
+}
+compose ""      "$dir/showcase.png"
+compose "-dark" "$dir/showcase-dark.png"

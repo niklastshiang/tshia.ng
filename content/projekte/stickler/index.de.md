@@ -5,7 +5,7 @@ status: erschienen
 year: 2026
 summary: "Input: ein Song (mp3/flac/…). Output: Schlagzeug-Noten (MusicXML/PDF). Läuft lokal mit Open-Source-Modellen, ausgewählt per Benchmark."
 cover: icon.svg
-image: sheet.png
+image: showcase.png
 weight: 10
 featured: true
 highlight: true
@@ -20,6 +20,9 @@ links:
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/stickler"
 gallery:
+  - src: showcase.png
+    dark: showcase-dark.png
+    alt: "Stickler in drei überlappenden Fenstern: die Analyse, die Korrekturen und die fertigen Schlagzeugnoten"
   - src: sheet.png
     dark: sheet-dark.png
     alt: "Stickler zeigt die Schlagzeugnoten von Eyesplit, Takt 6 ist markiert"
