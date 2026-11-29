@@ -1,9 +1,10 @@
 ---
-title: "[DEIN TITEL]"
+title: "Website & Server"
 kind: website
-status: in-arbeit
+draft: true
+status: erschienen
 year: 2026
-summary: "[DEIN TEXT]"
+summary: "Two projects, one goal: setting up my own website."
 cover: icon.svg
 image: showcase.png
 weight: 20
@@ -29,10 +30,9 @@ gallery:
     alt: "A terminal with scripts/check: build without warnings, no JavaScript, translations, links, valid HTML, accessibility, size budget, security, and at the end: All checks passed"
   - src: ansible.png
     alt: "A terminal with the tasks of the Ansible playbook: firewall, SELinux, updates, Caddy in a sandbox, one upload account per site for rsync, CIS hardening"
-source_hash: "679ef5459d5359b8cdbb300681771e921d7e37651f82baab7c66667239b4c8ff"
+source_hash: "f6075cdecff7afdd4973a192368c8ef1f0dd7fa98a76a45adf7d5c4fe9b9e6d3"
 ---
 
-[DEIN TEXT]
 
 ## [DEINE ÜBERSCHRIFT]
 

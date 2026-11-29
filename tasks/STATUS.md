@@ -61,13 +61,15 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `index.en.md`. Dafür fehlt noch die Adresse des Repositorys.
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
-   `content/projekte/tshia-ng/` und ist sichtbar (kein `draft` mehr), auf der
+   `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in
+   beiden Sprachen), damit sie nicht auftaucht. Ohne `draft` steht sie auf der
    Startseite rechts neben Stickler, nicht hervorgehoben. Bilder, Icon („ntt“)
    und die GitHub-Links auf `tshia.ng` und `infra` sind drin; die Bilder baut
    `scripts/showcase-website` aus echten Ausgaben neu (scripts/check und die
-   Aufgabenliste des Playbooks). **Offen und vor dem nächsten Push nötig:**
-   Titel, Einzeiler und Text stehen noch als `[DEIN TITEL]` / `[DEIN TEXT]`
-   da; danach die englische Fassung neu stempeln.
+   Aufgabenliste des Playbooks). Titel und Einzeiler stehen auf Deutsch, der
+   Text noch als `[DEIN TEXT]`; Niklas schreibt ihn am Ende neu. Danach
+   `draft` in beiden Dateien entfernen und die englische Fassung übersetzen
+   und neu stempeln.
 
 4. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
    Flathub. Aus der App-ID `ng.tshia.Stickler` leitet Flathub die Domain

@@ -1,9 +1,10 @@
 ---
-title: "[DEIN TITEL]"
+title: "Website & Server"
 kind: website
-status: in-arbeit
+draft: true
+status: erschienen
 year: 2026
-summary: "[DEIN TEXT]"
+summary: "Zwei Projekte und ein Ziel: meine eigene Website aufsetzen."
 cover: icon.svg
 image: showcase.png
 weight: 20
@@ -13,9 +14,9 @@ highlight: false
 build:
   publishResources: false
 links:
-  - label: "Code der Website"
+  - label: "Website-Code"
     url: "https://github.com/niklastshiang/tshia.ng"
-  - label: "Code des Servers"
+  - label: "Server-Code"
     url: "https://github.com/niklastshiang/infra"
 # Die Bilder baut scripts/showcase-website neu.
 gallery:
@@ -31,7 +32,6 @@ gallery:
     alt: "Ein Terminal mit den Aufgaben des Ansible-Playbooks: Firewall, SELinux, Updates, Caddy in einer Sandbox, ein Upload-Konto pro Seite für rsync, Härtung nach CIS"
 ---
 
-[DEIN TEXT]
 
 ## [DEINE ÜBERSCHRIFT]
 
