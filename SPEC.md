@@ -327,6 +327,44 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 - Deploy-Schlüssel nur als GitHub Secret, auf dem Server auf rsync in das
   Webverzeichnis beschränkt. Keine Geheimnisse im Repo.
 
+## Flathub: die Domain hinter `ng.tshia.Stickler`
+
+Niklas will Stickler bei Flathub einreichen (2026-11-28). Flathub leitet aus
+der App-ID `ng.tshia.Stickler` die Domain `tshia.ng` ab, nicht
+`stickler.tshia.ng`. Daraus folgt für diese Seite
+([Requirements](https://docs.flathub.org/docs/for-app-authors/requirements),
+[Verification](https://docs.flathub.org/docs/for-app-authors/verification),
+gelesen am 2026-11-28):
+
+- **`https://tshia.ng/` muss über HTTPS erreichbar sein**, sonst meldet
+  Flathubs Linter `appid-url-not-reachable`. Stand 2026-11-28: Die Zone hat
+  nur Mail-Einträge (MX, SPF), keinen A- oder AAAA-Eintrag; `www` zeigt als
+  CNAME auf `tshia.ng` und läuft damit auch ins Leere. Die Einreichung wartet
+  also auf den Server (Repo `infra`).
+- **Sichtbarer Bezug zu Stickler:** Flathub wünscht ihn („preferable“),
+  verlangt ihn aber nicht. Die Projektseite `/projekte/stickler/` und die
+  Startseite erfüllen das; Stickler bleibt deshalb auf der Startseite
+  verlinkt, solange die App bei Flathub liegt.
+- **Verifizierung** (nach der Annahme, über Flathubs Developer Portal), einer
+  von zwei Wegen:
+  - Datei `static/.well-known/org.flathub.VerifiedApps.txt` mit dem Token aus
+    dem Portal, ein Token je Zeile, Zeilen mit `#` sind Kommentare. Flathub
+    folgt dabei Weiterleitungen, HTTPS ist Pflicht. Das Token ist kein
+    Geheimnis, es wird öffentlich ausgeliefert.
+  - TXT-Eintrag `_flathub.tshia.ng` mit dem Token, ohne Änderung an der Seite.
+
+  Die Datei wird erst angelegt, wenn es das Token gibt, nicht als Platzhalter.
+- **`stickler.tshia.ng` zählt nicht**, auch nicht mit einer anderen App-ID:
+  Flathubs Linter (`flatpak-builder-lint` aus `org.flatpak.Builder`,
+  ausprobiert am 2026-11-28) kürzt jede ID unter `ng.tshia.` auf die
+  registrierbare Domain `tshia.ng`, auch `ng.tshia.stickler.Stickler`.
+- **Weiterleitung:** Die Doku sagt nichts dazu. Der Linter ruft
+  `https://tshia.ng` ab, ohne Weiterleitungen zu folgen, und nimmt jede
+  Antwort mit Status 2xx oder 3xx an; eine Weiterleitung würde ihm also
+  reichen. Die Reviewer wünschen aber den sichtbaren Bezug, deshalb liefert
+  `tshia.ng` die Seite selbst aus. Offen bleibt, ob der DNS-Weg der
+  Verifizierung die Erreichbarkeit über HTTPS ersetzt.
+
 ## Success Criteria
 
 - [x] `public/` enthält kein ausführbares JavaScript (Prüfung 2).
@@ -360,6 +398,8 @@ Deploy, Ziel A+ bei securityheaders.com und Mozilla HTTP Observatory):
 - [ ] Alle bisherigen Inhalte sind übernommen und übersetzt. Die alten URLs
       leiten weiter.
 - [x] `scripts/check` läuft grün.
+- [ ] `https://tshia.ng/` antwortet über HTTPS (Voraussetzung für Stickler bei
+      Flathub, Abschnitt „Flathub“). Geht erst mit dem Server.
 
 ## Boundaries
 

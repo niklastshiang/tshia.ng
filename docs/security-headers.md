@@ -68,6 +68,10 @@ ein Datenblock. Der Browser führt ihn nicht aus, die CSP betrifft ihn nicht.
 - Keine Versionsangaben im `Server`-Header, kein Directory Listing.
 - `/.well-known/security.txt` nach RFC 9116 wird als `text/plain; charset=utf-8`
   ausgeliefert. Die Datei kommt aus dem Repo (`static/.well-known/`).
+- `/.well-known/org.flathub.VerifiedApps.txt` (Flathubs Verifizierung für
+  Stickler, `SPEC.md`, Abschnitt „Flathub“) kommt später auf demselben Weg
+  dazu und wird genauso als `text/plain` ausgeliefert. Der Server darf
+  `/.well-known/` deshalb nicht auf `security.txt` beschränken.
 - Der Deploy-Schlüssel darf auf dem Server nur per rsync in das
   Webverzeichnis schreiben (`command="rrsync -wo /pfad/zum/webroot"` in
   `authorized_keys`, dazu `restrict`).

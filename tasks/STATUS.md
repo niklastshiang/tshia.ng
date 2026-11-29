@@ -71,6 +71,16 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Übersicht gruppiert nach Art, ob die Karte neben Stickler steht, ist
    nach dem Veröffentlichen zu prüfen.
 
+4. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
+   Flathub. Aus der App-ID `ng.tshia.Stickler` leitet Flathub die Domain
+   `tshia.ng` ab und verlangt, dass `https://tshia.ng/` erreichbar ist.
+   Geprüft am 2026-11-28: Die Zone hat keinen A- oder AAAA-Eintrag, nur Mail;
+   `stickler.tshia.ng` läuft, zählt dafür aber nicht. Die Einreichung hängt
+   damit am Server (`infra`, Anbieter noch offen). Nach der Annahme kommt das
+   Token aus Flathubs Developer Portal entweder nach
+   `static/.well-known/org.flathub.VerifiedApps.txt` oder als TXT-Eintrag
+   `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
+
 ## Bekannte Platzhalter und Lücken
 
 - **Lizenz (Niklas, 2026-11-29):** Code GPL-3.0-or-later (`LICENSE`), Texte

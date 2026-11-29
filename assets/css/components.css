@@ -300,8 +300,16 @@
   gap: 16px;
 }
 
+/* The summary as a lead under the title: heading font, an orange bar. */
 .project__summary {
-  font-size: 1.15rem;
+  max-width: 34ch;
+  padding-left: 18px;
+  border-left: 4px solid var(--accent);
+  font-family: var(--font);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .project__links ul {
@@ -338,8 +346,56 @@
   max-width: 900px;
 }
 
-.project__gallery img {
+/* The gallery as a carousel without script, taken from stickler.tshia.ng.
+   Scroll snapping lets it be swiped, scrolled sideways or moved with the
+   arrow keys once it has the focus; the next picture peeks in. Where the
+   browser knows scroll markers (Chrome 135+), dots show the position. */
+.carousel {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  scroll-marker-group: after;
   border-radius: 26px;
+}
+
+.slides {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+}
+
+.slides li {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
+
+.slides img {
+  width: auto;
+  max-width: none;
+  height: clamp(13rem, 52vw, 30rem);
+  border-radius: 26px;
+}
+
+.slides li::scroll-marker {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.slides li::scroll-marker:target-current {
+  background: var(--fg);
+}
+
+.carousel::scroll-marker-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* 28 px from dot to dot: WCAG 2.5.8's 24 px target spacing */
+  padding-top: 0.5rem;
 }
 
 .more-projects {

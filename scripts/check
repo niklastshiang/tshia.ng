@@ -36,8 +36,11 @@ run -v "$root:/test:ro,Z" -w /test "$HTMLTEST_IMAGE" --conf .htmltest.yml
 
 step "6. Valid HTML and CSS"
 status=0
+# vnu does not know CSS scroll markers yet (the dots under the gallery
+# carousel, Chrome 135+); only messages naming them are filtered.
 out="$(run -v "$root/public:/site:ro,Z" "$VNU_IMAGE" \
-  vnu --skip-non-html --also-check-css --errors-only /site 2>&1)" || status=$?
+  vnu --skip-non-html --also-check-css --errors-only \
+  --filterpattern '.*scroll-marker.*' /site 2>&1)" || status=$?
 # The JVM prints a notice about JAVA_TOOL_OPTIONS on every start; hide it.
 grep -v '^Picked up JAVA_TOOL_OPTIONS' <<<"$out" || true
 (( status == 0 )) || exit "$status"

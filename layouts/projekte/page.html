@@ -29,15 +29,22 @@
     {{- with .Params.gallery }}
     <section class="project__gallery" aria-labelledby="gallery">
       <h2 id="gallery">{{ T "screenshots" }}</h2>
-      {{- range . }}
-        {{- $img := $.Resources.GetMatch .src }}
-        {{- if not $img }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path .src }}{{ end }}
-        {{- $dark := false }}
-        {{- with .dark }}{{ $dark = $.Resources.GetMatch . }}{{ if not $dark }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path . }}{{ end }}{{ end }}
-      <figure>
-        {{ partial "image.html" (dict "img" $img "dark" $dark "alt" .alt "sizes" "(min-width: 70ch) 70ch, 100vw") }}
-      </figure>
-      {{- end }}
+      {{- /* A carousel without script, as on stickler.tshia.ng: the row
+             scrolls sideways and snaps (CSS in components.css). tabindex
+             lets keyboard users focus it and move with the arrow keys. */}}
+      <div class="carousel" tabindex="0" role="region" aria-labelledby="gallery">
+        <ul class="slides">
+        {{- range . }}
+          {{- $img := $.Resources.GetMatch .src }}
+          {{- if not $img }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path .src }}{{ end }}
+          {{- $dark := false }}
+          {{- with .dark }}{{ $dark = $.Resources.GetMatch . }}{{ if not $dark }}{{ errorf "%s: gallery image %q not found in the bundle" $.File.Path . }}{{ end }}{{ end }}
+          <li>
+            {{ partial "image.html" (dict "img" $img "dark" $dark "alt" .alt "sizes" "(min-width: 60rem) 43rem, 75vw") }}
+          </li>
+        {{- end }}
+        </ul>
+      </div>
     </section>
     {{- end }}
   </article>
