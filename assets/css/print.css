@@ -36,13 +36,13 @@
     margin-top: 48px;
     padding-top: 16px;
     border-top: 1px solid var(--line);
-    content: "Du druckst Websites aus? Respekt! •⩊•";
-    /* ⩊ (U+2A4A) is in no web font of the site: the system's maths fonts. */
-    font-family: "Figtree", "Noto Sans Math", "STIX Two Math", "Cambria Math", "Apple Symbols", "Symbola", system-ui, sans-serif;
+    content: "Du druckst Websites aus? Respekt! ಠ_ಠ";
+    /* ಠ (Kannada) is in no web font of the site: the systems' Kannada fonts. */
+    font-family: "Figtree", "Noto Sans Kannada", "Tunga", "Kannada Sangam MN", "Kannada MN", system-ui, sans-serif;
     text-align: center;
   }
 
   html:lang(en) body::after {
-    content: "You print websites? Respect! •⩊•";
+    content: "You print websites? Respect! ಠ_ಠ";
   }
 }
