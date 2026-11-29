@@ -7,7 +7,7 @@
 ## Context
 
 Task 7 sollte eine Designrichtung festlegen. Über zehn Runden im Design-Canvas
-(https://claude.ai/artifact/6NQf8uQ9AMu28j9AALa5cL) und zwei Interviews hat
+(claude.ai-Artefakt, privat) und zwei Interviews hat
 sich die Richtung mehrfach verschoben. Die frühen Runden waren Plakat, Kacheln,
 Material 3 Expressive und Glas. Am Ende wollte Niklas eine Startseite, deren
 erster Eindruck einer Musiker-Seite ähnelt (Referenz: troyboimusic.com). Oben
@@ -98,7 +98,7 @@ Wir nehmen **R3** in der Fassung vom 2026-11-18 (Canvas-Artboard
 
 ## Sources
 
-- Design-Canvas: https://claude.ai/artifact/6NQf8uQ9AMu28j9AALa5cL (Runde 10, R3)
+- Design-Canvas: claude.ai-Artefakt, privat (Runde 10, R3)
 - Referenz erster Eindruck: https://www.troyboimusic.com/
 - Unbounded: https://fonts.google.com/specimen/Unbounded
 - Pixelify Sans: https://fonts.google.com/specimen/Pixelify+Sans

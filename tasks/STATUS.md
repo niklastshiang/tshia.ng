@@ -64,7 +64,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist
   „ntt“ in Bitter Bold auf dem Orange der Seite, Variante 1 aus Niklas'
-  Logo-Canvas (https://claude.ai/artifact/9dqLnBL1HzB8dKQW5etN5m, Artboard
+  Logo-Canvas (claude.ai-Artefakt, privat; Artboard
   „Bitter umgekehrt“), von Niklas gewählt am 2026-11-19. Die Buchstaben sind
   Pfade, es wird keine Schrift geladen. Bei 16 px sind sie kaum lesbar, das
   ist bekannt.
@@ -92,7 +92,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 ## Wichtige Orte außerhalb des Repos
 
-- **Design-Canvas:** https://claude.ai/artifact/6NQf8uQ9AMu28j9AALa5cL
+- **Design-Canvas:** claude.ai-Artefakt (privat)
   (R3 = `KachelnOben.dc.html`, Runde 10). Erreichbar von überall mit Niklas'
   claude.ai-Konto.
 - **Fotos vom Shooting:** `~/Bilder/Fotoshooting (2026-04-11)` auf Niklas'
