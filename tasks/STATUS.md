@@ -81,14 +81,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `static/.well-known/org.flathub.VerifiedApps.txt` oder als TXT-Eintrag
    `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
 
-6. **Feed-Button (Niklas, 2026-11-29):** Ein sichtbarer Knopf für den Feed des
-   Blogs, für später. Den Feed gibt es schon, je Sprache unter
-   `/blog/index.xml` (RSS 2.0, `layouts/blog/section.rss.xml`), angekündigt
-   nur per `<link rel="alternate">` im Kopf; `/rss.xml` und `/atom.xml`
-   leiten auf ihn um (infra, `sites.yml`). Offen: wo der Knopf sitzt (Blog,
-   Fußzeile), das Icon, und ob es zusätzlich einen echten Atom-Feed braucht.
-
-7. **Pixel-Schrift ersetzen (Niklas, 2026-11-29):** Pixelify Sans gefällt
+6. **Pixel-Schrift ersetzen (Niklas, 2026-11-29):** Pixelify Sans gefällt
    Niklas nicht. Sie steht für Status, Datum, Tags und „Neu!“ (ADR 0004,
    CSS-Variable in `assets/css/`). Offen: welche Schrift stattdessen; vorher
    zwei, drei Kandidaten als Screenshot nebeneinander, wie bei Figtree. Die

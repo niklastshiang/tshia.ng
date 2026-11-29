@@ -54,7 +54,7 @@
   <section id="blog" class="home-section" aria-labelledby="blog-title">
     <h2 id="blog-title">{{ T "blog_title" }}</h2>
     {{ partial "post-list.html" (dict "pages" (first 3 .Pages.ByDate.Reverse) "page" .) }}
-    <p class="more"><a href="{{ .RelPermalink }}">{{ T "to_blog" }}</a></p>
+    <p class="more"><a href="{{ .RelPermalink }}">{{ T "to_blog" }}</a> <span aria-hidden="true">·</span> {{ partial "feed-links.html" . }}</p>
   </section>
   {{- end }}
   </div>

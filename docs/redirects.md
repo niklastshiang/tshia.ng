@@ -13,7 +13,7 @@ JavaScript nicht selbst weiterleiten, das macht der Webserver.
 | `/tools/` | `/werkzeuge/` | |
 | `/book/` | `/projekte/menschen-halten-fuer-anfaenger/` | Die alte Buchseite zeigte nur dieses Buch. Die neue ist ausgeblendet, bis Text und Cover da sind (2026-11-26): solange nach `/projekte/` leiten. |
 | `/rss.xml` | `/blog/index.xml` | Zolas Feed der ganzen Seite, enthielt nur Blogposts. |
-| `/atom.xml` | `/blog/index.xml` | Das neue Blog hat nur RSS. Feedreader folgen der Weiterleitung. |
+| `/atom.xml` | `/blog/atom.xml` | Zolas Atom-Feed; das neue Blog hat einen eigenen Atom-Feed neben RSS (2026-11-29). |
 
 Jede Regel gilt mit und ohne Schrägstrich am Ende (`/now` und `/now/`).
 

@@ -55,3 +55,16 @@ enableRobotsTXT = true
   tag = "tags"
 [outputs]
   term = ["html"]
+
+# The blog has an Atom feed beside RSS (SPEC.md, RSS): blog/atom.xml.
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+[outputFormats.atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  rel = "alternate"
+[[cascade]]
+  outputs = ["html", "rss", "atom"]
+  [cascade.target]
+    kind = "section"
+    path = "/blog"

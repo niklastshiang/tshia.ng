@@ -381,7 +381,9 @@ gelesen am 2026-11-28):
 - [x] Die Startseite hat JSON-LD `Person` mit Name, Foto und Profil-Links
       (`sameAs`). Der Rich-Results-Test steht aus, bis die Seite online ist.
 - [x] `sitemap.xml` mit beiden Sprachen, `robots.txt`, RSS-Feed für das Blog je
-      Sprache.
+      Sprache. Daneben ein Atom-Feed (`/blog/atom.xml`, `/en/blog/atom.xml`);
+      beide stehen als Link mit RSS-Icon auf der Blog-Seite und im
+      Blog-Abschnitt der Startseite (Niklas, 2026-11-29).
 - [x] Kontraste erfüllen WCAG 2.2 AA in Hell und Dunkel. Alles ist per Tastatur
       bedienbar, mit sichtbarem Fokus.
       Tastatur von Niklas von Hand geprüft (2026-11-19).
