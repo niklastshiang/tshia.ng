@@ -39,12 +39,14 @@ and an RSS feed, and the legal pages. It is built with [Hugo](https://gohugo.io)
 
 - **No JavaScript, no cookies, no tracking.** Light and dark follow the system setting, there is
   no switch.
-- **No external requests.** Fonts (Figtree and Unbounded, both under the SIL Open Font License)
-  are hosted by the site itself.
-- **The design** is a Hugo theme in [`themes/saeksiboii/`](themes/saeksiboii/): templates, CSS,
-  interface strings, icons and fonts. The site itself is content and `hugo.toml`.
-- **Images** go through one partial, `themes/saeksiboii/layouts/_partials/image.html`: WebP in several widths with
-  `srcset`, width and height.
+- **No external requests.** Fonts (Figtree, Unbounded and Space Mono, all under the SIL Open Font
+  License) are hosted by the site itself.
+- **The design** is the Hugo theme [säksiboii](https://github.com/niklastshiang/saeksiboii), a
+  Git submodule in `themes/saeksiboii/` pinned to a release: templates, CSS, interface strings,
+  icons and fonts. It was built here and moved to its own repository on 2026-12-01. The site
+  itself is content and `hugo.toml`.
+- **Images** go through one partial of the theme, `layouts/_partials/image.html`: WebP in
+  several widths with `srcset`, width and height.
 - **Niklas writes every text himself.** Only the legal texts and the English translations come
   from Claude; the translations carry a stamp that `scripts/check-translations` verifies.
 
@@ -59,7 +61,7 @@ ADRs in [`docs/adr/`](docs/adr/), the current state and open questions are in
 Nothing needs to be installed except `bash`, `git`, `python3` and, for the full check, `podman`.
 
 ```console
-git clone https://github.com/niklastshiang/tshia.ng.git
+git clone --recurse-submodules https://github.com/niklastshiang/tshia.ng.git
 cd tshia.ng/
 scripts/hugo server        # preview at http://localhost:1313
 scripts/hugo build --gc --minify
@@ -129,18 +131,17 @@ the result.
 
 ## `> LICENSE`
 
-- **Code: GPL-3.0-or-later** ([`LICENSE`](LICENSE)). This covers `themes/saeksiboii/` (templates, CSS,
-  `data/kaomoji.yaml`, the interface strings in `i18n/`), `scripts/`, `tools/`, `hugo.toml`, `.github/` and the
-  build configuration.
+- **Code: GPL-3.0-or-later** ([`LICENSE`](LICENSE)). This covers `scripts/`, `tools/`,
+  `hugo.toml`, `.github/` and the build configuration. The theme in `themes/saeksiboii/` has its
+  own repository and is under the same licence there.
 - **Texts: CC BY-NC-SA 4.0** ([`LICENSE-TEXTS`](LICENSE-TEXTS)). This covers the Markdown files in
   `content/` (pages, blog, legal texts, German and English), including the English translations.
 - Copyright © 2026 Niklas Tshiang Tshiananga.
 
 Not covered, each keeps its own terms:
 
-- **Fonts** (`themes/saeksiboii/static/fonts/`): Figtree, Unbounded and Space Mono, SIL Open Font License 1.1
-  (texts next to the files).
-- **Footer icons** (`themes/saeksiboii/data/icons.yaml`): from [Simple Icons](https://simpleicons.org), CC0.
+- **Fonts and footer icons** come with the theme, each under its own terms (SIL Open Font
+  License 1.1 and CC0); see its [README](https://github.com/niklastshiang/saeksiboii#-license).
 - **Start photo** (`content/hero.jpg`): by Demian Pleuler. He allowed Niklas to use it without
   attribution; that is a permission for this site, not a licence for others. All rights reserved.
 - **`content/werkzeuge/memes.jpg`**: a meme found online, author unknown. Not licensed here.

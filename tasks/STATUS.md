@@ -71,12 +71,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
    Claude schreibt die Demo-Texte; Foto und Name der Demo nach Checkpoint C
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
-   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 11 sind
-   erledigt (2026-12-01). Bis Task 12 liegt das Theme doppelt: in
-   `themes/saeksiboii/` hier und im eigenen Repo. Jede Änderung hier muss
-   dorthin übertragen werden (Weg in `tasks/theme-todo.md`, Task 11).
-   Als Nächstes: Task 12 (Submodul), dann Task 13 (PR an themes.gohugo.io,
-   braucht Niklas' Freigabe).
+   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
+   erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
+   `themes/saeksiboii` auf `v1.0.0`; Änderungen am Theme gehören ab jetzt
+   ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
+   Klonen mit `git clone --recurse-submodules`. Als Nächstes: Task 13 (PR an
+   themes.gohugo.io, braucht Niklas' Freigabe).
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in

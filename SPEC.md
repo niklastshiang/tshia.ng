@@ -197,7 +197,8 @@ content/
   projekte/<slug>/index.de.md, index.en.md, Bilder des Projekts
   blog/<slug>/index.de.md, index.en.md, Bilder des Posts
   jetzt/, werkzeuge/, impressum/, datenschutz/
-themes/saeksiboii/  → das Design als Theme (SPEC-theme.md):
+themes/saeksiboii/  → das Design als Theme, Git-Submodul auf einen Release-Tag
+                      von niklastshiang/saeksiboii (SPEC-theme.md):
   layouts/          → alle Templates (baseof, home, page, Sektionen, Partials,
                       Shortcodes)
   assets/css/       → CSS, von Hugo gebündelt
@@ -215,7 +216,8 @@ SPEC.md
 ```
 
 Pfade wie `layouts/…`, `assets/…`, `i18n/…` und `data/…` in dieser Spec
-liegen seit dem Umzug ins Theme (2026-12-01) unter `themes/saeksiboii/`.
+liegen seit dem Umzug ins Theme (2026-12-01) unter `themes/saeksiboii/`, seit
+Task 12 der Theme-Planung im eigenen Repo des Themes.
 
 Für die Mehrsprachigkeit nutzen wir Dateinamen-Suffixe (`.de.md` / `.en.md`) und
 keine getrennten Content-Ordner pro Sprache. So liegen Original und Übersetzung

@@ -168,8 +168,11 @@ Extras stehen in i18n und lassen sich überschreiben.
   auf einen Release-Tag. `hugo.toml` der Seite: `theme = "saeksiboii"`.
 - Ein Hugo-Modul ginge auch, bräuchte aber Go im Build. Das Submodul passt
   zum gepinnten Build ohne weitere Werkzeuge.
-- CI checkt das Submodul mit aus. Dependabot meldet neue Theme-Releases
-  (`gitsubmodule`).
+- CI checkt das Submodul mit aus. Dependabot (`gitsubmodule`) schlägt den
+  neuesten Commit auf `main` des Themes vor, nicht den neuesten Tag. Gemergt
+  wird nur, wenn dieser Commit ein Release ist; sonst wartet der PR oder das
+  Submodul wird von Hand auf den Tag gesetzt
+  (`git -C themes/saeksiboii checkout vX.Y.Z`).
 - `scripts/check` bleibt in tshia.ng und prüft die fertige Seite wie heute.
   Prüfung 6 (Übersetzungen) betrifft nur Inhalte und bleibt unverändert.
 - Die Umstellung gilt als fertig, wenn `public/` vor und nach der Umstellung

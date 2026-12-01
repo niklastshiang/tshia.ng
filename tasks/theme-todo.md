@@ -231,7 +231,7 @@ zu `main`, außer den in der Task genannten.
     genauso übertragen: Teilbaum `HEAD:themes/saeksiboii`, Elternteil
     `main` des Theme-Repos, Metadaten des Commits.
 
-- [ ] **Task 12: tshia.ng auf das Submodul umstellen**
+- [x] **Task 12: tshia.ng auf das Submodul umstellen**
   - Was: `themes/saeksiboii/` durch das Submodul auf `v1.0.0` ersetzen. CI
     checkt Submodule aus, Dependabot bekommt `gitsubmodule`. README,
     SPEC.md und STATUS nachziehen.
@@ -239,6 +239,11 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `compare-build`, `gh run watch`, Live-Seite.
   - Dateien: `.gitmodules`, `.github/`, `hugo.toml`, Doku
   - Größe: S · Abhängig von: 11
+  - Erledigt 2026-12-01 (Niklas: „ja, mach Task 12“). Submodul auf
+    `v1.0.0`, `compare-build` gegen origin/main: gleich. CI checkt Submodule
+    aus, Dependabot hat `gitsubmodule` (schlägt den neuesten Commit auf
+    `main` des Themes vor, nicht den Tag; siehe SPEC-theme.md). Die
+    `.gitignore`-Zeilen für die Demo sind weg, das Theme-Repo hat eigene.
 
 ### Checkpoint D
 - [ ] tshia.ng läuft aus dem Submodul, unverändert für Besucher

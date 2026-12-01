@@ -1,6 +1,0 @@
-{{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  {{ partial "feed-links.html" . }}
-  {{ partial "post-list.html" (dict "pages" .Pages.ByDate.Reverse "page" .) }}
-{{ end }}

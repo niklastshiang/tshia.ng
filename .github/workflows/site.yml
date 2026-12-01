@@ -31,6 +31,8 @@ jobs:
         with:
           # The job only reads the code; do not leave the token in .git/config.
           persist-credentials: false
+          # The design is the theme säksiboii, a submodule in themes/saeksiboii.
+          submodules: true
 
       - name: Run all checks
         run: scripts/check

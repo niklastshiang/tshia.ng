@@ -1,8 +1,0 @@
-{{- /* Tags of a post as links to their tag pages. */ -}}
-{{- with .GetTerms "tags" }}
-<ul class="post-tags" aria-label="{{ T "tags" }}">
-  {{- range . }}
-  <li><a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a></li>
-  {{- end }}
-</ul>
-{{- end }}
