@@ -295,4 +295,5 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     der Name als Repo, Hugo-Theme und Modulpfad frei ist; das „ä“ gehört nur
     in den Anzeigenamen, der Pfad braucht ASCII (z. B. `saeksiboii` oder
     `saksiboii`).
-  - Vor dem Bauen: Niklas entscheidet, ob er das will. Dann eigene Spec.
+  - Spec-Entwurf: [SPEC-theme.md](../SPEC-theme.md) (2026-12-01), mit
+    Einreichung bei themes.gohugo.io. Offene Fragen dort, danach Plan und Tasks.
