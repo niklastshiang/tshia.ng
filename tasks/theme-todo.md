@@ -41,7 +41,7 @@ zu `main`, außer den in der Task genannten.
 
 ### Checkpoint A
 - [x] tshia.ng baut aus dem Theme-Ordner, Ergebnis gleich wie vorher
-- [ ] Kurze Rückmeldung an Niklas
+- [x] Kurze Rückmeldung an Niklas (im Lauf von `/build auto`, 2026-12-01)
 
 ## Phase 2: Verallgemeinern
 
@@ -120,7 +120,7 @@ zu `main`, außer den in der Task genannten.
       `data-print-note`, Reihenfolge der Pfeil-Regel, relative
       Schriftpfade, neue Regeln für `hero--plain`)
 - [x] Alle Optionen aus der Spec vorhanden, jede mit Voreinstellung
-- [ ] Review mit Niklas
+- [x] Review mit Niklas (zusammen mit Checkpoint C, 2026-12-01)
 
 ## Phase 3: Beispielseite, Prüfungen, Bilder
 
@@ -246,8 +246,9 @@ zu `main`, außer den in der Task genannten.
     `.gitignore`-Zeilen für die Demo sind weg, das Theme-Repo hat eigene.
 
 ### Checkpoint D
-- [ ] tshia.ng läuft aus dem Submodul, unverändert für Besucher
-- [ ] Die Demo läuft
+- [x] tshia.ng läuft aus dem Submodul, unverändert für Besucher
+      (`compare-build` gleich, Deploy grün, CSS-Hash live wie vorher)
+- [x] Die Demo läuft (https://niklastshiang.github.io/saeksiboii/)
 
 ## Phase 5: Einreichung
 
@@ -270,4 +271,6 @@ zu `main`, außer den in der Task genannten.
 
 ### Checkpoint E
 - [ ] säksiboii steht auf themes.gohugo.io
-- [ ] Alle Success Criteria aus SPEC-theme.md erfüllt
+- [ ] Alle Success Criteria aus SPEC-theme.md erfüllt (Stand 2026-12-01:
+      alle bis auf die minimale Seite ohne `disableKinds` und den PR, siehe
+      dort)

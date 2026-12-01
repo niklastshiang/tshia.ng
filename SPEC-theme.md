@@ -254,22 +254,26 @@ README genannt).
 
 ## Success Criteria
 
-- [ ] Das Repo `saeksiboii` ist öffentlich, `scripts/check` dort ist grün,
+- [x] Das Repo `saeksiboii` ist öffentlich, `scripts/check` dort ist grün,
       lokal und in CI.
-- [ ] Die Beispielseite baut mit der Mindestversion und der gepinnten
+- [x] Die Beispielseite baut mit der Mindestversion und der gepinnten
       Version ohne Warnung.
 - [ ] Eine neue Seite bekommt mit `theme = "saeksiboii"`, `author`,
       `description` und einem Projekt eine vollständige Startseite, ohne
-      Template-Änderung.
-- [ ] Jedes Extra lässt sich abschalten, und die Seite baut dann ohne
+      Template-Änderung. Stand 2026-12-01: geht, aber nur mit
+      `disableKinds = ["taxonomy"]` (steht im README als Pflicht). Ohne die
+      Zeile warnt Hugo, dass für die Übersicht aller Tags eine Vorlage
+      fehlt, und `/tags/` hat keine Seite. Abhilfe: eine einfache
+      `taxonomy.html` im Theme, im nächsten Release.
+- [x] Jedes Extra lässt sich abschalten, und die Seite baut dann ohne
       Rest (kein leeres Element, keine tote Datei).
-- [ ] Eine einsprachige Seite baut ohne Warnung und ohne Sprachumschalter.
-- [ ] tshia.ng nutzt das Theme als Submodul; `public/` ist bis auf
+- [x] Eine einsprachige Seite baut ohne Warnung und ohne Sprachumschalter.
+- [x] tshia.ng nutzt das Theme als Submodul; `public/` ist bis auf
       Hash-Pfade gleich wie vorher, `scripts/check` ist grün, die Seite ist
       deployt.
-- [ ] `layouts/`, `assets/`, `i18n/` (außer Abweichungen) und
+- [x] `layouts/`, `assets/`, `i18n/` (außer Abweichungen) und
       `static/fonts/` gibt es in tshia.ng nicht mehr.
-- [ ] Screenshot und Thumbnail im richtigen Format, README auf Englisch,
+- [x] Screenshot und Thumbnail im richtigen Format, README auf Englisch,
       `theme.toml` vollständig, Release `v1.0.0` getaggt.
 - [ ] Der PR an themes.gohugo.io ist angenommen und die Seite dort zeigt
       säksiboii.
