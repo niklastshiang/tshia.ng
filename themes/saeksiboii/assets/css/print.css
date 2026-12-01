@@ -1,5 +1,6 @@
 /* Printing (SPEC.md, "Druck"): light colours whatever the screen shows, no
-   navigation or buttons, and a thank-you at the end of the page. */
+   navigation or buttons. The note at the end of the page is the extra
+   print_note (extras/print-note.css). */
 @media print {
   :root {
     --bg: #fff;
@@ -29,20 +30,5 @@
   .empty-state {
     box-shadow: inset 0 0 0 1px var(--line);
     break-inside: avoid;
-  }
-
-  body::after {
-    display: block;
-    margin-top: 48px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    content: "Du druckst Websites aus? Okay? ಠ_ಠ";
-    /* ಠ (Kannada) is in no web font of the site: the systems' Kannada fonts. */
-    font-family: "Figtree", "Noto Sans Kannada", "Tunga", "Kannada Sangam MN", "Kannada MN", system-ui, sans-serif;
-    text-align: center;
-  }
-
-  html:lang(en) body::after {
-    content: "You print websites? Okay? ಠ_ಠ";
   }
 }

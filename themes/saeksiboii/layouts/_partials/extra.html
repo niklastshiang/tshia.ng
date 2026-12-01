@@ -1,0 +1,5 @@
+{{- /* Whether an extra is switched on: params.extras.<name>, true unless the
+       site sets it to false (SPEC-theme.md, "Extras"). Names: kaomoji,
+       nojs_badge, print_note, external_arrow. */ -}}
+{{- $extras := site.Params.extras | default dict -}}
+{{- return (ne (index $extras .) false) -}}

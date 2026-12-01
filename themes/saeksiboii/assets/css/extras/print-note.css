@@ -1,0 +1,15 @@
+/* Extra "print_note" (SPEC-theme.md, "Extras"): a line at the end of a
+   printed page. The text comes from i18n (print_note) through the body's
+   data-print-note attribute. */
+@media print {
+  body::after {
+    display: block;
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    content: attr(data-print-note);
+    /* ಠ (Kannada) is in no web font of the site: the systems' Kannada fonts. */
+    font-family: "Figtree", "Noto Sans Kannada", "Tunga", "Kannada Sangam MN", "Kannada MN", system-ui, sans-serif;
+    text-align: center;
+  }
+}

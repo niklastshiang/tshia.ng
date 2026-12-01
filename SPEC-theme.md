@@ -89,19 +89,23 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
 
 ## Extras
 
-Alle Extras sind einzeln schaltbar über `params.extras.<name>`.
+Schalter stehen unter `params.extras`, alle voreingestellt an; `false`
+schaltet ab (Partial `extra.html`). Geändert bei Task 4 (2026-12-01):
+Zähler, Terminal-Fassung und Atom-Feed brauchen keinen eigenen Schalter.
 
-| Extra | Heute | Voreinstellung im Theme |
-|---|---|---|
-| Besucherzähler im Fuß (erfundene Zahl) | an, Zahl aus `params.counter` | aus |
-| Kaomojis (Postende, leere Listen, 404) | an | an |
-| „Ohne JavaScript“-Badge mit Link auf disable-javascript.org | an | an |
-| Terminal-Fassung (`/terminal.txt`) | an | aus; braucht eine Server-Regel nach User-Agent, das steht im README |
-| Druck-Hinweis („Du druckst Websites aus? …“) | an | an |
-| Pfeil an Links nach außen | an | an |
-| Atom-Feed neben RSS, gestylte Feed-Seite | an | an |
+| Extra | Wie an- und abschalten | Voreinstellung im Theme | tshia.ng |
+|---|---|---|---|
+| Besucherzähler im Fuß (erfundene Zahl) | `params.counter` = die Zahl; ohne Wert kein Zähler | aus | an (42) |
+| Kaomojis (Postende, leere Listen, 404, Terminal) | `params.extras.kaomoji` | an | an |
+| „Ohne JavaScript“-Badge mit Link auf disable-javascript.org | `params.extras.nojs_badge` | an | an |
+| Druck-Hinweis am Seitenende | `params.extras.print_note`; Text aus i18n `print_note` | an | an |
+| Pfeil an Links nach außen | `params.extras.external_arrow` | an | an |
+| Terminal-Fassung (`/terminal.txt`) | Ausgabeformat `terminal` in `[outputs] home` der Seite; braucht eine Server-Regel nach User-Agent (README) | aus | an |
+| Atom-Feed neben RSS | Ausgabeformat `atom` per Cascade für den Blog | aus | an |
 
-Die Texte der Extras stehen in i18n und lassen sich überschreiben.
+Ein abgeschaltetes Extra hinterlässt kein Element und keine CSS-Regel
+(Pfeil und Druck-Hinweis liegen in `assets/css/extras/`). Die Texte der
+Extras stehen in i18n und lassen sich überschreiben.
 
 ## Sprachen
 

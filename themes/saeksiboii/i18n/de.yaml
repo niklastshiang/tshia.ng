@@ -44,3 +44,4 @@ back_home: Zur Startseite
 counter_alt: "Besucherzähler: {{ .n }}"
 terminal_footer: Kein JavaScript, keine Cookies, nur Text.
 terminal_other: "English: curl tshia.ng/en/ · Im Browser: https://tshia.ng/"
+print_note: "Du druckst Websites aus? Okay? ಠ_ಠ"

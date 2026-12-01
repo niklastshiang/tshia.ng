@@ -3,7 +3,7 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body{{ if .IsHome }} class="is-home"{{ end }}>
+<body{{ if .IsHome }} class="is-home"{{ end }}{{ if partial "extra.html" "print_note" }} data-print-note="{{ T "print_note" }}"{{ end }}>
   <a class="skip-link" href="#main">{{ T "skip_to_content" }}</a>
   {{ partial "header.html" . }}
   <main id="main">

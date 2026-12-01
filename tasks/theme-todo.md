@@ -61,7 +61,7 @@ zu `main`, außer den in der Task genannten.
     Testseite mit `work/` und `notes/` (per Cascade typisiert): neun
     Prüfungen erst rot, dann grün; `compare-build` gleich.
 
-- [ ] **Task 4: Extras schaltbar**
+- [x] **Task 4: Extras schaltbar**
   - Was: `params.extras.counter`, `.kaomoji`, `.nojsBadge`, `.terminal`,
     `.printNote`, `.externalArrow`, `.atom` mit den Voreinstellungen aus der
     Spec. Ein abgeschaltetes Extra hinterlässt nichts (kein leeres Element,
@@ -72,6 +72,12 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `compare-build`, Build mit allen Extras aus und `grep`.
   - Dateien: Theme-Layouts und -CSS, `hugo.toml`
   - Größe: M · Abhängig von: 2
+  - Erledigt 2026-12-01. Schalter `kaomoji`, `nojs_badge`, `print_note`,
+    `external_arrow`; Zähler über `params.counter`, Terminal und Atom über
+    die Ausgabeformate der Seite (Spec angepasst). Testseite mit allem aus:
+    neun Prüfungen grün, vorher sieben rot. Gewollte Unterschiede an
+    tshia.ng: `data-print-note` am `body` (Text jetzt aus i18n statt fest
+    im CSS), Pfeil-Regel steht im CSS etwas später.
 
 - [ ] **Task 5: Unterpfad, eine Sprache, ohne Foto**
   - Was: Alle Verweise (Schriften in `fonts.css`, Favicons, Preloads,

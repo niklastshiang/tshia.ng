@@ -61,24 +61,6 @@ a:hover {
   color: var(--accent);
 }
 
-/* Links that leave the site get an arrow (Niklas, 2026-11-19). Internal
-   links are relative, so the scheme tells them apart. The arrow is an empty
-   inline box with padding, painted with gradients: it cannot wrap away from
-   the last word, is not underlined and takes the link's colour. The font
-   subsets have no north-east arrow. Its own font keeps the position the
-   same whatever font the link is set in. */
-a[href^="http"]::after {
-  --w: 0.1em;
-  --y: 0.34em;
-  content: "";
-  padding-left: 0.85em;
-  font-family: var(--font);
-  background:
-    linear-gradient(currentColor, currentColor) right 0 bottom calc(var(--y) + 0.55em - var(--w)) / 0.42em var(--w) no-repeat,
-    linear-gradient(currentColor, currentColor) right 0 bottom calc(var(--y) + 0.13em) / var(--w) 0.42em no-repeat,
-    linear-gradient(to top left, transparent calc(50% - var(--w) / 2), currentColor calc(50% - var(--w) / 2), currentColor calc(50% + var(--w) / 2), transparent calc(50% + var(--w) / 2)) right 0 bottom var(--y) / 0.55em 0.55em no-repeat;
-}
-
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;

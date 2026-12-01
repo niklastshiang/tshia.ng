@@ -43,7 +43,7 @@
 {{- end }}
 {{- else }}
 
-  {{ T "no_posts" }} {{ $o }}\(^-^)/{{ $r }}
+  {{ T "no_posts" }}{{ if partial "extra.html" "kaomoji" }} {{ $o }}\(^-^)/{{ $r }}{{ end }}
 {{- end }}
 {{- with .OutputFormats.Get "rss" }}
   {{ $d }}{{ T "feed_rss" }}:{{ $r }} {{ $u }}{{ .Permalink }}{{ $r }}

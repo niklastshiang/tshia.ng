@@ -24,9 +24,13 @@
     </ul>
   </nav>
   {{- end }}
+  {{- if site.Params.counter }}
   {{ partial "counter.html" . }}
+  {{- end }}
   <div class="footer-end">
+    {{- if partial "extra.html" "nojs_badge" }}
     <p class="no-js-badge"><a href="https://disable-javascript.org/">{{ T "no_js_badge" }}</a> <span class="nowrap" aria-hidden="true">/ᐠ. .ᐟ\ฅ</span></p>
+    {{- end }}
     {{- /* The blog's feeds as plain text, bottom right (SPEC.md, RSS). */}}
     {{- with partial "section.html" "blog" }}
     <p class="feed-text">
