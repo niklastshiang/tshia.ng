@@ -35,7 +35,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Die Header aus `docs/security-headers.md` sind gesetzt. Lighthouse mobil
   auf dem Server (Start, `/en/`, Projekte, Stickler): Performance,
   Barrierefreiheit und Best Practices 100, SEO 92, siehe unten.
-  Noch nicht gemacht: der Rich-Results-Test für das JSON-LD.
+  Der Rich-Results-Test entfällt (2026-12-01), er prüft `Person` gar nicht.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
 - **Schrift für Kleinkram (Niklas, 2026-12-01):** Space Mono statt Pixelify

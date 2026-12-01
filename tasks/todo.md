@@ -180,7 +180,8 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     gibt es schon das echte Startfoto (srcset bis 2400 px, größte Stufe
     114 KB). Kurzvorstellung aus dem Aloha-Text; „Mein neuestes Buch“ und
     „Was bei mir abgeht“ ersetzen die Projekt-Karten und der Jetzt-Link im
-    Foto. Der Rich-Results-Test steht noch aus (braucht die Seite online).
+    Foto. Der Rich-Results-Test entfällt (Niklas, 2026-12-01): Er prüft nur
+    Typen mit besonderen Suchergebnissen, `Person` gehört nicht dazu.
 
 ### Checkpoint C
 - [x] Alle Seiten aus der Spec existieren in beiden Sprachen

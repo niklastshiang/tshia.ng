@@ -1,11 +1,11 @@
 {{- /* JSON-LD Person for the home page: name, photo, profiles (SPEC.md,
-       Success Criteria). */ -}}
+       Success Criteria). No description: site.Params.description describes
+       the site, not the person (Niklas, 2026-12-01). */ -}}
 {{- $person := dict
   "@context" "https://schema.org"
   "@type" "Person"
   "name" site.Params.author
   "url" site.Home.Permalink
-  "description" site.Params.description
 -}}
 {{- with .Params.hero }}{{ with $.Resources.GetMatch . }}
   {{- $person = merge $person (dict "image" (.Resize "1200x webp").Permalink) }}

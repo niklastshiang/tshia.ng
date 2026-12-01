@@ -379,7 +379,9 @@ gelesen am 2026-11-28):
       Twitter-Card-Tags mit Bild sowie `hreflang`-Verweise auf die andere
       Sprache und `x-default`.
 - [x] Die Startseite hat JSON-LD `Person` mit Name, Foto und Profil-Links
-      (`sameAs`). Der Rich-Results-Test steht aus, bis die Seite online ist.
+      (`sameAs`), ohne Beschreibung. Der Rich-Results-Test entfällt (Niklas,
+      2026-12-01): Er prüft nur Typen mit besonderen Suchergebnissen, `Person`
+      gehört nicht dazu.
 - [x] `sitemap.xml` mit beiden Sprachen, `robots.txt`, RSS-Feed für das Blog je
       Sprache. Daneben ein Atom-Feed (`/blog/atom.xml`, `/en/blog/atom.xml`);
       beide stehen als Buttons auf der Blog-Seite und als Textlinks „RSS ·
