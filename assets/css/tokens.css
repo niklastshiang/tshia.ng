@@ -22,7 +22,8 @@
   /* Running text (ADR 0004). Headings, navigation, buttons and card titles
      use --font. */
   --font-text: "Figtree", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
-  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  /* Small things: status, date, tags, "New!", kaomojis (ADR 0006). */
+  --font-mono: "Space Mono", ui-monospace, monospace;
 
   --space: 1rem;
   --gutter: clamp(20px, 5vw, 64px);

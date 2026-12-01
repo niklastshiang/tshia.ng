@@ -145,10 +145,11 @@ in ADR 0002 (Layout, dunkle Farben), ADR 0003 (helle Farben) und ADR 0004
   orange „Neu!“-Karte sehen in beiden Schemata gleich aus.
 - **Schriften**, selbst gehostet als WOFF2 im Latin-Subset: Unbounded (500,
   800) für Überschriften, Navigation, Buttons und Kartentitel, Figtree (400,
-  400 kursiv, 700) für Fließtext, Pixelify Sans (500) für Kleinkram.
-- **Pixel-Art** gibt es nur noch als Schrift: Pixelify Sans für Status, Datum,
-  Tags und „Neu!“. Pixel-Avatar und Pixel-Icons entfallen. Fließtext steht nie
-  in einer Pixel-Schrift.
+  400 kursiv, 700) für Fließtext, Space Mono (400) für Kleinkram
+  ([ADR 0006](docs/adr/0006-space-mono-fuer-kleinkram.md)).
+- **Kleinkram** wie Status, Datum, Tags, „Neu!“ und Kaomojis steht in Space
+  Mono. Pixel-Art gibt es nicht mehr: Pixel-Avatar, Pixel-Icons und seit
+  2026-12-01 auch die Pixel-Schrift entfallen.
 - **Karten:** Projekte und Blogposts erscheinen als Flächen mit runden Ecken,
   ohne Schatten.
 - **Fotos** werden von Hugo in mehrere Größen gerechnet (`srcset`) und als

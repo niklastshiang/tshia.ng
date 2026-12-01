@@ -136,7 +136,7 @@ the result.
 
 Not covered, each keeps its own terms:
 
-- **Fonts** (`static/fonts/`): Figtree, Unbounded and Pixelify Sans, SIL Open Font License 1.1
+- **Fonts** (`static/fonts/`): Figtree, Unbounded and Space Mono, SIL Open Font License 1.1
   (texts next to the files).
 - **Footer icons** (`data/icons.yaml`): from [Simple Icons](https://simpleicons.org), CC0.
 - **Start photo** (`content/hero.jpg`): by Demian Pleuler. He allowed Niklas to use it without

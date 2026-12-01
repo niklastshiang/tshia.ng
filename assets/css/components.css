@@ -22,13 +22,15 @@
   color: var(--orange);
 }
 
-/* Pixel font only for small things: status, date, "New!" (ADR 0002). */
+/* Monospace only for small things: status, date, tags, "New!" (ADR 0006).
+   Only the regular weight is loaded, so no faux bold. */
 .badge,
 .project-meta,
 .post-meta,
 .post-tags,
 .kaomoji {
-  font-family: var(--font-pixel);
+  font-family: var(--font-mono);
+  font-weight: 400;
 }
 
 .project-meta,

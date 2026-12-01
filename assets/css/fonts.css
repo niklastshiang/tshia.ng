@@ -1,5 +1,5 @@
 /*
- * Self-hosted fonts (SPEC.md assumption 4, ADR 0002 and 0004), all under the SIL
+ * Self-hosted fonts (SPEC.md assumption 4, ADR 0002, 0004 and 0006), all under the SIL
  * Open Font License (static/fonts/OFL-*.txt). Latin subset from Fontsource:
  * Basic Latin, Latin-1, common punctuation, arrows and the euro sign.
  */
@@ -20,11 +20,11 @@
 }
 
 @font-face {
-  font-family: "Pixelify Sans";
+  font-family: "Space Mono";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/pixelify-sans-latin-500-normal.woff2") format("woff2");
+  src: url("/fonts/space-mono-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {

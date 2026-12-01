@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-11-29.
+Zuletzt aktualisiert: 2026-12-01.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -34,6 +34,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Rich-Results-Test, Lighthouse auf dem Server.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
+- **Schrift für Kleinkram (Niklas, 2026-12-01):** Space Mono statt Pixelify
+  Sans für Status, Datum, Tags, „Neu!“ und Kaomojis
+  ([ADR 0006](../docs/adr/0006-space-mono-fuer-kleinkram.md)), CSS-Variable
+  `--font-mono`.
 - **Spec:** `SPEC-design-r3.md` ist seit 2026-11-19 in `SPEC.md`
   eingearbeitet und nur noch Archiv. Es gilt `SPEC.md`.
 
@@ -81,13 +85,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `static/.well-known/org.flathub.VerifiedApps.txt` oder als TXT-Eintrag
    `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
 
-6. **Pixel-Schrift ersetzen (Niklas, 2026-11-29):** Pixelify Sans gefällt
-   Niklas nicht. Sie steht für Status, Datum, Tags und „Neu!“ (ADR 0004,
-   CSS-Variable in `assets/css/`). Offen: welche Schrift stattdessen; vorher
-   zwei, drei Kandidaten als Screenshot nebeneinander, wie bei Figtree. Die
-   Wahl wird ein neues ADR, das ADR 0004 in diesem Punkt ändert.
-
-7. **Besucherzähler erklären (Niklas, 2026-11-29):** Ein Klick auf den
+6. **Besucherzähler erklären (Niklas, 2026-11-29):** Ein Klick auf den
    90er-Zähler in der Fußzeile (`layouts/_partials/counter.html`) führt zu
    einer eigenen Seite, die ihn erklärt: erfundene Zahl, gezählt wird nichts,
    keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
@@ -97,10 +95,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 - **Lizenz (Niklas, 2026-11-29):** Code GPL-3.0-or-later (`LICENSE`), Texte
   CC BY-NC-SA 4.0 (`LICENSE-TEXTS`), Fremdes bleibt unter eigenen Bedingungen,
-  siehe [ADR 0005](../docs/adr/0005-lizenz.md) und README. Offen: Das Meme
+  siehe [ADR 0005](../docs/adr/0005-lizenz.md) und README. Das Meme
   `content/werkzeuge/memes.jpg` hat keinen bekannten Urheber und ist nicht
-  lizenziert; `content/hero.jpg` ist ein Foto von Demian Pleuler, nur für diese
-  Seite erlaubt.
+  lizenziert; für Niklas ist das erledigt (2026-12-01). `content/hero.jpg`
+  ist ein Foto von Demian Pleuler, nur für diese Seite erlaubt.
 
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist
   „ntt“ in Bitter Bold auf dem Orange der Seite, Variante 1 aus Niklas'
