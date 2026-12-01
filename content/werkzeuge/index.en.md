@@ -7,7 +7,7 @@ lastmod: 2026-03-04
 menus:
   footer:
     weight: 5
-source_hash: "90fea20900e541cd6d14d02841dbd07a1474eec879155c7c2ccb74fbddd157cd"
+source_hash: "73731759b2dec8136d766b7841564edb8fc85a8be309569550ceaf20d810493b"
 ---
 
 *Ideas? Improvements? Utter drivel?! [Write to me](https://t.me/niklastshiang) and unload your advice.*
@@ -41,7 +41,7 @@ Ta-daaa, here's the result.
 ## The daemons
 
 - [Mailbox](https://mailbox.org) for my email
-- My own theme for my website
+- [My own theme](https://github.com/niklastshiang/tshia.ng) for my website
 - [GitHub](https://github.com/niklastshiang) to host my code
 
 ## The web

@@ -63,10 +63,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    und den Satz im Fuß. Noch nicht gebaut, braucht eine eigene Spec
    (`SPEC-disable-js.md`). Offen: eigene Titel und Icons oder die der Vorlage,
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
-3. **Werkzeuge, eigenes Theme (Niklas, 2026-11-29):** Sobald das Repository
-   des Themes öffentlich ist, wird „Mein eigenes Theme für meine Website“
-   (Abschnitt „Die Daemons“) darauf verlinkt, in `index.de.md` und
-   `index.en.md`. Dafür fehlt noch die Adresse des Repositorys.
+3. **Theme herauslösen? (Niklas überlegt, 2026-12-01):** „Mein eigenes Theme“
+   auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf dieses Repo
+   (`layouts/` und `assets/`, GPL-3.0-or-later). Ob daraus ein eigenständiges
+   Hugo-Theme in eigenem Repo wird, ist offen, siehe `tasks/todo.md`, „Nach V1“.
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in

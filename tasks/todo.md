@@ -278,3 +278,16 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 - [x] Alle Success Criteria aus SPEC.md erfüllt (Deployment folgt mit der Server-Spec).
       Offen bleibt nur „Die alten URLs leiten weiter“, das geht erst mit dem Server.
 - [x] Freigabe durch Niklas (2026-11-19)
+
+## Nach V1
+
+- [ ] **Eigenes Hugo-Theme herauslösen?** (Entscheidung offen, Niklas, 2026-12-01)
+  - Was: `layouts/` und `assets/` als eigenständiges Theme in eigenem Repo, das
+    andere per `theme` oder Hugo-Modul einbinden können: Beispielseite,
+    Anleitung, einstellbare Farben, Schriften, Projektarten und Profile,
+    ohne Niklas' Inhalte (Foto, Zähler, Kaomojis, Terminal-Fassung nur als
+    Option). tshia.ng nutzt danach selbst das Theme.
+  - Heute: Der Code liegt öffentlich unter GPL-3.0-or-later in diesem Repo,
+    die Werkzeuge-Seite verlinkt darauf. Wer ihn nutzen will, muss forken und
+    die Inhalte von Hand herauslösen.
+  - Vor dem Bauen: Niklas entscheidet, ob er das will. Dann eigene Spec.
