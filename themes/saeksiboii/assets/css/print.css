@@ -9,7 +9,7 @@
     --line: #bbb;
     --fg: #000;
     --muted: #444;
-    --accent: #9e4710;
+    --accent: var(--accent-light);
   }
 
   .main-nav,

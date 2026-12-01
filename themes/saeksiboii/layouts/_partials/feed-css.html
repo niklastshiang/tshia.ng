@@ -4,6 +4,8 @@
        case-sensitive. Returns the
        resource; the feed templates link it with <?xml-stylesheet?>. */ -}}
 {{- $own := resources.Get "css/feed.css" | resources.ExecuteAsTemplate (printf "css/feed-words.%s.css" site.Language.Lang) site.Language -}}
-{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/tokens.css") $own -}}
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/tokens.css") -}}
+{{- with partial "colors-css.html" . }}{{ $css = $css | append . }}{{ end -}}
+{{- $css = $css | append $own -}}
 {{- $css = $css | resources.Concat (printf "css/feed.%s.css" site.Language.Lang) | fingerprint -}}
 {{- return $css -}}

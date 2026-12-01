@@ -80,11 +80,16 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
   bekommen. Vorher stand der Ausschnitt fest auf Niklas' Foto (Task 7,
   2026-12-01); tshia.ng setzt 0.3925 und bleibt damit gleich. Ohne Foto zeigt die Startseite Name und
   Kurzvorstellung auf Farbe statt des Vollbilds.
-- **Farben:** Die Tokens bleiben CSS-Variablen in `assets/css/tokens.css`.
-  Wer andere Farben will, legt in der eigenen Seite
-  `assets/css/custom.css` an; das Theme hängt sie ans Ende des Bündels, so
-  dass sie Tokens und Regeln überschreiben kann.
-  `scripts/check` bzw. die Prüfung im Theme misst den Kontrast trotzdem.
+- **Farben** (Niklas, 2026-12-01: „einstellbare Farbe“):
+  `params.colors.accent` (Hex-Wert) setzt die Akzentfläche, Buttons und den
+  Akzenttext im dunklen Schema; `params.colors.accent_light` den Akzenttext
+  auf hellem Grund und im Druck, ohne Angabe per `color-mix` aus `accent`
+  und Schwarz gemischt; `params.colors.on_accent` die Schrift auf der
+  Akzentfläche. Die Tokens leiten `--accent` daraus ab
+  (`_partials/colors-css.html`). Weitergehende Änderungen über
+  `assets/css/custom.css` der Seite, die das Theme ans Ende des Bündels
+  hängt. Den Kontrast einer eigenen Farbe prüft die Seite selbst; das
+  README sagt das.
 - **Schriften:** fest (Unbounded, Figtree, Space Mono). Austausch nur über
   `custom.css` mit eigenen `@font-face`.
 - **Projektarten:** wie heute über i18n-Einträge `kind_<art>`. Das Theme

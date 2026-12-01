@@ -11,11 +11,14 @@
   --line: #3a302a;
   --fg: #f3ede6;
   --muted: #bdb2a6;
-  --accent: #e8873a;
+  --accent: var(--orange);
 
-  /* The same in both schemes: the orange "New!" card and the text on photos. */
+  /* The same in both schemes: the orange "New!" card and the text on photos.
+     --accent-light is the accent for text on light backgrounds. A site
+     changes these three with params.colors (_partials/colors-css.html). */
   --orange: #e8873a;
   --on-orange: #1a120c;
+  --accent-light: #9e4710;
   --on-photo: #f3ede6;
 
   --font: "Unbounded", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
@@ -42,6 +45,6 @@
     --line: #d6cabc;
     --fg: #1c1613;
     --muted: #5c5047;
-    --accent: #9e4710;
+    --accent: var(--accent-light);
   }
 }

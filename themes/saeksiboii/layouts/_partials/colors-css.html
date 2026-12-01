@@ -1,0 +1,20 @@
+{{- /* The site's colours from params.colors as CSS custom properties, or
+       false when it sets none (SPEC-theme.md, "Farben"). Comes right after
+       tokens.css in every bundle. accent: the accent surface and accent
+       text on dark; accent_light: accent text on light backgrounds and in
+       print, mixed from accent when missing; on_accent: text on the accent
+       surface. Values are CSS colours, accent a hex value (the link
+       preview images are filled with it). */ -}}
+{{- $css := false -}}
+{{- with site.Params.colors -}}
+  {{- $rules := slice -}}
+  {{- with .accent }}{{ $rules = $rules | append (printf "--orange: %s;" .) }}{{ end -}}
+  {{- with or .accent_light (cond (isset . "accent") (printf "color-mix(in oklab, %s 62%%, black)" .accent) "") }}
+    {{- $rules = $rules | append (printf "--accent-light: %s;" .) }}
+  {{- end -}}
+  {{- with .on_accent }}{{ $rules = $rules | append (printf "--on-orange: %s;" .) }}{{ end -}}
+  {{- with $rules }}
+    {{- $css = resources.FromString "css/colors.css" (printf ":root {\n  %s\n}\n" (delimit . "\n  ")) }}
+  {{- end -}}
+{{- end -}}
+{{- return $css -}}

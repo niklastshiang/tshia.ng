@@ -34,7 +34,7 @@
        areas (the Stickler preview has a transparent background). Twitter takes title,
        description and image from the og: tags. */}}
 {{- $image := "" }}
-{{- $format := "1200x630 jpg q82 #e8873a" }}
+{{- $format := printf "1200x630 jpg q82 %s" ((site.Params.colors | default dict).accent | default "#e8873a") }}
 {{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
 {{- if and (not $image) site.Params.image }}{{ with resources.Get site.Params.image }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}
 {{- if not $image }}{{ with site.Home.Params.hero }}{{ with site.Home.Resources.GetMatch . }}{{ $image = (.Fill $format).Permalink }}{{ end }}{{ end }}{{ end }}
@@ -63,7 +63,9 @@
 {{- /* The site's own CSS comes last, so it can change tokens and rules
        (SPEC-theme.md, "Farben"). The theme has none. */ -}}
 {{- with resources.Get "css/custom.css" }}{{ $css = $css | append "css/custom.css" }}{{ end -}}
-{{- $css = apply $css "resources.Get" "." | resources.Concat "css/site.css" | minify | fingerprint }}
+{{- $css = apply $css "resources.Get" "." -}}
+{{- with partial "colors-css.html" . }}{{ $css = first 2 $css | append . | append (after 2 $css) }}{{ end -}}
+{{- $css = $css | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
