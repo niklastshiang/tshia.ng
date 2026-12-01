@@ -1,10 +1,16 @@
-# Configuration of the theme säksiboii (SPEC-theme.md). A site that uses the
+# Configuration of the theme säksiboii. A site that uses the
 # theme gets these settings merged into its own hugo.toml.
+
+# Standard edition is enough; 0.165.0 is the oldest version the demo builds
+# with (scripts/check builds it with that one and with the pinned one).
+[module.hugoVersion]
+  extended = false
+  min = "0.165.0"
 
 [taxonomies]
   tag = "tags"
 
-# The blog has an Atom feed beside RSS (SPEC.md, RSS): blog/atom.xml.
+# The blog has an Atom feed beside RSS: blog/atom.xml.
 [mediaTypes."application/atom+xml"]
   suffixes = ["xml"]
 [outputFormats.atom]

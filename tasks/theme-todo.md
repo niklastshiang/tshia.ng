@@ -165,7 +165,7 @@ zu `main`, außer den in der Task genannten.
     (Workflows) greift erst mit Task 11; die Mindestversion kommt mit
     Task 9.
 
-- [ ] **Task 9: Mindestversion, Metadaten, README, Lizenz**
+- [x] **Task 9: Mindestversion, Metadaten, README, Lizenz**
   - Was: Mit älteren Hugo-Versionen bauen, bis es bricht; die erste, die
     geht, kommt als `min` in `[module.hugoVersion]`. `theme.toml` mit allen
     Feldern, `README.md` auf Englisch (Einbinden, Optionen, Extras,
@@ -177,6 +177,13 @@ zu `main`, außer den in der Task genannten.
   - Dateien: `theme.toml`, `hugo.toml`, `README.md`, `LICENSE`,
     `CHANGELOG.md`, `archetypes/`
   - Größe: M · Abhängig von: 8
+  - Erledigt 2026-12-01. Mindestversion 0.165.0 (0.146 bis 0.164
+    reservieren `kind`; 0.158 bis 0.168 scheiterten zusätzlich am
+    CSS-Bündel, behoben), `HUGO_MIN=1 scripts/hugo` und Build damit in
+    `scripts/check`. `theme.toml`, README auf Englisch mit allen Optionen,
+    `LICENSE` (GPL), `CHANGELOG.md`, Archetypes für Projekte und Blog.
+    Dabei gefunden: tshia.ng-Adressen im curl-Hinweis, feste Terminal-Farbe,
+    Verweise auf SPEC/ADRs in Kommentaren; behoben.
 
 - [ ] **Task 10: Screenshot und Thumbnail**
   - Was: Skript wie `scripts/showcase-website`, das aus der Beispielseite

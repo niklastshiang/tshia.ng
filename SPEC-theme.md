@@ -225,8 +225,10 @@ Dieselben Container-Versionen wie in tshia.ng.
   `description`, `homepage` (Repo), `demosite`, `tags`, `features`,
   `[author]` mit Niklas und tshia.ng. Repo und Pfad heißen `saeksiboii`.
 - `hugo.toml` des Themes mit `[module.hugoVersion]` (`min`, `extended =
-  false`). Die Mindestversion bestimmt ein Test; das neue Template-System
-  (`layouts/_partials/`, `home.html`) braucht mindestens 0.146.
+  false`). Die Mindestversion ist **0.165.0** (Task 9, 2026-12-01): ältere
+  Versionen reservieren `kind` im Front Matter, 0.146 bis 0.164 brechen
+  daran ab. `scripts/check` baut die Demo mit 0.165.0 und der gepinnten
+  Version.
 - README auf Englisch, Bilder darin mit absoluten URLs.
 - PR an `gohugoio/hugoThemesSiteBuilder`: Repo-URL alphabetisch in
   `themes.txt`, Commit „Add theme saeksiboii“. Die Netlify-Vorschau muss

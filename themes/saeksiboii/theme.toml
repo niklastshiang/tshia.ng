@@ -1,0 +1,23 @@
+name = "säksiboii"
+license = "GPL-3.0-or-later"
+licenselink = "https://github.com/niklastshiang/saeksiboii/blob/main/LICENSE"
+description = "A loud personal site with a full-bleed photo, projects and a blog. No JavaScript, light and dark, one or more languages."
+homepage = "https://github.com/niklastshiang/saeksiboii"
+demosite = "https://niklastshiang.github.io/saeksiboii/"
+tags = ["personal", "portfolio", "blog", "projects", "multilingual", "dark", "light", "responsive", "accessibility", "no-javascript", "minimal", "bold"]
+features = [
+  "No JavaScript, no cookies, no external requests",
+  "Light and dark mode from the system setting",
+  "Full-bleed start photo with its own crop for phones",
+  "Projects with kinds, status, gallery and links",
+  "Blog with tags, RSS and an optional Atom feed",
+  "Feeds styled for browsers, without XSLT",
+  "Responsive images (WebP, srcset, width and height)",
+  "One or more languages",
+  "Configurable accent colour",
+  "Checked with axe against WCAG 2 AA in light and dark",
+]
+
+[author]
+  name = "Niklas Tshiang Tshiananga"
+  homepage = "https://tshia.ng"

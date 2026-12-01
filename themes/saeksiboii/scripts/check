@@ -31,8 +31,11 @@ build() { # <destination> [extra config file]
     --gc --minify --panicOnWarning --printI18nWarnings --printPathWarnings --quiet
 }
 
-step "1. Build the demo and its variants without warnings"
+step "1. Build the demo with the oldest supported Hugo, then everything with the pinned one"
 rm -rf public public-variants
+HUGO_MIN=1 scripts/hugo version
+HUGO_MIN=1 build "$root/public-min/$SUB"
+rm -rf public-min
 build "$root/public/$SUB"
 build "$root/public-variants/one-language/$SUB" "$root/scripts/variants/one-language.toml"
 build "$root/public-variants/extras-off/$SUB" "$root/scripts/variants/extras-off.toml"
