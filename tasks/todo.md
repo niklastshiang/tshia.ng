@@ -290,4 +290,8 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
   - Heute: Der Code liegt öffentlich unter GPL-3.0-or-later in diesem Repo,
     die Werkzeuge-Seite verlinkt darauf. Wer ihn nutzen will, muss forken und
     die Inhalte von Hand herauslösen.
+  - Namensidee (Niklas, 2026-12-01): **säksiboii**. Vor der Wahl prüfen, ob
+    der Name als Repo, Hugo-Theme und Modulpfad frei ist; das „ä“ gehört nur
+    in den Anzeigenamen, der Pfad braucht ASCII (z. B. `saeksiboii` oder
+    `saksiboii`).
   - Vor dem Bauen: Niklas entscheidet, ob er das will. Dann eigene Spec.
