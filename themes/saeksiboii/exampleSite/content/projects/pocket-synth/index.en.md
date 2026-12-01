@@ -21,9 +21,9 @@ links:
     url: "https://github.example/saeksiboii/pocket-synth"
 gallery:
   - src: shot-1.png
-    alt: "Pocket Synth with four orange knobs above a small keyboard"
+    alt: "Pocket Synth with four lilac knobs above a small keyboard"
   - src: shot-2.png
-    alt: "The step sequencer: a grid of pads, some lit in orange, and a progress bar"
+    alt: "The step sequencer: a grid of pads, some lit in lilac, and a progress bar"
 ---
 
 Pocket Synth started as a weekend experiment: how small can a synthesizer

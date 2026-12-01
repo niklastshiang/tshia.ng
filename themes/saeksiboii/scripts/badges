@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Renders the README badges with shieldcn.dev into docs/badges/*.svg.
+
+Same system as tshia.ng and the infra and Stickler repositories: the SVGs live in the repository, so the
+README does not depend on the service being up. The badges are one rainbow (orange over pink,
+violet and blue to cyan; no yellow or green, white text is hard to read on them). The value is
+set bold: shieldcn has no font weight, so the value's glyph path gets a white outline.
+
+Only the Python standard library is needed:
+
+    scripts/badges        # after changes that move the numbers
+
+The Hugo version is the theme's minimum from hugo.toml.
+"""
+
+import colorsys
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "badges"
+SERVICE = "https://shieldcn.dev/badge"
+USER_AGENT = "saeksiboii-badges (+https://github.com/niklastshiang/saeksiboii)"
+STYLE = {"font": "jetbrains-mono", "split": "false"}
+VALUE_PATH = '<path fill="#fff" d='
+BOLD = 'stroke="#fff" stroke-width="0.8" stroke-linejoin="round" '
+HUE_START, HUE_END = 30.0, -170.0
+
+
+def hugo_min() -> str:
+    match = re.search(r'^\s*min\s*=\s*"([^"]+)"', (ROOT / "hugo.toml").read_text(), re.M)
+    if not match:
+        sys.exit("could not read the minimum Hugo version from hugo.toml")
+    return match.group(1)
+
+
+def rows() -> list[tuple[str, str, str]]:
+    """(file name, label, message) of the one row."""
+    return [
+        ("hugo", "Hugo", f"{hugo_min()} or newer"),
+        ("javascript", "JavaScript", "none"),
+        ("cookies", "cookies", "none"),
+        ("accessibility", "axe", "WCAG 2 AA"),
+        ("license", "license", "GPL-3.0-or-later"),
+    ]
+
+
+def hex_at(hue: float) -> str:
+    r, g, b = colorsys.hls_to_rgb((hue % 360) / 360, 0.5, 0.85)
+    return f"{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}"
+
+
+def url(label: str, message: str, start: float, end: float) -> str:
+    def part(text: str) -> str:  # shields syntax: "-" -> "--", "_" -> "__", then URL-encode
+        return urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="")
+
+    query = {**STYLE, "gradient": f"{hex_at(start)},{hex_at(end)},90"}
+    return f"{SERVICE}/{part(label)}-{part(message)}-{hex_at(start)}.svg?" + urllib.parse.urlencode(
+        query
+    )
+
+
+def bold_value(svg: bytes, file: str) -> bytes:
+    text = svg.decode("utf-8")
+    if text.count(VALUE_PATH) != 1:
+        sys.exit(f"{file}: shieldcn's SVG changed, the value path was not found exactly once")
+    return text.replace(VALUE_PATH, VALUE_PATH.replace("d=", BOLD + "d=")).encode("utf-8")
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    badges = rows()
+    step = (HUE_END - HUE_START) / len(badges)
+    fetched = []
+    for i, (file, label, message) in enumerate(badges):
+        start = HUE_START + i * step
+        request = urllib.request.Request(
+            url(label, message, start, start + step), headers={"User-Agent": USER_AGENT}
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            svg = response.read()
+        if not svg.lstrip().startswith(b"<svg"):
+            sys.exit(f"{file}: no SVG returned")
+        fetched.append((file, label, message, bold_value(svg, file)))
+    for file, label, message, svg in fetched:  # write only when every badge came back
+        (OUT / f"facts-{file}.svg").write_bytes(svg)
+        print(f"facts-{file}.svg  {label}: {message}")
+
+
+if __name__ == "__main__":
+    main()

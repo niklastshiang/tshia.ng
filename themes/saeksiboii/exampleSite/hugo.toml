@@ -34,6 +34,14 @@ enableRobotsTXT = true
   # The made-up visitor counter in the footer; leave it out for none.
   counter = 1337
 
+  # Lilac like the wall in the start photo instead of the default orange.
+  # Checked: accent on the dark background 6.7:1, the default dark text on
+  # the accent 6.6:1, accent_light on the light background and cards 5.1:1
+  # or more.
+  [params.colors]
+    accent = "#cf7bd8"
+    accent_light = "#83339e"
+
   # Footer and JSON-LD sameAs. icon names a mark in the theme's data/icons.yaml.
   [[params.profiles]]
     name = "Mastodon"

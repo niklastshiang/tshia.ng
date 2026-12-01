@@ -21,9 +21,9 @@ links:
     url: "https://github.example/saeksiboii/pocket-synth"
 gallery:
   - src: shot-1.png
-    alt: "Pocket Synth mit vier orangen Reglern über einer kleinen Tastatur"
+    alt: "Pocket Synth mit vier lila Reglern über einer kleinen Tastatur"
   - src: shot-2.png
-    alt: "Der Step-Sequencer: ein Raster aus Feldern, einige leuchten orange, darunter ein Fortschrittsbalken"
+    alt: "Der Step-Sequencer: ein Raster aus Feldern, einige leuchten lila, darunter ein Fortschrittsbalken"
 ---
 
 Pocket Synth fing als Experiment an einem Wochenende an: Wie klein kann ein
