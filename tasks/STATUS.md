@@ -69,8 +69,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Hugo-Theme in eigenem Repo wird, ist offen, siehe `tasks/todo.md`, „Nach V1“.
    Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
-   Claude schreibt die Demo-Texte, Foto „Into the Light“, CC0). Nächster
-   Schritt: Plan und Tasks.
+   Claude schreibt die Demo-Texte, Foto „Into the Light“, CC0). Plan und
+   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Als Nächstes Task 1.
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in

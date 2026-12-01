@@ -1,0 +1,184 @@
+# Tasks: Theme säksiboii
+
+Plan: [tasks/theme-plan.md](theme-plan.md) · Spec: [SPEC-theme.md](../SPEC-theme.md)
+
+Für jede Task gilt: `scripts/check` ist grün und die Änderung ist committet.
+In Phase 1 und 2 zeigt `scripts/compare-build` außerdem keine Unterschiede
+zu `main`, außer den in der Task genannten.
+
+## Phase 1: Umzug
+
+- [ ] **Task 1: `scripts/compare-build`**
+  - Was: Baut `main` (per `git worktree`) und den Arbeitsstand jeweils nach
+    `public/`, rechnet Hashes in Dateinamen und Verweisen heraus und
+    vergleicht die beiden Bäume. Gibt die Unterschiede als Diff aus.
+  - Fertig, wenn: Auf sauberem Stand meldet es „gleich“, nach einer
+    absichtlich geänderten Farbe in `tokens.css` den Unterschied.
+  - Prüfen: Gegenprobe wie beschrieben, danach zurücknehmen.
+  - Dateien: `scripts/compare-build`
+  - Größe: S · Abhängig von: –
+
+- [ ] **Task 2: Theme-Ordner anlegen und alles hineinziehen**
+  - Was: `git mv` von `layouts/`, `assets/`, `i18n/`, `data/` und
+    `static/fonts/` nach `themes/saeksiboii/`. `hugo.toml` der Seite bekommt
+    `theme = "saeksiboii"`. Ausgabeformate, Medientypen und
+    Voreinstellungen wandern in `themes/saeksiboii/hugo.toml`, soweit Hugo
+    sie dort übernimmt. Pfade in Skripten und Doku nachziehen (README,
+    SPEC.md „Project Structure“).
+  - Fertig, wenn: `scripts/compare-build` meldet „gleich“.
+  - Prüfen: `scripts/compare-build`, `scripts/check`.
+  - Dateien: `themes/saeksiboii/**`, `hugo.toml`, `README.md`, `SPEC.md`
+  - Größe: M · Abhängig von: 1
+
+### Checkpoint A
+- [ ] tshia.ng baut aus dem Theme-Ordner, Ergebnis gleich wie vorher
+- [ ] Kurze Rückmeldung an Niklas
+
+## Phase 2: Verallgemeinern
+
+- [ ] **Task 3: Bereiche einstellbar, Projekte nach Typ**
+  - Was: `params.sections.projects`, `.blog` und `.now` ersetzen die festen
+    `/projekte`, `/blog` und `/jetzt` in `home.html`, `home.terminal.txt`
+    und `footer.html`. Die Projekt-Templates hängen am Typ `projects`
+    (per Cascade) statt am Ordner `layouts/projekte/`. tshia.ng setzt seine
+    Werte in `hugo.toml`.
+  - Fertig, wenn: `compare-build` gleich ist und eine Testseite mit
+    Abschnitt `work/` statt `projekte/` die Projekte richtig zeigt.
+  - Prüfen: `compare-build`, Testseite bauen und wieder löschen.
+  - Dateien: Theme-Layouts, `hugo.toml`
+  - Größe: M · Abhängig von: 2
+
+- [ ] **Task 4: Extras schaltbar**
+  - Was: `params.extras.counter`, `.kaomoji`, `.nojsBadge`, `.terminal`,
+    `.printNote`, `.externalArrow`, `.atom` mit den Voreinstellungen aus der
+    Spec. Ein abgeschaltetes Extra hinterlässt nichts (kein leeres Element,
+    keine Datei, kein CSS-Rest außer unvermeidbarem). tshia.ng schaltet
+    Zähler und Terminal-Fassung ausdrücklich ein.
+  - Fertig, wenn: `compare-build` gleich ist und ein Build mit allen Extras
+    aus keine Spur davon in `public/` hat.
+  - Prüfen: `compare-build`, Build mit allen Extras aus und `grep`.
+  - Dateien: Theme-Layouts und -CSS, `hugo.toml`
+  - Größe: M · Abhängig von: 2
+
+- [ ] **Task 5: Unterpfad, eine Sprache, ohne Foto**
+  - Was: Alle Verweise (Schriften in `fonts.css`, Favicons, Preloads,
+    Zähler, Feed-Stylesheet) folgen der `baseURL`, auch mit Unterpfad. Eine
+    Seite mit nur einer Sprache baut ohne Umschalter, `hreflang` und
+    Warnung. Eine Startseite ohne `hero` zeigt Name und Text auf Farbe.
+    Ein Profil mit unbekanntem Icon steht ohne Icon da.
+  - Fertig, wenn: `compare-build` gleich ist (oder nur die gewollten
+    Pfadänderungen zeigt) und je ein Testbuild mit Unterpfad, mit einer
+    Sprache und ohne Foto die Links- und HTML-Prüfung besteht.
+  - Prüfen: `compare-build`, drei Testbuilds mit htmltest und vnu.
+  - Dateien: Theme-Layouts und -CSS
+  - Größe: M · Abhängig von: 2
+
+- [ ] **Task 6: Eigenes CSS und Projektart `book`**
+  - Was: Liegt in der Seite `assets/css/custom.css`, hängt das Theme sie
+    nach den Tokens an. Das Theme liefert die Projektarten `app`, `book`,
+    `website` in i18n. Kurzer Abschnitt dazu im künftigen README.
+  - Fertig, wenn: `compare-build` gleich ist und eine Testseite mit
+    `custom.css` eine andere Akzentfarbe bekommt.
+  - Prüfen: `compare-build`, Testseite.
+  - Dateien: Theme-Layouts (`head.html`), i18n
+  - Größe: S · Abhängig von: 2
+
+### Checkpoint B
+- [ ] tshia.ng unverändert, `scripts/check` grün
+- [ ] Alle Optionen aus der Spec vorhanden, jede mit Voreinstellung
+- [ ] Review mit Niklas
+
+## Phase 3: Beispielseite, Prüfungen, Bilder
+
+- [ ] **Task 7: Beispielseite**
+  - Was: `themes/saeksiboii/exampleSite/` mit eigener `hugo.toml` (Englisch
+    zuerst, Deutsch daneben), Startfoto „Into the Light“ (CC0), drei
+    Projekten (eins hervorgehoben, eins mit Galerie, eins ohne Bild), drei
+    Posts mit Tags, Jetzt-Seite, einfacher Seite. Texte schreibt Claude,
+    neutral, in beiden Sprachen. Kein Inhalt von tshia.ng.
+  - Fertig, wenn: die Beispielseite ohne Warnung baut und alle Seitentypen
+    zeigt.
+  - Prüfen: Build, Sichtprüfung in Hell und Dunkel, Screenshots für Niklas.
+  - Dateien: `themes/saeksiboii/exampleSite/**`
+  - Größe: M · Abhängig von: 3, 4, 5, 6
+
+- [ ] **Task 8: Prüfskript des Themes**
+  - Was: `themes/saeksiboii/scripts/hugo` (gepinnt) und `scripts/check`
+    gegen die Beispielseite: Build ohne Warnung, kein JS, keine externen
+    Ressourcen, htmltest, vnu, pa11y in Hell und Dunkel, Kontrast auf dem
+    Foto, Größenbudget, Workflows. Dazu Builds mit Unterpfad, mit einer
+    Sprache und mit allen Extras aus. Container-Versionen wie in tshia.ng.
+  - Fertig, wenn: das Skript grün ist und bei einem eingefügten `<script>`
+    rot wird.
+  - Prüfen: Gegenprobe.
+  - Dateien: `themes/saeksiboii/scripts/**`, `tools/` nach Bedarf
+  - Größe: M · Abhängig von: 7
+
+- [ ] **Task 9: Mindestversion, Metadaten, README, Lizenz**
+  - Was: Mit älteren Hugo-Versionen bauen, bis es bricht; die erste, die
+    geht, kommt als `min` in `[module.hugoVersion]`. `theme.toml` mit allen
+    Feldern, `README.md` auf Englisch (Einbinden, Optionen, Extras,
+    Terminal-Regel für den Server, Lizenzen, Herkunft), `LICENSE` (GPL),
+    `CHANGELOG.md`, Archetypes.
+  - Fertig, wenn: die Beispielseite mit `min` und mit der gepinnten
+    Version baut und jede Option im README steht.
+  - Prüfen: zwei Builds, README gegen `hugo.toml`-Optionen abgleichen.
+  - Dateien: `theme.toml`, `hugo.toml`, `README.md`, `LICENSE`,
+    `CHANGELOG.md`, `archetypes/`
+  - Größe: M · Abhängig von: 8
+
+- [ ] **Task 10: Screenshot und Thumbnail**
+  - Was: Skript wie `scripts/showcase-website`, das aus der Beispielseite
+    `images/screenshot.png` (1500×1000) und `images/tn.png` (900×600) baut,
+    3:2, ohne Browserrahmen.
+  - Fertig, wenn: beide Bilder in Größe und Format stimmen.
+  - Prüfen: `magick identify`, Sichtprüfung durch Niklas.
+  - Dateien: `themes/saeksiboii/scripts/shots`, `images/`
+  - Größe: S · Abhängig von: 7
+
+### Checkpoint C
+- [ ] Prüfskript des Themes grün
+- [ ] Niklas hat Beispielseite, Texte, README und Bilder gesehen
+
+## Phase 4: Eigenes Repo und Submodul
+
+- [ ] **Task 11: Repo `niklastshiang/saeksiboii`**
+  - Was: `git subtree split` von `themes/saeksiboii`, Repo anlegen und
+    pushen. CI-Workflow mit dem Prüfskript, Workflow für GitHub Pages
+    (`baseURL` `https://niklastshiang.github.io/saeksiboii/`), Dependabot,
+    Release `v1.0.0` mit Bildern.
+  - Fertig, wenn: CI grün ist, die Demo unter GitHub Pages läuft und der
+    Tag `v1.0.0` existiert.
+  - Prüfen: `gh run watch`, Demo im Browser, Links der Demo mit htmltest.
+  - Dateien: neues Repo
+  - Größe: M · Abhängig von: 9, 10 · Braucht von Niklas: Freigabe für Repo,
+    Pages und Release
+
+- [ ] **Task 12: tshia.ng auf das Submodul umstellen**
+  - Was: `themes/saeksiboii/` durch das Submodul auf `v1.0.0` ersetzen. CI
+    checkt Submodule aus, Dependabot bekommt `gitsubmodule`. README,
+    SPEC.md und STATUS nachziehen.
+  - Fertig, wenn: `compare-build` gleich ist, CI grün, die Seite deployt.
+  - Prüfen: `compare-build`, `gh run watch`, Live-Seite.
+  - Dateien: `.gitmodules`, `.github/`, `hugo.toml`, Doku
+  - Größe: S · Abhängig von: 11
+
+### Checkpoint D
+- [ ] tshia.ng läuft aus dem Submodul, unverändert für Besucher
+- [ ] Die Demo läuft
+
+## Phase 5: Einreichung
+
+- [ ] **Task 13: PR an themes.gohugo.io**
+  - Was: Fork von `gohugoio/hugoThemesSiteBuilder`, `github.com/niklastshiang/saeksiboii`
+    alphabetisch in `themes.txt`, Commit „Add theme saeksiboii“, PR. Die
+    Netlify-Vorschau beobachten und Fehler beheben (neues Release, falls
+    Bilder fehlen).
+  - Fertig, wenn: der PR angenommen ist und säksiboii auf
+    themes.gohugo.io erscheint.
+  - Prüfen: Vorschau im PR, danach die Seite.
+  - Größe: S · Abhängig von: 12 · Braucht von Niklas: Freigabe für den PR
+
+### Checkpoint E
+- [ ] säksiboii steht auf themes.gohugo.io
+- [ ] Alle Success Criteria aus SPEC-theme.md erfüllt

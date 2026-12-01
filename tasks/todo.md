@@ -289,4 +289,5 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     mit Beispielseite auf GitHub Pages; tshia.ng bindet es als Submodul ein.
   - Spec: [SPEC-theme.md](../SPEC-theme.md). Name `saeksiboii` ist in der
     Liste von themes.gohugo.io frei (geprüft 2026-12-01).
-  - Nächster Schritt: Plan und Tasks.
+  - Plan: [theme-plan.md](theme-plan.md), Tasks:
+    [theme-todo.md](theme-todo.md) (13 Tasks in fünf Phasen).
