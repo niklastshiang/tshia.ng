@@ -2,13 +2,15 @@
  * Self-hosted fonts (SPEC.md assumption 4, ADR 0002, 0004 and 0006), all under the SIL
  * Open Font License (static/fonts/OFL-*.txt). Latin subset from Fontsource:
  * Basic Latin, Latin-1, common punctuation, arrows and the euro sign.
+ * The URLs are relative to css/, where the bundles end up, so the site also
+ * works below a subpath of its domain.
  */
 @font-face {
   font-family: "Unbounded";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/unbounded-latin-500-normal.woff2") format("woff2");
+  src: url("../fonts/unbounded-latin-500-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -16,7 +18,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url("/fonts/unbounded-latin-800-normal.woff2") format("woff2");
+  src: url("../fonts/unbounded-latin-800-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -24,7 +26,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/space-mono-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/space-mono-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -32,7 +34,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/figtree-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/figtree-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -40,7 +42,7 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/figtree-latin-400-italic.woff2") format("woff2");
+  src: url("../fonts/figtree-latin-400-italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -48,5 +50,5 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/figtree-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/figtree-latin-700-normal.woff2") format("woff2");
 }

@@ -9,12 +9,15 @@
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- /* hreflang: every translation including this page, plus x-default
-       pointing at the German original. */}}
+       pointing at the version in the first language. Only on multilingual
+       sites. */}}
+{{- if hugo.IsMultilingual }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{- end }}
 {{- with .AllTranslations.ByWeight }}
 <link rel="alternate" hreflang="x-default" href="{{ (index . 0).Permalink }}">
+{{- end }}
 {{- end }}
 
 {{- with .OutputFormats.Get "rss" }}
@@ -58,10 +61,10 @@
 {{- $css = $css | append (slice "css/layout.css" "css/components.css" "css/print.css") -}}
 {{- if partial "extra.html" "print_note" }}{{ $css = $css | append "css/extras/print-note.css" }}{{ end -}}
 {{- $css = apply $css "resources.Get" "." | resources.Concat "css/site.css" | minify | fingerprint }}
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/figtree-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/unbounded-latin-800-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- if .IsHome }}{{ partial "jsonld.html" . }}{{ end }}

@@ -1,8 +1,11 @@
 {{ define "main" }}
   {{- /* First screen: full-bleed photo with the name and jump links
          (SPEC-design-r3.md, 2). The text position comes from hero_text. */}}
-  <section class="hero hero--{{ .Params.hero_text | default "right-bottom" }}">
-    {{- with .Params.hero }}{{ with $.Resources.GetMatch . }}
+  {{- $photo := false }}{{ with .Params.hero }}{{ $photo = $.Resources.GetMatch . }}{{ end }}
+  {{- /* Without a photo the name stands on the accent colour
+         (SPEC-theme.md, "Konfiguration"). */}}
+  <section class="hero {{ if $photo }}hero--{{ .Params.hero_text | default "right-bottom" }}{{ else }}hero--plain{{ end }}">
+    {{- with $photo }}
     {{- /* Phones get a portrait crop around Niklas (9:16 out of the landscape
            photo): first keep the left 58 %, then its right 1200 px, which
            leaves roughly 20 % to 58 % of the width. */}}
@@ -17,7 +20,7 @@
         width="{{ $l.src.Width }}" height="{{ $l.src.Height }}" alt="{{ $.Params.hero_alt | default "" }}"
         loading="eager" decoding="async" fetchpriority="high">
     </picture>
-    {{- end }}{{ end }}
+    {{- end }}
     <div class="hero__text">
       <h1 class="hero__name">
         {{- range $i, $word := split site.Title " " }}{{ if $i }} {{ end }}<span>{{ $word }}</span>{{ end -}}

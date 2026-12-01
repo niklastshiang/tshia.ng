@@ -79,7 +79,7 @@ zu `main`, außer den in der Task genannten.
     tshia.ng: `data-print-note` am `body` (Text jetzt aus i18n statt fest
     im CSS), Pfeil-Regel steht im CSS etwas später.
 
-- [ ] **Task 5: Unterpfad, eine Sprache, ohne Foto**
+- [x] **Task 5: Unterpfad, eine Sprache, ohne Foto**
   - Was: Alle Verweise (Schriften in `fonts.css`, Favicons, Preloads,
     Zähler, Feed-Stylesheet) folgen der `baseURL`, auch mit Unterpfad. Eine
     Seite mit nur einer Sprache baut ohne Umschalter, `hreflang` und
@@ -91,6 +91,14 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `compare-build`, drei Testbuilds mit htmltest und vnu.
   - Dateien: Theme-Layouts und -CSS
   - Größe: M · Abhängig von: 2
+  - Erledigt 2026-12-01. Schriften in CSS relativ (`../fonts/`), Favicons
+    und Preloads über `relURL`; `hreflang` und Sprachumschalter nur bei
+    mehreren Sprachen; Startseite ohne Foto als `hero--plain` auf dem
+    Akzent; unbekanntes Icon ist eine Warnung statt eines Abbruchs
+    (tshia.ng baut mit `--panicOnWarning`, dort fällt es weiter auf).
+    Testseite unter `/sub/`: fünf Prüfungen erst rot, dann grün. Offen für
+    Task 7: Das Theme bringt keine eigenen Favicons mit; eine Seite ohne
+    `favicon.*` hat tote Links im Head.
 
 - [ ] **Task 6: Eigenes CSS und Projektart `book`**
   - Was: Liegt in der Seite `assets/css/custom.css`, hängt das Theme sie

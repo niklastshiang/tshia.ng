@@ -13,5 +13,7 @@
   </nav>
   {{- end }}
   {{- end }}
+  {{- if hugo.IsMultilingual }}
   {{ partial "language-switch.html" . }}
+  {{- end }}
 </header>

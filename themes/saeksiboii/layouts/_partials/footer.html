@@ -7,7 +7,7 @@
         {{- with .icon }}
         {{- with index hugo.Data.icons . -}}
         <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="{{ . }}"/></svg>
-        {{- else }}{{ errorf "footer: no icon %q in data/icons.yaml" . }}
+        {{- else }}{{ warnf "footer: no icon %q in data/icons.yaml, the profile is shown without one" . }}
         {{- end }}
         {{- end -}}
         {{ .name }}</a></li>
