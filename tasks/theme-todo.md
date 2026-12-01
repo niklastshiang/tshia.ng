@@ -145,7 +145,7 @@ zu `main`, außer den in der Task genannten.
     Handy-Ausschnitt, einstellbare Farben (`params.colors`, Niklas'
     Wunsch).
 
-- [ ] **Task 8: Prüfskript des Themes**
+- [x] **Task 8: Prüfskript des Themes**
   - Was: `themes/saeksiboii/scripts/hugo` (gepinnt) und `scripts/check`
     gegen die Beispielseite: Build ohne Warnung, kein JS, keine externen
     Ressourcen, htmltest, vnu, pa11y in Hell und Dunkel, Kontrast auf dem
@@ -156,6 +156,14 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: Gegenprobe.
   - Dateien: `themes/saeksiboii/scripts/**`, `tools/` nach Bedarf
   - Größe: M · Abhängig von: 7
+  - Erledigt 2026-12-01. `themes/saeksiboii/scripts/check` mit neun
+    Schritten, eigene Kopien der Hilfsskripte (das Theme-Repo muss allein
+    prüfen können), Varianten `one-language` und `extras-off` (mit eigener
+    Farbe) samt `check_variants.py`. Gefunden und behoben: Kaomoji und
+    feste Sprachen im Feed-Stylesheet, zu wenig Kontrast auf Telefonen
+    (neu: `hero_text_phone`). Gegenprobe mit `<script>`: rot. Schritt 9
+    (Workflows) greift erst mit Task 11; die Mindestversion kommt mit
+    Task 9.
 
 - [ ] **Task 9: Mindestversion, Metadaten, README, Lizenz**
   - Was: Mit älteren Hugo-Versionen bauen, bis es bricht; die erste, die

@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+#
+# Builds the demo (exampleSite/) and checks it the way a site built with the
+# theme must be: no JavaScript, no external resources, valid HTML, working
+# links, accessible in light and dark, readable text on the photo, a small
+# home page. Two variants of the demo (one language; every extra off with
+# own colours) are built and checked as well. Exits non-zero on the first
+# failing check. Run before every commit; CI runs the same script.
+#
+# The demo is built into public/saeksiboii/, the path it has on GitHub
+# Pages, so links below a subpath are checked too. Steps 4-8 run in
+# containers pinned by digest; they need podman.
+
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+
+HTMLTEST_IMAGE="docker.io/wjdp/htmltest@sha256:2215e132582bb1b918981f9920696a5ec2fbffe9a99af6be424f1b90f4bbf0ef" # v0.17.0
+VNU_IMAGE="ghcr.io/validator/validator@sha256:a7446b374135ce30eb9b6ca764b180c48abe7bf74dd45b7f12f79874c276676b" # latest of 2026-11-17
+PA11Y_IMAGE="ghcr.io/puppeteer/puppeteer@sha256:295736410101eefe149e2cf39c54837072d7edb39b9edc4f491b99986b4702e4" # 25.18.1, matches tools/pa11y
+HOST="niklastshiang.github.io"
+SUB="saeksiboii"
+
+step() { printf '\n== %s\n' "$1"; }
+run() { podman run --rm --network none "$@"; }
+build() { # <destination> [extra config file]
+  local config="hugo.toml"
+  [[ $# -gt 1 ]] && config="hugo.toml,$2"
+  scripts/hugo build --source exampleSite --config "$config" --destination "$1" \
+    --gc --minify --panicOnWarning --printI18nWarnings --printPathWarnings --quiet
+}
+
+step "1. Build the demo and its variants without warnings"
+rm -rf public public-variants
+build "$root/public/$SUB"
+build "$root/public-variants/one-language/$SUB" "$root/scripts/variants/one-language.toml"
+build "$root/public-variants/extras-off/$SUB" "$root/scripts/variants/extras-off.toml"
+
+step "2. No JavaScript, no external resources, nothing inline"
+for dir in public public-variants/one-language public-variants/extras-off; do
+  python3 -I scripts/lib/check_output.py "$dir" "$HOST"
+done
+
+step "3. Variants: one language, every extra off"
+python3 -I scripts/lib/check_variants.py public-variants/one-language public-variants/extras-off
+
+step "4. Links"
+for dir in public public-variants/one-language public-variants/extras-off; do
+  run -v "$root:/test:ro,Z" -w /test "$HTMLTEST_IMAGE" --conf .htmltest.yml "$dir"
+done
+
+step "5. Valid HTML and CSS"
+status=0
+# vnu does not know CSS scroll markers yet (the dots under the gallery
+# carousel, Chrome 135+); only messages naming them are filtered.
+out="$(run -v "$root/public:/site:ro,Z" -v "$root/public-variants:/variants:ro,Z" "$VNU_IMAGE" \
+  vnu --skip-non-html --also-check-css --errors-only \
+  --filterpattern '.*scroll-marker.*' /site /variants 2>&1)" || status=$?
+# The JVM prints a notice about JAVA_TOOL_OPTIONS on every start; hide it.
+grep -v '^Picked up JAVA_TOOL_OPTIONS' <<<"$out" || true
+(( status == 0 )) || exit "$status"
+
+step "6. Accessibility"
+if [[ ! -d tools/pa11y/node_modules ]]; then
+  # Behind a TLS-inspecting proxy npm needs the host's CA bundle.
+  ca=()
+  if [[ -n "${NODE_EXTRA_CA_CERTS:-}" && -f "$NODE_EXTRA_CA_CERTS" ]]; then
+    ca=(-v "$NODE_EXTRA_CA_CERTS:/host-ca.crt:ro,Z" -e NODE_EXTRA_CA_CERTS=/host-ca.crt)
+  fi
+  podman run --rm --user root -e PUPPETEER_SKIP_DOWNLOAD=1 "${ca[@]}" \
+    -v "$root/tools/pa11y:/work:Z" -w /work "$PA11Y_IMAGE" \
+    npm ci --no-audit --no-fund --ignore-scripts
+fi
+# Every real page; Hugo's alias pages only redirect and have no content.
+mapfile -t pages < <(cd public && grep -rL 'http-equiv=refresh' --include='*.html' . \
+  | sed 's|^\./||; s|index\.html$||' | sort)
+config="$(mktemp)"
+trap 'rm -f "$config"' EXIT
+for scheme in light dark; do
+  printf -- '-- %s\n' "$scheme"
+  python3 -I scripts/lib/pa11y_config.py .pa11yci.json "$scheme" "${pages[@]}" > "$config"
+  run --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+    -v "$root/public:/site:ro,Z" -v "$root/tools/pa11y:/work:ro,Z" \
+    -v "$config:/pa11yci.json:ro,Z" -w /work "$PA11Y_IMAGE" \
+    sh -c 'python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+           sleep 1
+           node_modules/.bin/pa11y-ci --config /pa11yci.json'
+done
+
+step "7. Contrast of text on the photo"
+for scheme in light dark; do
+  run --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+    -v "$root/public:/site:ro,Z" -v "$root/tools/pa11y:/work:ro,Z" \
+    -v "$root/scripts/lib:/checks:ro,Z" "$PA11Y_IMAGE" \
+    sh -c "python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+           sleep 1
+           node /checks/photo_contrast.js $scheme $SUB/ $SUB/de/"
+done
+
+step "8. Size budget of the home page"
+for scheme in light dark; do
+  run --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+    -v "$root/public:/site:ro,Z" -v "$root/tools/pa11y:/work:ro,Z" \
+    -v "$root/scripts/lib:/checks:ro,Z" "$PA11Y_IMAGE" \
+    sh -c "python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+           sleep 1
+           node /checks/page_weight.js $scheme $SUB/ $SUB/de/"
+done
+
+step "9. Workflows"
+if [[ -d .github/workflows ]]; then
+  python3 -I scripts/lib/check_workflows.py .github/workflows
+else
+  echo "No .github/workflows yet (they come with the theme's own repository)."
+fi
+
+printf '\nAll checks passed.\n'

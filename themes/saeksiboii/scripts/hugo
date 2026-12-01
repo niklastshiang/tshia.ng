@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+#
+# Runs the pinned Hugo version, downloading it into .bin/ on first use.
+#
+# The build must not depend on whatever Hugo the system happens to have
+# (Fedora Atomic has none). The checksums are copied from the release's
+# hugo_<version>_checksums.txt and live here, so a tampered or swapped
+# download is refused instead of executed.
+#
+# To upgrade: change VERSION and both checksums, then run scripts/check and
+# look for deprecation warnings.
+
+set -euo pipefail
+
+VERSION="0.170.1"
+declare -A SHA256=(
+  [linux-amd64]="841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8"
+  [linux-arm64]="6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2"
+)
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+bin_dir="$root/.bin/hugo-$VERSION"
+hugo="$bin_dir/hugo"
+
+if [[ ! -x "$hugo" ]]; then
+  case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64)  platform="linux-amd64" ;;
+    Linux-aarch64) platform="linux-arm64" ;;
+    *) echo "scripts/hugo: unsupported platform $(uname -s)-$(uname -m)" >&2; exit 1 ;;
+  esac
+
+  archive="hugo_${VERSION}_${platform}.tar.gz"
+  url="https://github.com/gohugoio/hugo/releases/download/v${VERSION}/${archive}"
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+
+  echo "scripts/hugo: downloading Hugo $VERSION ($platform)" >&2
+  curl --fail --silent --show-error --location --output "$tmp/$archive" "$url"
+
+  if ! echo "${SHA256[$platform]}  $tmp/$archive" | sha256sum --check --status; then
+    echo "scripts/hugo: checksum mismatch for $archive, refusing to use it" >&2
+    exit 1
+  fi
+
+  tar -xzf "$tmp/$archive" -C "$tmp" hugo
+  mkdir -p "$bin_dir"
+  mv "$tmp/hugo" "$hugo"
+fi
+
+exec "$hugo" "$@"

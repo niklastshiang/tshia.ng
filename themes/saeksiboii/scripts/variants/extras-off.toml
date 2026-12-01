@@ -1,0 +1,11 @@
+# Variant of the demo with every extra switched off and its own colours.
+[params]
+  counter = 0
+  [params.extras]
+    kaomoji = false
+    nojs_badge = false
+    print_note = false
+    external_arrow = false
+  [params.colors]
+    accent = "#2f6fdf"
+    on_accent = "#ffffff"

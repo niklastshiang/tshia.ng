@@ -1,0 +1,8 @@
+# Link and reference check for scripts/check. The demo is built into
+# public/saeksiboii/, so its links (/saeksiboii/...) resolve inside public/.
+DirectoryPath: public
+# External links are made up (*.example) in the demo.
+CheckExternal: false
+# Decorative images get alt="" on purpose. A missing alt is still an error.
+IgnoreAltEmpty: true
+OutputDir: /tmp/htmltest

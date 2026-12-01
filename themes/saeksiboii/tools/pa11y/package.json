@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Accessibility check for scripts/check, run inside the puppeteer container. Not part of the site.",
+  "dependencies": {
+    "pa11y-ci": "5.0.0"
+  }
+}

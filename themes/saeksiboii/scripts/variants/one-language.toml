@@ -1,0 +1,2 @@
+# Variant of the demo with English only: no language switch, no hreflang.
+disableLanguages = ["de"]
