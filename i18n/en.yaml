@@ -16,7 +16,7 @@ more_projects: More projects
 kind_app:
   one: App
   other: Apps
-kind_buch:
+kind_book:
   one: Book
   other: Books
 kind_website:

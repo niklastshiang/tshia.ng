@@ -16,7 +16,7 @@ more_projects: Weitere Projekte
 kind_app:
   one: App
   other: Apps
-kind_buch:
+kind_book:
   one: Buch
   other: Bücher
 kind_website:

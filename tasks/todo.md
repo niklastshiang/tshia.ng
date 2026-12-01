@@ -282,18 +282,11 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
 
 ## Nach V1
 
-- [ ] **Eigenes Hugo-Theme herauslösen?** (Entscheidung offen, Niklas, 2026-12-01)
-  - Was: `layouts/` und `assets/` als eigenständiges Theme in eigenem Repo, das
-    andere per `theme` oder Hugo-Modul einbinden können: Beispielseite,
-    Anleitung, einstellbare Farben, Schriften, Projektarten und Profile,
-    ohne Niklas' Inhalte (Foto, Zähler, Kaomojis, Terminal-Fassung nur als
-    Option). tshia.ng nutzt danach selbst das Theme.
-  - Heute: Der Code liegt öffentlich unter GPL-3.0-or-later in diesem Repo,
-    die Werkzeuge-Seite verlinkt darauf. Wer ihn nutzen will, muss forken und
-    die Inhalte von Hand herauslösen.
-  - Namensidee (Niklas, 2026-12-01): **säksiboii**. Vor der Wahl prüfen, ob
-    der Name als Repo, Hugo-Theme und Modulpfad frei ist; das „ä“ gehört nur
-    in den Anzeigenamen, der Pfad braucht ASCII (z. B. `saeksiboii` oder
-    `saksiboii`).
-  - Spec-Entwurf: [SPEC-theme.md](../SPEC-theme.md) (2026-12-01), mit
-    Einreichung bei themes.gohugo.io. Offene Fragen dort, danach Plan und Tasks.
+- [ ] **Theme säksiboii herauslösen und bei themes.gohugo.io einreichen**
+      (entschieden: Niklas, 2026-12-01)
+  - Was: `layouts/`, `assets/`, `i18n/`, `data/` und die Schriften als
+    eigenständiges Theme im Repo `niklastshiang/saeksiboii` (GPL, ADR 0007),
+    mit Beispielseite auf GitHub Pages; tshia.ng bindet es als Submodul ein.
+  - Spec: [SPEC-theme.md](../SPEC-theme.md). Name `saeksiboii` ist in der
+    Liste von themes.gohugo.io frei (geprüft 2026-12-01).
+  - Nächster Schritt: Plan und Tasks.

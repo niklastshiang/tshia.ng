@@ -1,7 +1,8 @@
 # Spec: Hugo-Theme säksiboii
 
-Status: **Entwurf** vom 2026-12-01, noch nicht freigegeben. Die offenen
-Fragen am Ende entscheidet Niklas; danach folgen Plan und Tasks.
+Status: Entwurf vom 2026-12-01, Niklas' Entscheidungen vom selben Tag sind
+eingearbeitet (Abschnitt „Entscheidungen“ am Ende). Als Nächstes: Plan und
+Tasks.
 Grundlagen: [SPEC.md](SPEC.md) (die Seite, aus der das Theme kommt),
 [ADR 0001](docs/adr/0001-hugo-als-static-site-generator.md) bis
 [ADR 0006](docs/adr/0006-space-mono-fuer-kleinkram.md), Anforderungen von
@@ -80,8 +81,8 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
 - **Schriften:** fest (Unbounded, Figtree, Space Mono). Austausch nur über
   `custom.css` mit eigenen `@font-face`.
 - **Projektarten:** wie heute über i18n-Einträge `kind_<art>`. Das Theme
-  liefert `app`, `book`, `website`; tshia.ng behält `buch` als eigenen
-  Eintrag oder stellt auf `book` um (Frage 6).
+  liefert `app`, `book`, `website`. tshia.ng stellt `buch` auf `book` um
+  (Niklas, 2026-12-01).
 
 ## Extras
 
@@ -111,13 +112,32 @@ Die Texte der Extras stehen in i18n und lassen sich überschreiben.
 ## Beispielseite (`exampleSite/`)
 
 - Zweisprachig (Englisch zuerst, Deutsch daneben), damit beide Wege
-  geprüft sind.
+  geprüft sind. Die Demo-Texte schreibt Claude, neutral und in beiden
+  Sprachen (Niklas, 2026-12-01). Die Regel „Niklas schreibt alle Texte“
+  gilt für tshia.ng, nicht für die Beispielseite.
+- Startfoto: „Into the Light“ von Chris B (scorpkris), CC0, 4288×2848,
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Into_the_Light_(Unsplash).jpg),
+  ursprünglich [Unsplash](https://unsplash.com/photos/RXWgx93tz8w) vom
+  2017-03-27, als Unsplash noch CC0 verwendete. Eine Silhouette im
+  Tunnelausgang, keine erkennbare Person. Herkunft und Lizenz stehen im
+  README; die Kontrastprüfung muss für den gewählten Platz des Textes grün
+  sein.
 - Inhalt: Startseite mit frei lizenziertem Foto, drei Projekte (eins
   hervorgehoben, eins mit Galerie, eins ohne Bild), drei Blogposts mit Tags,
   eine Jetzt-Seite, eine einfache Seite.
 - Kein Foto von Niklas, keine Bilder von Stickler, keine Texte von tshia.ng.
 - Aus ihr entstehen `images/screenshot.png` (1500×1000) und
   `images/tn.png` (900×600) per Skript, wie heute `scripts/showcase-website`.
+
+## Demo-Seite
+
+- Die Beispielseite läuft auf **GitHub Pages** unter
+  `https://niklastshiang.github.io/saeksiboii/` (Niklas, 2026-12-01,
+  „erstmal“). Ein Workflow im Theme-Repo baut sie bei jedem Release und
+  veröffentlicht sie; `theme.toml` nennt sie als `demosite`.
+- Die Regel „nur eigener Server“ gilt für tshia.ng. Ein späterer Umzug,
+  z. B. nach `saeksiboii.tshia.ng`, ändert nur `baseURL`, den Workflow und
+  `demosite`.
 
 ## Einbindung in tshia.ng
 
@@ -178,13 +198,13 @@ Dieselben Container-Versionen wie in tshia.ng.
   `CHANGELOG.md`.
 - themes.gohugo.io entfernt Themes ohne Update in 18 Monaten. Dependabot
   und das Anheben der Hugo-Version sorgen ohnehin für Releases; trotzdem
-  steht im Kalender: mindestens ein Release pro Jahr.
+  gilt: mindestens ein Release pro Jahr (Niklas, 2026-12-01).
 
 ## Einreichung bei themes.gohugo.io
 
 - `theme.toml`: `name = "säksiboii"`, `license`, `licenselink`,
   `description`, `homepage` (Repo), `demosite`, `tags`, `features`,
-  `[author]` mit Niklas und tshia.ng.
+  `[author]` mit Niklas und tshia.ng. Repo und Pfad heißen `saeksiboii`.
 - `hugo.toml` des Themes mit `[module.hugoVersion]` (`min`, `extended =
   false`). Die Mindestversion bestimmt ein Test; das neue Template-System
   (`layouts/_partials/`, `home.html`) braucht mindestens 0.146.
@@ -195,8 +215,10 @@ Dieselben Container-Versionen wie in tshia.ng.
 
 ## Lizenz
 
-Siehe Frage 2. Fremdes behält seine Bedingungen: Schriften OFL, Icons CC0,
-das Foto der Beispielseite nach seiner Lizenz (im README genannt).
+**GPL-3.0-or-later** wie tshia.ng (Niklas, 2026-12-01,
+[ADR 0007](docs/adr/0007-lizenz-theme.md)). Fremdes behält seine
+Bedingungen: Schriften OFL, Icons CC0, das Foto der Beispielseite CC0 (im
+README genannt).
 
 ## Success Criteria
 
@@ -242,30 +264,18 @@ das Foto der Beispielseite nach seiner Lizenz (im README genannt).
 - Der Tab-Scherz von disable-javascript.org: Er wäre JavaScript und gehört,
   wenn überhaupt, nur in tshia.ng.
 
+## Entscheidungen (Niklas, 2026-12-01)
+
+1. **Name:** Anzeigename „säksiboii“, Repo und Pfad `saeksiboii`.
+2. **Lizenz:** GPL-3.0-or-later ([ADR 0007](docs/adr/0007-lizenz-theme.md)).
+3. **Extras:** Die Voreinstellungen in der Tabelle gelten so.
+4. **Demo-Seite:** vorerst GitHub Pages, ein Umzug bleibt möglich.
+5. **Texte der Beispielseite:** schreibt Claude.
+6. **Projektart:** tshia.ng stellt `buch` auf `book` um.
+7. **Foto der Beispielseite:** Claude sucht eins aus; gewählt ist „Into the
+   Light“ (CC0, siehe „Beispielseite“).
+8. **Pflege:** mindestens ein Release pro Jahr.
+
 ## Open Questions
 
-1. **Name:** Anzeigename „säksiboii“, Repo und Pfad `saeksiboii`? Oder
-   `saksiboii`? Empfehlung: `saeksiboii`, weil „ae“ die übliche Umschrift ist.
-2. **Lizenz:** GPL-3.0-or-later wie tshia.ng oder MIT? GPL ist auf
-   themes.gohugo.io erlaubt, verlangt aber, dass weitergegebene Änderungen am
-   Theme offen bleiben. MIT ist unter Hugo-Themes üblicher und einfacher für
-   Nutzer. Empfehlung: MIT, wenn möglichst viele es nutzen sollen; GPL, wenn
-   Änderungen offen bleiben sollen. Das wird ein ADR.
-3. **Extras:** Stimmen die Voreinstellungen in der Tabelle? Besonders: Zähler
-   aus, Druck-Hinweis an, Terminal-Fassung aus.
-4. **Demo-Seite:** unter `saeksiboii.tshia.ng` auf deinem Server (braucht
-   einen Eintrag in `infra`) oder über GitHub Pages (kein Server, aber eine
-   Ausnahme von „nur eigener Server“)? Empfehlung: dein Server, die Regeln
-   für eine statische Seite gibt es dort schon.
-5. **Texte der Beispielseite:** Es sind Demo-Texte, nicht deine Seite. Darf
-   Claude sie schreiben (neutral, englisch und deutsch), oder schreibst du
-   sie?
-6. **Projektart „Buch“:** Das Theme nennt die Art `book`. tshia.ng behält
-   `buch` mit eigenem i18n-Eintrag oder stellt auf `book` um? Empfehlung:
-   umstellen, ein Feld im Front Matter.
-7. **Foto der Beispielseite:** ein Foto unter CC0 oder CC BY (z. B. von
-   Wikimedia Commons, Lizenz im README) oder ein eigenes von dir, das du
-   unter eine freie Lizenz stellst? Unsplash-Fotos haben eine eigene Lizenz,
-   die das Weitergeben als Teil eines Themes nicht klar erlaubt.
-8. **Pflege:** Bist du einverstanden mit mindestens einem Release im Jahr,
-   damit das Theme auf themes.gohugo.io bleibt?
+Keine.

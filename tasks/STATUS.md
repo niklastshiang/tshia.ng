@@ -67,7 +67,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf dieses Repo
    (`layouts/` und `assets/`, GPL-3.0-or-later). Ob daraus ein eigenständiges
    Hugo-Theme in eigenem Repo wird, ist offen, siehe `tasks/todo.md`, „Nach V1“.
-   Entwurf der Spec: `SPEC-theme.md` (2026-12-01), acht offene Fragen am Ende.
+   Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
+   beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
+   Claude schreibt die Demo-Texte, Foto „Into the Light“, CC0). Nächster
+   Schritt: Plan und Tasks.
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in

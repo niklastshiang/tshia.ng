@@ -1,6 +1,6 @@
 ---
 title: "Menschen halten für Anfänger"
-kind: buch
+kind: book
 status: in-arbeit
 summary: "Ein Handbuch zur Haltung von Menschen – inspiriert von Tierhaltungsratgebern und all den langweiligen Sachbüchern über Sport, Ernährung, Umwelt und Co."
 weight: 20
