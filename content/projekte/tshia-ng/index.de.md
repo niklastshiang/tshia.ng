@@ -2,7 +2,7 @@
 title: "Website & Server"
 kind: website
 draft: true
-status: erschienen
+status: published
 year: 2026
 summary: "Zwei Projekte und ein Ziel: meine eigene Website aufsetzen."
 cover: icon.svg

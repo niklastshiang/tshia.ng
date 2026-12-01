@@ -22,9 +22,9 @@ kind_book:
 kind_website:
   one: Website
   other: Websites
-status_in-arbeit: In Arbeit
-status_erschienen: Erschienen
-status_eingestellt: Eingestellt
+status_in-progress: In Arbeit
+status_published: Erschienen
+status_discontinued: Eingestellt
 reading_time:
   one: "{{ .Count }} Minute Lesezeit"
   other: "{{ .Count }} Minuten Lesezeit"

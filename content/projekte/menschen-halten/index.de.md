@@ -1,7 +1,7 @@
 ---
 title: "Menschen halten für Anfänger"
 kind: book
-status: in-arbeit
+status: in-progress
 summary: "Ein Handbuch zur Haltung von Menschen – inspiriert von Tierhaltungsratgebern und all den langweiligen Sachbüchern über Sport, Ernährung, Umwelt und Co."
 weight: 20
 featured: true

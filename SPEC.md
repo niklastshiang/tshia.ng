@@ -83,7 +83,7 @@ Jedes Projekt ist ein Page Bundle mit diesem Front Matter:
 ---
 title: "Menschen halten für Anfänger"
 kind: book            # app | book | website
-status: erschienen    # in-arbeit | erschienen | eingestellt
+status: published     # in-progress | published | discontinued
 year: 2025
 summary: "Ein Satz für Karte und Vorschau."
 cover: cover.webp     # liegt im Bundle

@@ -1,7 +1,7 @@
 ---
 title: "Stickler"
 kind: app
-status: erschienen
+status: published
 year: 2026
 summary: "Der Weg von einer Idee über AI-Coding zu einer (fertigen?) App"
 cover: icon.svg

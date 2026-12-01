@@ -1,7 +1,7 @@
 ---
 title: "Stickler"
 kind: app
-status: erschienen
+status: published
 year: 2026
 summary: "The road from an idea through AI coding to a (finished?) app"
 cover: icon.svg
@@ -34,7 +34,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "58d881305e67bacb257c472a2304b88a896d0556d333ec52f0dff9dc19d7704d"
+source_hash: "be04a95cb95a13cb0eb63420f8cafa84674723736d129e77e93a45021baa7d78"
 ---
 
 How nice it would be to simply download the sheet music for a piece you like.

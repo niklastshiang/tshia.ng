@@ -2,7 +2,7 @@
 title: "Website & Server"
 kind: website
 draft: true
-status: erschienen
+status: published
 year: 2026
 summary: "Two projects, one goal: setting up my own website."
 cover: icon.svg
@@ -30,7 +30,7 @@ gallery:
     alt: "A terminal with scripts/check: build without warnings, no JavaScript, translations, links, valid HTML, accessibility, size budget, security, and at the end: All checks passed"
   - src: ansible.png
     alt: "A terminal with the tasks of the Ansible playbook: firewall, SELinux, updates, Caddy in a sandbox, one upload account per site for rsync, CIS hardening"
-source_hash: "f6075cdecff7afdd4973a192368c8ef1f0dd7fa98a76a45adf7d5c4fe9b9e6d3"
+source_hash: "5eeb49840c67bd07857bbca81afa2b5bd942c5f191e1a5f227a3f01b71df5959"
 ---
 
 
