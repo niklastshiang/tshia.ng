@@ -100,7 +100,7 @@ zu `main`, außer den in der Task genannten.
     Task 7: Das Theme bringt keine eigenen Favicons mit; eine Seite ohne
     `favicon.*` hat tote Links im Head.
 
-- [ ] **Task 6: Eigenes CSS und Projektart `book`**
+- [x] **Task 6: Eigenes CSS und Projektart `book`**
   - Was: Liegt in der Seite `assets/css/custom.css`, hängt das Theme sie
     nach den Tokens an. Das Theme liefert die Projektarten `app`, `book`,
     `website` in i18n. Kurzer Abschnitt dazu im künftigen README.
@@ -109,10 +109,17 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `compare-build`, Testseite.
   - Dateien: Theme-Layouts (`head.html`), i18n
   - Größe: S · Abhängig von: 2
+  - Erledigt 2026-12-01. `custom.css` kommt ans Ende des Bündels (Spec
+    angepasst: nicht direkt nach den Tokens, damit sie auch Regeln
+    überschreiben kann). Die Projektarten standen schon seit der Umstellung
+    auf `book` in i18n. Testseite: rot, dann grün; tshia.ng gleich wie
+    nach Task 5.
 
 ### Checkpoint B
-- [ ] tshia.ng unverändert, `scripts/check` grün
-- [ ] Alle Optionen aus der Spec vorhanden, jede mit Voreinstellung
+- [x] tshia.ng unverändert, `scripts/check` grün (gewollte Unterschiede:
+      `data-print-note`, Reihenfolge der Pfeil-Regel, relative
+      Schriftpfade, neue Regeln für `hero--plain`)
+- [x] Alle Optionen aus der Spec vorhanden, jede mit Voreinstellung
 - [ ] Review mit Niklas
 
 ## Phase 3: Beispielseite, Prüfungen, Bilder

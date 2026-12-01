@@ -79,7 +79,8 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
   Kurzvorstellung auf Farbe statt des Vollbilds.
 - **Farben:** Die Tokens bleiben CSS-Variablen in `assets/css/tokens.css`.
   Wer andere Farben will, legt in der eigenen Seite
-  `assets/css/custom.css` an; das Theme hängt sie nach den Tokens an.
+  `assets/css/custom.css` an; das Theme hängt sie ans Ende des Bündels, so
+  dass sie Tokens und Regeln überschreiben kann.
   `scripts/check` bzw. die Prüfung im Theme misst den Kontrast trotzdem.
 - **Schriften:** fest (Unbounded, Figtree, Space Mono). Austausch nur über
   `custom.css` mit eigenen `@font-face`.
