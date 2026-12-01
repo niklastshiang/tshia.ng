@@ -197,19 +197,25 @@ content/
   projekte/<slug>/index.de.md, index.en.md, Bilder des Projekts
   blog/<slug>/index.de.md, index.en.md, Bilder des Posts
   jetzt/, werkzeuge/, impressum/, datenschutz/
-layouts/            → alle Templates (baseof, home, page, Sektionen, Partials,
+themes/saeksiboii/  → das Design als Theme (SPEC-theme.md):
+  layouts/          → alle Templates (baseof, home, page, Sektionen, Partials,
                       Shortcodes)
-assets/css/         → CSS, von Hugo gebündelt
-static/             → Dateien, die unverändert ausgeliefert werden (Favicon,
-                      Schriften, security.txt)
-i18n/de.yaml, en.yaml
-data/kaomoji.yaml
+  assets/css/       → CSS, von Hugo gebündelt
+  i18n/de.yaml, en.yaml
+  data/kaomoji.yaml, icons.yaml
+  static/fonts/     → Schriften mit OFL-Texten
+  hugo.toml         → Taxonomien, Medientypen, Ausgabeformate des Themes
+static/             → Dateien der Seite, die unverändert ausgeliefert werden
+                      (Favicon, security.txt)
 scripts/            → hugo, check, check-translations, lighthouse, lib/
 tools/              → pa11y und Lighthouse für die Prüfungen, nicht Teil der Seite
 docs/adr/, docs/intent/, docs/redirects.md, docs/security-headers.md
 hugo.toml
 SPEC.md
 ```
+
+Pfade wie `layouts/…`, `assets/…`, `i18n/…` und `data/…` in dieser Spec
+liegen seit dem Umzug ins Theme (2026-12-01) unter `themes/saeksiboii/`.
 
 Für die Mehrsprachigkeit nutzen wir Dateinamen-Suffixe (`.de.md` / `.en.md`) und
 keine getrennten Content-Ordner pro Sprache. So liegen Original und Übersetzung

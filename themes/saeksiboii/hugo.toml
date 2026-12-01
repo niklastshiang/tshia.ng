@@ -1,0 +1,18 @@
+# Configuration of the theme säksiboii (SPEC-theme.md). A site that uses the
+# theme gets these settings merged into its own hugo.toml.
+
+[taxonomies]
+  tag = "tags"
+
+# The blog has an Atom feed beside RSS (SPEC.md, RSS): blog/atom.xml.
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+[outputFormats.atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  rel = "alternate"
+[outputFormats.terminal]
+  mediaType = "text/plain"
+  baseName = "terminal"
+  isPlainText = true
+  notAlternative = true

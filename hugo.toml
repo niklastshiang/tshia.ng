@@ -1,5 +1,7 @@
 baseURL = "https://tshia.ng/"
 title = "Niklas Tshiang Tshiananga"
+# The design lives in the theme (SPEC-theme.md).
+theme = "saeksiboii"
 
 defaultContentLanguage = "de"
 defaultContentLanguageInSubdir = false
@@ -53,25 +55,12 @@ enableRobotsTXT = true
     icon = "github"
     url = "https://github.com/niklastshiang"
 
-[taxonomies]
-  tag = "tags"
+# Hugo does not take [outputs] from a theme's hugo.toml, so they stay here.
 [outputs]
   term = ["html"]
   # The home page also as text for the terminal (SPEC.md, "Terminal").
   home = ["html", "rss", "terminal"]
 
-# The blog has an Atom feed beside RSS (SPEC.md, RSS): blog/atom.xml.
-[mediaTypes."application/atom+xml"]
-  suffixes = ["xml"]
-[outputFormats.atom]
-  mediaType = "application/atom+xml"
-  baseName = "atom"
-  rel = "alternate"
-[outputFormats.terminal]
-  mediaType = "text/plain"
-  baseName = "terminal"
-  isPlainText = true
-  notAlternative = true
 [[cascade]]
   outputs = ["html", "rss", "atom"]
   [cascade.target]

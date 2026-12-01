@@ -22,7 +22,7 @@ zu `main`, außer den in der Task genannten.
     Zeitstempel `<updated>` heraus, den ein leerer Atom-Feed aus der Bauzeit
     nimmt.
 
-- [ ] **Task 2: Theme-Ordner anlegen und alles hineinziehen**
+- [x] **Task 2: Theme-Ordner anlegen und alles hineinziehen**
   - Was: `git mv` von `layouts/`, `assets/`, `i18n/`, `data/` und
     `static/fonts/` nach `themes/saeksiboii/`. `hugo.toml` der Seite bekommt
     `theme = "saeksiboii"`. Ausgabeformate, Medientypen und
@@ -33,9 +33,14 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `scripts/compare-build`, `scripts/check`.
   - Dateien: `themes/saeksiboii/**`, `hugo.toml`, `README.md`, `SPEC.md`
   - Größe: M · Abhängig von: 1
+  - Erledigt 2026-12-01. Ins Theme-`hugo.toml` gingen Taxonomien,
+    Medientypen und Ausgabeformate. `[outputs]` übernimmt Hugo nicht aus
+    einem Theme (Build-Vergleich: `terminal.txt` fehlte), es bleibt in der
+    Seite; ebenso `disableKinds`, `enableRobotsTXT` und die Cascade für
+    `/blog`. Das README des Themes muss diese Zeilen nennen (Task 9).
 
 ### Checkpoint A
-- [ ] tshia.ng baut aus dem Theme-Ordner, Ergebnis gleich wie vorher
+- [x] tshia.ng baut aus dem Theme-Ordner, Ergebnis gleich wie vorher
 - [ ] Kurze Rückmeldung an Niklas
 
 ## Phase 2: Verallgemeinern

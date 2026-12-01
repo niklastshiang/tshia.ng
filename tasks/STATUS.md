@@ -65,7 +65,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme herauslösen? (Niklas überlegt, 2026-12-01):** „Mein eigenes Theme“
    auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf dieses Repo
-   (`layouts/` und `assets/`, GPL-3.0-or-later). Ob daraus ein eigenständiges
+   (seit 2026-12-01 in `themes/saeksiboii/`, GPL-3.0-or-later). Ob daraus ein eigenständiges
    Hugo-Theme in eigenem Repo wird, ist offen, siehe `tasks/todo.md`, „Nach V1“.
    Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
@@ -92,7 +92,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
 
 6. **Besucherzähler erklären (Niklas, 2026-11-29):** Ein Klick auf den
-   90er-Zähler in der Fußzeile (`layouts/_partials/counter.html`) führt zu
+   90er-Zähler in der Fußzeile (`themes/saeksiboii/layouts/_partials/counter.html`) führt zu
    einer eigenen Seite, die ihn erklärt: erfundene Zahl, gezählt wird nichts,
    keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
    neben dem Zähler ist dafür entfallen.
@@ -128,7 +128,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   das Systemprotokoll hält 14 Tage (`infra`, base-5). Ändert sich am Server
   etwas davon, muss der Abschnitt mit.
 - Bilder im Text laufen über den eigenen Shortcode `figure`
-  (`layouts/_shortcodes/figure.html`) durch das Bild-Partial, so auch
+  (`themes/saeksiboii/layouts/_shortcodes/figure.html`) durch das Bild-Partial, so auch
   `memes.jpg` auf der Werkzeuge-Seite.
 - `https://stickler.tshia.ng` ist seit 2026-11-26 online (Niklas). Die
   Projektseite steht seitdem auf „Erschienen“, hat einen Download-Link und
@@ -138,7 +138,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   (`docs/redirects.md`). Erscheint die Buchseite, muss die Regel in `infra`
   auf `/projekte/menschen-halten/` umgestellt werden.
 - Die Profile im Fuß haben seit 2026-11-26 Icons (Simple Icons, CC0,
-  `data/icons.yaml`, als Inline-SVG). Ein Profil nennt sein Icon in
+  `themes/saeksiboii/data/icons.yaml`, als Inline-SVG). Ein Profil nennt sein Icon in
   `hugo.toml` mit `icon`.
 - Profile: Signal (Link aus der App, seit 2026-11-19), Telegram, GitHub.
   Codeberg ist seit 2026-11-19 nicht mehr dabei.
