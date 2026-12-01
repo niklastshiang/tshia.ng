@@ -34,7 +34,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   aufs richtige Ziel, `/blog/zzz-code/` und `/search_index.de.json` mit 404.
   Die Header aus `docs/security-headers.md` sind gesetzt. Lighthouse mobil
   auf dem Server (Start, `/en/`, Projekte, Stickler): Performance,
-  Barrierefreiheit und Best Practices 100, SEO 92, siehe offene Frage 7.
+  Barrierefreiheit und Best Practices 100, SEO 92, siehe unten.
   Noch nicht gemacht: der Rich-Results-Test für das JSON-LD.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
@@ -93,18 +93,6 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
    neben dem Zähler ist dafür entfallen.
 
-7. **SEO 92 auf dem Server, wegen der CSP (gefunden 2026-12-01):** Lighthouse
-   lädt `robots.txt` aus der Seite heraus mit `fetch`. Die
-   Content-Security-Policy hat `default-src 'none'` und kein `connect-src`,
-   also blockt der Browser den Abruf, und Lighthouse wertet die Datei als
-   ungültig. Die Datei selbst ist in Ordnung, Suchmaschinen holen sie direkt
-   und sind nicht betroffen. Lokal (ohne CSP) gibt es 100. Wer 100 auch auf
-   dem Server will, ergänzt `connect-src 'self'` in `docs/security-headers.md`
-   und im Server-Repo `infra`; ohne JavaScript erlaubt das nichts Neues.
-   Offen: ändern oder so lassen. Die neue Lighthouse-Kategorie „Agentic
-   Browsing“ (50, will `llms.txt` und `/.well-known/ard.json`) gehört nicht
-   zu den vier Kategorien der Spec.
-
 ## Bekannte Platzhalter und Lücken
 
 - **Lizenz (Niklas, 2026-11-29):** Code GPL-3.0-or-later (`LICENSE`), Texte
@@ -113,6 +101,14 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   `content/werkzeuge/memes.jpg` hat keinen bekannten Urheber und ist nicht
   lizenziert; für Niklas ist das erledigt (2026-12-01). `content/hero.jpg`
   ist ein Foto von Demian Pleuler, nur für diese Seite erlaubt.
+
+- **SEO 92 auf dem Server, bleibt so (Niklas, 2026-12-01):** Lighthouse lädt
+  `robots.txt` aus der Seite heraus mit `fetch`, die Content-Security-Policy
+  (`default-src 'none'`, kein `connect-src`) blockt das, und Lighthouse wertet
+  die Datei als ungültig. Die Datei ist in Ordnung, Suchmaschinen holen sie
+  direkt. Lokal (ohne CSP) gibt es 100. `connect-src 'self'` würde es
+  beheben, ist aber nicht gewollt. Die neue Kategorie „Agentic Browsing“
+  (will `llms.txt` und `/.well-known/ard.json`) gehört nicht zur Spec.
 
 - Das Favicon (`static/favicon.svg`, `.ico`, `apple-touch-icon.png`) ist
   „ntt“ in Bitter Bold auf dem Orange der Seite, Variante 1 aus Niklas'

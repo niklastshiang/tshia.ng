@@ -1,6 +1,5 @@
 ---
 title: "Menschen halten für Anfänger"
-slug: menschen-halten-fuer-anfaenger
 kind: buch
 status: in-arbeit
 summary: "A handbook on keeping humans – inspired by pet care guides and all those boring non-fiction books about fitness, nutrition, the environment and co."
