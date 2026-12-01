@@ -20,7 +20,7 @@ TEXT = {".html", ".xml", ".css", ".txt", ".svg", ".json", ".xsl", ".webmanifest"
 PATTERNS = [
     (re.compile(r"sha(?:256|384|512)-[A-Za-z0-9+/=]+"), "sha-INTEGRITY"),
     (re.compile(r"[0-9a-f]{64}"), "HASH64"),
-    (re.compile(r"_hu_?[0-9a-f]{16}"), "_hu_HASH"),
+    (re.compile(r"_hu_?[0-9a-f]{8,16}"), "_hu_HASH"),
     # An Atom feed without entries carries the build time.
     (re.compile(r"<updated>[^<]*</updated>"), "<updated>BUILD-TIME</updated>"),
 ]

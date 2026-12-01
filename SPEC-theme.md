@@ -75,7 +75,10 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
   Seite mit eigenem Abschnittsnamen zusätzlich zur Cascade hätte setzen
   müssen.
 - **Startfoto:** `hero`, `hero_alt`, `hero_text` im Front Matter der
-  Startseite (wie heute). Ohne Foto zeigt die Startseite Name und
+  Startseite (wie heute), dazu `hero_focus` (0 bis 1, Voreinstellung 0.5):
+  die waagrechte Stelle, um die herum Telefone ihren Hochformat-Ausschnitt
+  bekommen. Vorher stand der Ausschnitt fest auf Niklas' Foto (Task 7,
+  2026-12-01); tshia.ng setzt 0.3925 und bleibt damit gleich. Ohne Foto zeigt die Startseite Name und
   Kurzvorstellung auf Farbe statt des Vollbilds.
 - **Farben:** Die Tokens bleiben CSS-Variablen in `assets/css/tokens.css`.
   Wer andere Farben will, legt in der eigenen Seite

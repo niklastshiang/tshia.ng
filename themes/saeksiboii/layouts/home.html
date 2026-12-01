@@ -6,12 +6,17 @@
          (SPEC-theme.md, "Konfiguration"). */}}
   <section class="hero {{ if $photo }}hero--{{ .Params.hero_text | default "right-bottom" }}{{ else }}hero--plain{{ end }}">
     {{- with $photo }}
-    {{- /* Phones get a portrait crop around Niklas (9:16 out of the landscape
-           photo): first keep the left 58 %, then its right 1200 px, which
-           leaves roughly 20 % to 58 % of the width. */}}
+    {{- /* Phones get a portrait crop (9:16 out of the landscape photo)
+           centred on hero_focus, the horizontal position from 0 to 1 of
+           what has to stay in view (default: the middle). First keep the
+           photo up to the crop's right edge, then that many pixels from
+           the right. */}}
     {{- $h := .Height }}
-    {{- $left := .Crop (printf "%dx%d Left" (int (mul .Width 0.58)) $h) }}
-    {{- $portrait := $left.Crop (printf "%dx%d Right" (int (div (mul $h 9) 16)) $h) }}
+    {{- $p := int (div (mul $h 9) 16) }}
+    {{- $right := int (add (mul .Width (float ($.Params.hero_focus | default 0.5))) (div (float $p) 2)) }}
+    {{- $right = math.Min .Width (math.Max $p $right) | int }}
+    {{- $left := .Crop (printf "%dx%d Left" $right $h) }}
+    {{- $portrait := $left.Crop (printf "%dx%d Right" $p $h) }}
     {{- $p := partial "inline/image-srcset.html" (dict "img" $portrait "pixel" false) }}
     {{- $l := partial "inline/image-srcset.html" (dict "img" . "pixel" false) }}
     <picture>

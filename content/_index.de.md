@@ -4,6 +4,8 @@ image: hero.jpg
 hero: hero.jpg
 hero_alt: "Niklas lehnt an einer Wand aus orangen Kacheln in einem dunklen Tunnel"
 hero_text: right-bottom
+# Phones: the middle of the portrait crop, from 0 (left) to 1 (right).
+hero_focus: 0.3925
 # Only the resized variants of the photo go to public/, not the 3200 px original.
 build:
   publishResources: false

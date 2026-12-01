@@ -4,10 +4,12 @@ image: hero.jpg
 hero: hero.jpg
 hero_alt: "Niklas leaning against a wall of orange tiles in a dark tunnel"
 hero_text: right-bottom
+# Phones: the middle of the portrait crop, from 0 (left) to 1 (right).
+hero_focus: 0.3925
 # Only the resized variants of the photo go to public/, not the 3200 px original.
 build:
   publishResources: false
-source_hash: "1927ef12e8b0d52d067e866bb6029cb6a9a3e613569b0f5ef944649399a41f01"
+source_hash: "8b12186918ae1139a8224d7d8578f5520b46cc7cbc6e6cf012340f1cce88701e"
 ---
 
 ## Aloha! 🏝️
