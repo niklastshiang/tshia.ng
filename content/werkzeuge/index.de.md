@@ -38,7 +38,7 @@ Taaada, das ist das Ergebnis.
 ## Die Daemons
 
 - [Mailbox](https://mailbox.org) für meine Mails
-- [Mein eigenes Theme](https://github.com/niklastshiang/tshia.ng) für meine Website
+- [Mein eigenes Theme](https://github.com/niklastshiang/saeksiboii) für meine Website
 - [GitHub](https://github.com/niklastshiang), um meinen Code zu hosten
 
 ## Das Netz

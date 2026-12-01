@@ -12,4 +12,5 @@ Grundlagen: `docs/intent/website.md`, `SPEC.md`, `docs/adr/`.
   englische Übersetzungen seiner Texte, sonst Platzhalter wie `[DEIN TEXT]`.
 - Übersetzungen nach dem Schreiben stempeln: `scripts/check-translations --stamp <datei>.en.md`.
 - `scripts/check` muss vor jedem Commit grün sein (braucht podman).
-- Commit-Nachrichten auf Deutsch.
+- Commit-Nachrichten auf Englisch (Niklas, 2026-12-01), hier und im Theme-Repo
+  `niklastshiang/saeksiboii`. Ältere Commits sind auf Deutsch und bleiben so.

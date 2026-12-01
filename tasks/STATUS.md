@@ -66,8 +66,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
    Release `v1.0.0`, Demo unter https://niklastshiang.github.io/saeksiboii/.
-   „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt noch auf dieses
-   Repo (`themes/saeksiboii/`, GPL-3.0-or-later). Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
+   „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
+   das Theme-Repo (GPL-3.0-or-later). Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
    Claude schreibt die Demo-Texte; Foto und Name der Demo nach Checkpoint C
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
