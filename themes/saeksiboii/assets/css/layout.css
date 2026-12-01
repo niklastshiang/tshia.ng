@@ -296,6 +296,12 @@ main > article ul,
   .hero__name {
     font-size: clamp(36px, 11vw, 56px);
   }
+
+  /* hero_text_phone: top, below the header with the language switch. */
+  .hero.hero--phone-top .hero__text {
+    top: 88px;
+    bottom: auto;
+  }
 }
 
 /* The made-up visitor counter, in the style of 1999 (SPEC.md). */

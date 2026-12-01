@@ -4,6 +4,7 @@ hero: hero.jpg
 hero_alt: "Eine kleine Gestalt geht aus einem dunklen Tunnel in hellen Nebel"
 hero_text: left-bottom
 hero_focus: 0.63
+hero_text_phone: top
 build:
   publishResources: false
 ---

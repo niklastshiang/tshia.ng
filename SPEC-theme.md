@@ -78,7 +78,10 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
   Startseite (wie heute), dazu `hero_focus` (0 bis 1, Voreinstellung 0.5):
   die waagrechte Stelle, um die herum Telefone ihren Hochformat-Ausschnitt
   bekommen. Vorher stand der Ausschnitt fest auf Niklas' Foto (Task 7,
-  2026-12-01); tshia.ng setzt 0.3925 und bleibt damit gleich. Ohne Foto zeigt die Startseite Name und
+  2026-12-01); tshia.ng setzt 0.3925 und bleibt damit gleich.
+  `hero_text_phone: top` stellt Name und Links auf Telefonen nach oben,
+  für Fotos, die unten hell sind (Voreinstellung unten; die Demo braucht
+  oben, Kontrastprüfung Task 8). Ohne Foto zeigt die Startseite Name und
   Kurzvorstellung auf Farbe statt des Vollbilds.
 - **Farben** (Niklas, 2026-12-01: „einstellbare Farbe“):
   `params.colors.accent` (Hex-Wert) setzt die Akzentfläche, Buttons und den

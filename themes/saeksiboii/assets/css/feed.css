@@ -1,22 +1,20 @@
 {{- /* The look of the blog's feeds when someone opens one in a browser
        (SPEC.md, RSS): an XML stylesheet, no XSLT and no JavaScript. Executed
-       as a template once per language (layouts/_partials/feed-css.html), so
-       the words come from here; fonts.css and tokens.css come before it. */ -}}
-{{- if eq .Lang "de" }}
-:root {
-  --t-what: "Das ist ein Feed. Was ist RSS?";
-  --t-explain: "Ein Abo ohne Konto: Kopiere die Adresse dieser Seite in einen Feedreader, etwa NetNewsWire, Feedly oder Thunderbird. Neue Beiträge kommen dann von allein zu dir. Kein Algorithmus, keine Werbung, kein Newsletter.";
-  --t-site: "Zur Website: ";
-  --t-empty: "Noch keine Beiträge. Abonnieren lohnt sich trotzdem: Der erste kommt von allein. \\(^-^)/";
-}
-{{- else }}
-:root {
-  --t-what: "This is a feed. What is RSS?";
-  --t-explain: "A subscription without an account: copy this page's address into a feed reader such as NetNewsWire, Feedly or Thunderbird. New posts then come to you by themselves. No algorithm, no ads, no newsletter.";
-  --t-site: "To the website: ";
-  --t-empty: "No posts yet. Subscribing still pays off: the first one comes to you by itself. \\(^-^)/";
-}
+       as a template once per language (layouts/_partials/feed-css.html);
+       fonts.css and tokens.css come before it. */ -}}
+{{- /* The words come from i18n, quoted as CSS strings. */ -}}
+{{- $q := dict -}}
+{{- range slice "feed_what" "feed_explain" "feed_site" "feed_empty" -}}
+  {{- $t := T . -}}
+  {{- if and (eq . "feed_empty") (partial "extra.html" "kaomoji") }}{{ $t = printf "%s \\(^-^)/" $t }}{{ end -}}
+  {{- $q = merge $q (dict . (printf "\"%s\"" (replace (replace $t "\\" "\\\\") "\"" "\\\""))) -}}
 {{- end }}
+:root {
+  --t-what: {{ $q.feed_what | safeCSS }};
+  --t-explain: {{ $q.feed_explain | safeCSS }};
+  --t-site: {{ $q.feed_site | safeCSS }};
+  --t-empty: {{ $q.feed_empty | safeCSS }};
+}
 
 /* Only what a reader needs is shown; the rest of the XML stays hidden.
    Element names are case-sensitive here (pubDate): this file is not minified. */

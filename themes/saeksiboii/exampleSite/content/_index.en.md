@@ -4,6 +4,7 @@ hero: hero.jpg
 hero_alt: "A small figure walks out of a dark tunnel into bright fog"
 hero_text: left-bottom
 hero_focus: 0.63
+hero_text_phone: top
 build:
   publishResources: false
 ---

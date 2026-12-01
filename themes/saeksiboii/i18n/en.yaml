@@ -45,3 +45,7 @@ counter_alt: "Visitor counter: {{ .n }}"
 terminal_footer: No JavaScript, no cookies, just text.
 terminal_other: "Deutsch: curl tshia.ng · In the browser: https://tshia.ng/en/"
 print_note: "You print websites? Okay? ಠ_ಠ"
+feed_what: "This is a feed. What is RSS?"
+feed_explain: "A subscription without an account: copy this page's address into a feed reader such as NetNewsWire, Feedly or Thunderbird. New posts then come to you by themselves. No algorithm, no ads, no newsletter."
+feed_site: "To the website: "
+feed_empty: "No posts yet. Subscribing still pays off: the first one comes to you by itself."

@@ -4,7 +4,10 @@
   {{- $photo := false }}{{ with .Params.hero }}{{ $photo = $.Resources.GetMatch . }}{{ end }}
   {{- /* Without a photo the name stands on the accent colour
          (SPEC-theme.md, "Konfiguration"). */}}
-  <section class="hero {{ if $photo }}hero--{{ .Params.hero_text | default "right-bottom" }}{{ else }}hero--plain{{ end }}">
+  {{- /* hero_text places the text on wide screens; hero_text_phone: top
+         puts it at the top on phones, for photos that are light at the
+         bottom (the default is the bottom). */}}
+  <section class="hero {{ if $photo }}hero--{{ .Params.hero_text | default "right-bottom" }}{{ if eq .Params.hero_text_phone "top" }} hero--phone-top{{ end }}{{ else }}hero--plain{{ end }}">
     {{- with $photo }}
     {{- /* Phones get a portrait crop (9:16 out of the landscape photo)
            centred on hero_focus, the horizontal position from 0 to 1 of
