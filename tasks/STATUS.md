@@ -75,8 +75,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
    `themes/saeksiboii` auf `v1.0.0`; Änderungen am Theme gehören ab jetzt
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
-   Klonen mit `git clone --recurse-submodules`. Als Nächstes: Task 13 (PR an
-   themes.gohugo.io, braucht Niklas' Freigabe).
+   Klonen mit `git clone --recurse-submodules`. Task 13: PR
+   [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an
+   themes.gohugo.io ist offen und wartet auf die Maintainer.
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in

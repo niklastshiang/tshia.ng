@@ -260,6 +260,13 @@ zu `main`, außer den in der Task genannten.
     themes.gohugo.io erscheint.
   - Prüfen: Vorschau im PR, danach die Seite.
   - Größe: S · Abhängig von: 12 · Braucht von Niklas: Freigabe für den PR
+  - Stand 2026-12-01 (Freigabe: Niklas, „Dann Task 13“): PR
+    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) ist
+    offen, Eintrag nach `niklasbuschmann/contrast-hugo`. Die
+    Netlify-Vorschau wartet auf Freigabe durch die Maintainer (erster PR
+    von diesem Konto). Auf der Theme-Seite gibt der Builder Links nur als
+    Text aus und lässt rohes HTML weg (Kopf, Badges, Navigation des
+    README); Bilder mit absolutem Pfad erscheinen.
 
 ### Checkpoint E
 - [ ] säksiboii steht auf themes.gohugo.io
