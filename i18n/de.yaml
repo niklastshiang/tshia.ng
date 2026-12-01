@@ -29,7 +29,7 @@ reading_time:
   one: "{{ .Count }} Minute Lesezeit"
   other: "{{ .Count }} Minuten Lesezeit"
 tags: Tags
-no_posts: Hier steht noch nichts.
+no_posts: Nüt g'funden.
 hero_projects: Projekte ↓
 hero_blog: Blog ↓
 all_projects: Alle Projekte

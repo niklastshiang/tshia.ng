@@ -16,13 +16,13 @@ enableRobotsTXT = true
     locale = "de-DE"
     label = "Deutsch"
     [languages.de.params]
-      description = "Niklas Tshiang Tshiananga schreibt Bücher und baut Apps. Hier gibt's alles davon."
+      description = "Das ist Niklas' persönliche Website. Komm herein, vielleicht darfst du auch wieder raus."
   [languages.en]
     weight = 2
     locale = "en-US"
     label = "English"
     [languages.en.params]
-      description = "Niklas Tshiang Tshiananga writes books and builds apps. This is where all of it lives."
+      description = "This is Niklas' personal website. Come on in, maybe you'll even get to leave again."
     # English URLs for the German section names (SPEC.md, "Seiten").
     [languages.en.permalinks.section]
       projekte = "/projects/"
