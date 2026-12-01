@@ -22,12 +22,14 @@
       <h1 class="hero__name">
         {{- range $i, $word := split site.Title " " }}{{ if $i }} {{ end }}<span>{{ $word }}</span>{{ end -}}
       </h1>
+      {{- $projects := partial "section.html" "projects" }}
+      {{- $blog := partial "section.html" "blog" }}
       <ul class="hero__links jump">
-        <li><a href="#projekte">{{ T "hero_projects" }}</a></li>
-        <li><a href="#blog">{{ T "hero_blog" }}</a></li>
-        {{- with site.GetPage "/jetzt" }}
+        <li><a href="#{{ with $projects }}{{ .Section }}{{ else }}projects{{ end }}">{{ T "hero_projects" }}</a></li>
+        <li><a href="#{{ with $blog }}{{ .Section }}{{ else }}blog{{ end }}">{{ T "hero_blog" }}</a></li>
+        {{- with site.Params.now }}{{ with site.GetPage . }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-        {{- end }}
+        {{- end }}{{ end }}
       </ul>
     </div>
   </section>
@@ -38,21 +40,23 @@
   </div>
 
   {{- $featured := where (partial "projects.html" .) "Params.featured" true }}
-  <section id="projekte" class="home-section" aria-labelledby="projekte-title">
-    <h2 id="projekte-title">{{ T "projects_title" }}</h2>
+  {{- $projects := partial "section.html" "projects" }}
+  {{- $id := "projects" }}{{ with $projects }}{{ $id = .Section }}{{ end }}
+  <section id="{{ $id }}" class="home-section" aria-labelledby="{{ $id }}-title">
+    <h2 id="{{ $id }}-title">{{ T "projects_title" }}</h2>
     <div class="project-grid">
       {{- range $featured }}
       {{ partial "project-card.html" . }}
       {{- end }}
     </div>
-    {{- with site.GetPage "/projekte" }}
+    {{- with $projects }}
     <p class="more"><a href="{{ .RelPermalink }}">{{ T "all_projects" }}</a></p>
     {{- end }}
   </section>
 
-  {{- with site.GetPage "/blog" }}
-  <section id="blog" class="home-section" aria-labelledby="blog-title">
-    <h2 id="blog-title">{{ T "blog_title" }}</h2>
+  {{- with partial "section.html" "blog" }}
+  <section id="{{ .Section }}" class="home-section" aria-labelledby="{{ .Section }}-title">
+    <h2 id="{{ .Section }}-title">{{ T "blog_title" }}</h2>
     {{ partial "post-list.html" (dict "pages" (first 3 .Pages.ByDate.Reverse) "page" .) }}
     <p class="more"><a href="{{ .RelPermalink }}">{{ T "to_blog" }}</a></p>
   </section>

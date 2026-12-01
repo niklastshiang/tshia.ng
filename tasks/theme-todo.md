@@ -45,7 +45,7 @@ zu `main`, außer den in der Task genannten.
 
 ## Phase 2: Verallgemeinern
 
-- [ ] **Task 3: Bereiche einstellbar, Projekte nach Typ**
+- [x] **Task 3: Bereiche einstellbar, Projekte nach Typ**
   - Was: `params.sections.projects`, `.blog` und `.now` ersetzen die festen
     `/projekte`, `/blog` und `/jetzt` in `home.html`, `home.terminal.txt`
     und `footer.html`. Die Projekt-Templates hängen am Typ `projects`
@@ -56,6 +56,10 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `compare-build`, Testseite bauen und wieder löschen.
   - Dateien: Theme-Layouts, `hugo.toml`
   - Größe: M · Abhängig von: 2
+  - Erledigt 2026-12-01, einfacher als geplant: Bereiche über den Typ
+    (`projects`, `blog`), Jetzt-Seite über `params.now`; Spec angepasst.
+    Testseite mit `work/` und `notes/` (per Cascade typisiert): neun
+    Prüfungen erst rot, dann grün; `compare-build` gleich.
 
 - [ ] **Task 4: Extras schaltbar**
   - Was: `params.extras.counter`, `.kaomoji`, `.nojsBadge`, `.terminal`,

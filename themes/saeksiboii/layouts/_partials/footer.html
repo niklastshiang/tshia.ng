@@ -28,7 +28,7 @@
   <div class="footer-end">
     <p class="no-js-badge"><a href="https://disable-javascript.org/">{{ T "no_js_badge" }}</a> <span class="nowrap" aria-hidden="true">/ᐠ. .ᐟ\ฅ</span></p>
     {{- /* The blog's feeds as plain text, bottom right (SPEC.md, RSS). */}}
-    {{- with site.GetPage "/blog" }}
+    {{- with partial "section.html" "blog" }}
     <p class="feed-text">
       {{- with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" type="application/rss+xml">RSS</a>{{ end -}}
       {{- with .OutputFormats.Get "atom" }} <span aria-hidden="true">·</span> <a href="{{ .RelPermalink }}" type="application/atom+xml">Atom</a>{{ end -}}

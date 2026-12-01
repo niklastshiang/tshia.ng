@@ -3,7 +3,7 @@
   project first, then by weight (SPEC-design-r3.md, "Hervorgehobenes
   Projekt"). Fails the build if more than one project has highlight: true.
 */ -}}
-{{- $all := where site.RegularPages "Section" "projekte" -}}
+{{- $all := where site.RegularPages "Type" "projects" -}}
 {{- $highlighted := where $all "Params.highlight" true -}}
 {{- if gt (len $highlighted) 1 -}}
   {{- $paths := slice }}{{ range $highlighted }}{{ $paths = $paths | append .File.Path }}{{ end -}}

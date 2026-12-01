@@ -65,12 +65,15 @@ gilt eine Voreinstellung, mit der die Beispielseite läuft.
 - **Profile:** `params.profiles` mit `name`, `icon`, `url` (wie heute). Ein
   Icon fehlt in `data/icons.yaml`: Das Profil steht ohne Icon da, kein
   Abbruch.
-- **Bereiche:** Heute stehen `/projekte`, `/blog` und `/jetzt` fest in
-  `home.html`, `home.terminal.txt` und `footer.html`. Neu:
-  `params.sections.projects` (Voreinstellung `projects`), `.blog`
-  (`blog`), `.now` (leer = kein Jetzt-Link). Die Templates für Projekte
-  hängen dann nicht mehr am Ordnernamen `layouts/projekte/`, sondern am
-  Inhaltstyp (`type: projects` per Cascade).
+- **Bereiche:** Das Theme findet Projekte und Blog über ihren Hugo-Typ
+  `projects` und `blog` (Partial `section.html`), nicht über feste Pfade.
+  Ein Abschnitt `content/projects/` oder `content/blog/` hat den Typ von
+  selbst; ein anderer Name bekommt ihn per Cascade (tshia.ng:
+  `type = "projects"` für `/projekte`). Die Jetzt-Seite ist
+  `params.now` (Pfad, leer = kein Jetzt-Link). Geändert bei Task 3
+  (2026-12-01): ursprünglich waren `params.sections.*` geplant, die eine
+  Seite mit eigenem Abschnittsnamen zusätzlich zur Cascade hätte setzen
+  müssen.
 - **Startfoto:** `hero`, `hero_alt`, `hero_text` im Front Matter der
   Startseite (wie heute). Ohne Foto zeigt die Startseite Name und
   Kurzvorstellung auf Farbe statt des Vollbilds.

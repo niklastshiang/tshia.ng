@@ -1,0 +1,7 @@
+{{- /* The top-level section of the given type ("projects" or "blog"), or
+       false. A section's type is its name unless the site sets another one
+       with cascade, e.g. type = "projects" for content/projekte/
+       (SPEC-theme.md, "Konfiguration"). */ -}}
+{{- $section := false -}}
+{{- with where site.Sections "Type" . }}{{ $section = index . 0 }}{{ end -}}
+{{- return $section -}}

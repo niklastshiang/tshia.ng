@@ -22,7 +22,7 @@
   {{ $d }}{{ site.Params.description }}{{ $r }}
 
 {{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "projects_title"))) }}
-{{- with site.GetPage "/projekte" }}
+{{- with partial "section.html" "projects" }}
 {{- range .Pages.ByWeight }}
 
   {{ $o }}▸{{ $r }} {{ $b }}{{ .Title }}{{ $r }}  {{ $d }}{{ with .Params.kind }}{{ T (printf "kind_%s" .) 1 }} · {{ end }}{{ with .Params.status }}{{ T (printf "status_%s" .) }} · {{ end }}{{ .Params.year }}{{ $r }}
@@ -34,7 +34,7 @@
 {{- end }}
 
 {{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "blog_title"))) }}
-{{- with site.GetPage "/blog" }}
+{{- with partial "section.html" "blog" }}
 {{- with first 3 .Pages.ByDate.Reverse }}
 {{- range . }}
 
@@ -49,12 +49,12 @@
   {{ $d }}{{ T "feed_rss" }}:{{ $r }} {{ $u }}{{ .Permalink }}{{ $r }}
 {{- end }}
 {{- end }}
-{{- with site.GetPage "/jetzt" }}
+{{- with site.Params.now }}{{ with site.GetPage . }}
 
 {{ partial "inline/terminal-rule.txt" (merge $style (dict "title" .LinkTitle)) }}
 
   {{ $u }}{{ .Permalink }}{{ $r }}
-{{- end }}
+{{- end }}{{ end }}
 
 {{ partial "inline/terminal-rule.txt" (merge $style (dict "title" (T "profiles"))) }}
 {{ range site.Params.profiles }}{{ if .url }}
