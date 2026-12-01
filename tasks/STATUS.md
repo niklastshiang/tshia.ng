@@ -70,7 +70,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
    Claude schreibt die Demo-Texte, Foto „Into the Light“, CC0). Plan und
-   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Als Nächstes Task 1.
+   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 10 sind
+   erledigt (2026-12-01): Das Theme liegt in `themes/saeksiboii/` mit
+   Beispielseite, eigenem `scripts/check`, README und Screenshots;
+   tshia.ng baut daraus wie vorher. Wartet auf Checkpoint C (Niklas sieht
+   Demo, Texte, README, Bilder) und die Freigabe für Task 11 (eigenes Repo,
+   GitHub Pages, Release).
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in
