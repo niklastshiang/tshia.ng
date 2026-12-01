@@ -65,7 +65,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
-   Release `v1.0.0`, Demo unter https://niklastshiang.github.io/saeksiboii/.
+   neuestes Release 2 (`v2.0.0`, Übersicht aller Tags), Demo unter
+   https://niklastshiang.github.io/saeksiboii/. Versionen zählen wie bei
+   Stickler eins hoch (Tags `vN.0.0`).
    „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
    das Theme-Repo (GPL-3.0-or-later). Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
@@ -73,7 +75,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
-   `themes/saeksiboii` auf `v1.0.0`; Änderungen am Theme gehören ab jetzt
+   `themes/saeksiboii` auf `v2.0.0`; Änderungen am Theme gehören ab jetzt
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
    Klonen mit `git clone --recurse-submodules`. Task 13: PR
    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an

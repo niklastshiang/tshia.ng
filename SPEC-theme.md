@@ -258,13 +258,11 @@ README genannt).
       lokal und in CI.
 - [x] Die Beispielseite baut mit der Mindestversion und der gepinnten
       Version ohne Warnung.
-- [ ] Eine neue Seite bekommt mit `theme = "saeksiboii"`, `author`,
+- [x] Eine neue Seite bekommt mit `theme = "saeksiboii"`, `author`,
       `description` und einem Projekt eine vollständige Startseite, ohne
-      Template-Änderung. Stand 2026-12-01: geht, aber nur mit
-      `disableKinds = ["taxonomy"]` (steht im README als Pflicht). Ohne die
-      Zeile warnt Hugo, dass für die Übersicht aller Tags eine Vorlage
-      fehlt, und `/tags/` hat keine Seite. Abhilfe: eine einfache
-      `taxonomy.html` im Theme, im nächsten Release.
+      Template-Änderung. Seit Release 2 (v2.0.0, 2026-12-01) auch ohne
+      `disableKinds = ["taxonomy"]`: Das Theme hat eine Übersicht aller
+      Tags unter `/tags/`. tshia.ng lässt sie weiter weg.
 - [x] Jedes Extra lässt sich abschalten, und die Seite baut dann ohne
       Rest (kein leeres Element, keine tote Datei).
 - [x] Eine einsprachige Seite baut ohne Warnung und ohne Sprachumschalter.

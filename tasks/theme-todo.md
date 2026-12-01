@@ -272,5 +272,4 @@ zu `main`, außer den in der Task genannten.
 ### Checkpoint E
 - [ ] säksiboii steht auf themes.gohugo.io
 - [ ] Alle Success Criteria aus SPEC-theme.md erfüllt (Stand 2026-12-01:
-      alle bis auf die minimale Seite ohne `disableKinds` und den PR, siehe
-      dort)
+      alle bis auf den PR; die minimale Seite geht seit Release 2)
