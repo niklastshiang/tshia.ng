@@ -338,10 +338,9 @@ der App-ID `ng.tshia.Stickler` die Domain `tshia.ng` ab, nicht
 gelesen am 2026-11-28):
 
 - **`https://tshia.ng/` muss über HTTPS erreichbar sein**, sonst meldet
-  Flathubs Linter `appid-url-not-reachable`. Stand 2026-11-28: Die Zone hat
-  nur Mail-Einträge (MX, SPF), keinen A- oder AAAA-Eintrag; `www` zeigt als
-  CNAME auf `tshia.ng` und läuft damit auch ins Leere. Die Einreichung wartet
-  also auf den Server (Repo `infra`).
+  Flathubs Linter `appid-url-not-reachable`. Am 2026-11-28 hatte die Zone
+  nur Mail-Einträge; seit dem Server (Repo `infra`) ist die Seite erreichbar
+  (geprüft 2026-12-01).
 - **Sichtbarer Bezug zu Stickler:** Flathub wünscht ihn („preferable“),
   verlangt ihn aber nicht. Die Projektseite `/projekte/stickler/` und die
   Startseite erfüllen das; Stickler bleibt deshalb auf der Startseite

@@ -28,10 +28,14 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   [`docs/security-headers.md`](../docs/security-headers.md)) ist gebaut
   (2026-11-19).
 - **V1 ist freigegeben (Niklas, 2026-11-19, Checkpoint E).** Alle 17 Tasks
-  sind erledigt. Online geht die Seite erst mit der Server-Spec (eigenes
-  Projekt), Eingaben dafür: `docs/redirects.md` und
-  `docs/security-headers.md`. Danach noch: Weiterleitungen prüfen,
-  Rich-Results-Test, Lighthouse auf dem Server.
+  sind erledigt.
+- **Die Seite ist online** (`https://tshia.ng/`, Server aus `infra`, geprüft
+  2026-12-01). Alle Weiterleitungen aus `docs/redirects.md` antworten mit 301
+  aufs richtige Ziel, `/blog/zzz-code/` und `/search_index.de.json` mit 404.
+  Die Header aus `docs/security-headers.md` sind gesetzt. Lighthouse mobil
+  auf dem Server (Start, `/en/`, Projekte, Stickler): Performance,
+  Barrierefreiheit und Best Practices 100, SEO 92, siehe offene Frage 7.
+  Noch nicht gemacht: der Rich-Results-Test für das JSON-LD.
 - **Sicherheit:** neuer Abschnitt in `SPEC.md` und Task 17 (Niklas,
   2026-11-19).
 - **Schrift für Kleinkram (Niklas, 2026-12-01):** Space Mono statt Pixelify
@@ -75,12 +79,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    `draft` in beiden Dateien entfernen und die englische Fassung übersetzen
    und neu stempeln.
 
-5. **Flathub braucht die Seite online (Niklas, 2026-11-28):** Stickler soll zu
-   Flathub. Aus der App-ID `ng.tshia.Stickler` leitet Flathub die Domain
-   `tshia.ng` ab und verlangt, dass `https://tshia.ng/` erreichbar ist.
-   Geprüft am 2026-11-28: Die Zone hat keinen A- oder AAAA-Eintrag, nur Mail;
-   `stickler.tshia.ng` läuft, zählt dafür aber nicht. Die Einreichung hängt
-   damit am Server (`infra`, Anbieter noch offen). Nach der Annahme kommt das
+5. **Flathub (Niklas, 2026-11-28):** Stickler soll zu Flathub. Aus der App-ID
+   `ng.tshia.Stickler` leitet Flathub die Domain `tshia.ng` ab und verlangt,
+   dass `https://tshia.ng/` erreichbar ist. Das ist seit dem Server erfüllt
+   (geprüft 2026-12-01), die Einreichung kann losgehen. Nach der Annahme kommt das
    Token aus Flathubs Developer Portal entweder nach
    `static/.well-known/org.flathub.VerifiedApps.txt` oder als TXT-Eintrag
    `_flathub.tshia.ng`. Einzelheiten in `SPEC.md`, Abschnitt „Flathub“.
@@ -90,6 +92,18 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    einer eigenen Seite, die ihn erklärt: erfundene Zahl, gezählt wird nichts,
    keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
    neben dem Zähler ist dafür entfallen.
+
+7. **SEO 92 auf dem Server, wegen der CSP (gefunden 2026-12-01):** Lighthouse
+   lädt `robots.txt` aus der Seite heraus mit `fetch`. Die
+   Content-Security-Policy hat `default-src 'none'` und kein `connect-src`,
+   also blockt der Browser den Abruf, und Lighthouse wertet die Datei als
+   ungültig. Die Datei selbst ist in Ordnung, Suchmaschinen holen sie direkt
+   und sind nicht betroffen. Lokal (ohne CSP) gibt es 100. Wer 100 auch auf
+   dem Server will, ergänzt `connect-src 'self'` in `docs/security-headers.md`
+   und im Server-Repo `infra`; ohne JavaScript erlaubt das nichts Neues.
+   Offen: ändern oder so lassen. Die neue Lighthouse-Kategorie „Agentic
+   Browsing“ (50, will `llms.txt` und `/.well-known/ard.json`) gehört nicht
+   zu den vier Kategorien der Spec.
 
 ## Bekannte Platzhalter und Lücken
 
@@ -120,8 +134,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
   Projektseite steht seitdem auf „Erschienen“, hat einen Download-Link und
   die Bilder der Live-Seite (Stickler 10, Zweig `main`). Summary und
   Fließtext sind unverändert, die schreibt Niklas.
-- Solange das Buch ausgeblendet ist, zeigt die Startseite nur Stickler, und
-  das Ziel der Weiterleitung von `/book/` (`docs/redirects.md`) gibt es nicht.
+- Solange das Buch ausgeblendet ist, leitet `/book/` auf `/projekte/`
+  (`docs/redirects.md`). Erscheint die Buchseite, muss die Regel in `infra`
+  auf `/projekte/menschen-halten/` umgestellt werden.
 - Die Profile im Fuß haben seit 2026-11-26 Icons (Simple Icons, CC0,
   `data/icons.yaml`, als Inline-SVG). Ein Profil nennt sein Icon in
   `hugo.toml` mit `icon`.
