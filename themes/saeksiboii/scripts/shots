@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#
+# Builds the pictures for themes.gohugo.io from the demo:
+#   images/screenshot.png  1500x1000, the start page and the projects on a phone
+#   images/tn.png           900x600, the same, smaller
+# 3:2, no browser or device frames (hugoThemesSiteBuilder README).
+#
+# Usage: scripts/shots   (from the theme's root; needs podman and ImageMagick 7)
+
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+IMAGE="$(sed -n 's/^PA11Y_IMAGE="\([^"]*\)".*/\1/p' scripts/check)"
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/site" "$tmp/out" images
+
+scripts/hugo build --source exampleSite --destination "$tmp/site/saeksiboii" --gc --minify --quiet
+podman run --rm --network none --user root -e PUPPETEER_CACHE_DIR=/home/pptruser/.cache/puppeteer \
+  -v "$tmp/site:/site:ro,z" -v "$root/tools/pa11y:/work:ro,Z" \
+  -v "$root/scripts/lib:/checks:ro,Z" -v "$tmp/out:/out:z" "$IMAGE" \
+  sh -c 'python3 -m http.server 8080 -d /site >/dev/null 2>&1 &
+         sleep 1
+         node /checks/theme_shots.js'
+
+# Left the start page on a desktop (its first 1000 of 1400 px: name, photo
+# and figure), right the projects on a phone; taken at twice the size.
+magick \( "$tmp/out/home-dark.png" -crop 2000x2000+0+0 +repage -filter Lanczos -resize 1000x1000 \) \
+  \( "$tmp/out/projects-phone.png" -filter Lanczos -resize 500x1000 \) \
+  +append -strip images/screenshot.png
+magick images/screenshot.png -filter Lanczos -resize 900x600 -strip images/tn.png
+magick identify -format '%f %wx%h\n' images/screenshot.png images/tn.png

@@ -185,7 +185,7 @@ zu `main`, außer den in der Task genannten.
     Dabei gefunden: tshia.ng-Adressen im curl-Hinweis, feste Terminal-Farbe,
     Verweise auf SPEC/ADRs in Kommentaren; behoben.
 
-- [ ] **Task 10: Screenshot und Thumbnail**
+- [x] **Task 10: Screenshot und Thumbnail**
   - Was: Skript wie `scripts/showcase-website`, das aus der Beispielseite
     `images/screenshot.png` (1500×1000) und `images/tn.png` (900×600) baut,
     3:2, ohne Browserrahmen.
@@ -193,9 +193,12 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: `magick identify`, Sichtprüfung durch Niklas.
   - Dateien: `themes/saeksiboii/scripts/shots`, `images/`
   - Größe: S · Abhängig von: 7
+  - Erledigt 2026-12-01. `scripts/shots` setzt links die Startseite am
+    Desktop (1400 px breit, die ersten 1000 px) und rechts die Projekte in
+    Handybreite zusammen, beides dunkel.
 
 ### Checkpoint C
-- [ ] Prüfskript des Themes grün
+- [x] Prüfskript des Themes grün
 - [ ] Niklas hat Beispielseite, Texte, README und Bilder gesehen
 
 ## Phase 4: Eigenes Repo und Submodul
