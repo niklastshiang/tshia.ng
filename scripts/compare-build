@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#
+# Builds the site twice, once from a git ref (default origin/main, the
+# deployed state) and once from the working tree including uncommitted
+# changes, and compares the two public/ trees (scripts/lib/compare_build.py).
+# Made for refactorings that must not change what visitors get, such as
+# moving the design into the theme (tasks/theme-todo.md).
+#
+# Usage: scripts/compare-build [ref]
+# Exit status 0 when both builds are equal, 1 when they differ.
+
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+ref="${1:-origin/main}"
+
+tmp="$(mktemp -d)"
+cleanup() {
+  git worktree remove --force "$tmp/old-src" >/dev/null 2>&1 || true
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
+
+git worktree add --quiet --detach "$tmp/old-src" "$ref"
+# Submodules of the old state, if it has any (the theme, later on).
+git -C "$tmp/old-src" submodule update --init --quiet 2>/dev/null || true
+
+build() {
+  scripts/hugo build --gc --minify --quiet --source "$1" --destination "$2" \
+    --cacheDir "$tmp/cache"
+}
+
+echo "Building $ref ($(git rev-parse --short "$ref")) …"
+build "$tmp/old-src" "$tmp/old"
+echo "Building the working tree …"
+build "$root" "$tmp/new"
+
+python3 -I "$root/scripts/lib/compare_build.py" "$tmp/old" "$tmp/new"

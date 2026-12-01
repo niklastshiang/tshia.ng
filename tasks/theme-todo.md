@@ -8,7 +8,7 @@ zu `main`, außer den in der Task genannten.
 
 ## Phase 1: Umzug
 
-- [ ] **Task 1: `scripts/compare-build`**
+- [x] **Task 1: `scripts/compare-build`**
   - Was: Baut `main` (per `git worktree`) und den Arbeitsstand jeweils nach
     `public/`, rechnet Hashes in Dateinamen und Verweisen heraus und
     vergleicht die beiden Bäume. Gibt die Unterschiede als Diff aus.
@@ -17,6 +17,10 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: Gegenprobe wie beschrieben, danach zurücknehmen.
   - Dateien: `scripts/compare-build`
   - Größe: S · Abhängig von: –
+  - Erledigt 2026-12-01. Vergleicht standardmäßig mit `origin/main` (dem
+    deployten Stand), weil `main` lokal mitwandert. Rechnet auch den
+    Zeitstempel `<updated>` heraus, den ein leerer Atom-Feed aus der Bauzeit
+    nimmt.
 
 - [ ] **Task 2: Theme-Ordner anlegen und alles hineinziehen**
   - Was: `git mv` von `layouts/`, `assets/`, `i18n/`, `data/` und
