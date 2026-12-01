@@ -1,0 +1,22 @@
+# Keeps the pinned actions and the accessibility checker current. The theme
+# itself has no dependencies. Hugo and the container images are pinned in
+# scripts/hugo and scripts/check and are updated by hand.
+#
+# cooldown: a new release has to be a week old before it is proposed, so a
+# compromised release has time to be noticed and pulled.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directory: /tools/pa11y
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
