@@ -204,11 +204,13 @@ zu `main`, außer den in der Task genannten.
 
 ### Checkpoint C
 - [x] Prüfskript des Themes grün
-- [ ] Niklas hat Beispielseite, Texte, README und Bilder gesehen
+- [x] Niklas hat Beispielseite, Texte, README und Bilder gesehen (2026-12-01:
+  neuer Name und neues Foto der Demo, Lila als Farbe, README im Stil von
+  tshia.ng mit „What it can do“)
 
 ## Phase 4: Eigenes Repo und Submodul
 
-- [ ] **Task 11: Repo `niklastshiang/saeksiboii`**
+- [x] **Task 11: Repo `niklastshiang/saeksiboii`**
   - Was: `git subtree split` von `themes/saeksiboii`, Repo anlegen und
     pushen. CI-Workflow mit dem Prüfskript, Workflow für GitHub Pages
     (`baseURL` `https://niklastshiang.github.io/saeksiboii/`), Dependabot,
@@ -219,6 +221,15 @@ zu `main`, außer den in der Task genannten.
   - Dateien: neues Repo
   - Größe: M · Abhängig von: 9, 10 · Braucht von Niklas: Freigabe für Repo,
     Pages und Release
+  - Erledigt 2026-12-01 (Freigabe von Niklas). Repo öffentlich, Pages per
+    Workflow, Dependabot, Release `v1.0.0` auf 32f63cb; CI (check, demo,
+    pages) grün, Demo live. `git subtree` und `git filter-branch` gibt es
+    auf diesem Rechner nicht: Die Historie entstand mit `git commit-tree`
+    aus den Teilbäumen `themes/saeksiboii` jedes Commits, der das Theme
+    ändert (16 Commits, Autor, Datum und Nachricht erhalten; der einzige
+    Merge liegt vor dem Theme). Bis Task 12 wird jeder neue Commit hier
+    genauso übertragen: Teilbaum `HEAD:themes/saeksiboii`, Elternteil
+    `main` des Theme-Repos, Metadaten des Commits.
 
 - [ ] **Task 12: tshia.ng auf das Submodul umstellen**
   - Was: `themes/saeksiboii/` durch das Submodul auf `v1.0.0` ersetzen. CI

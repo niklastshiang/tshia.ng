@@ -63,20 +63,20 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    und den Satz im Fuß. Noch nicht gebaut, braucht eine eigene Spec
    (`SPEC-disable-js.md`). Offen: eigene Titel und Icons oder die der Vorlage,
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
-3. **Theme herauslösen? (Niklas überlegt, 2026-12-01):** „Mein eigenes Theme“
-   auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf dieses Repo
-   (seit 2026-12-01 in `themes/saeksiboii/`, GPL-3.0-or-later). Ob daraus ein eigenständiges
-   Hugo-Theme in eigenem Repo wird, ist offen, siehe `tasks/todo.md`, „Nach V1“.
-   Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
+3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
+   [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
+   Release `v1.0.0`, Demo unter https://niklastshiang.github.io/saeksiboii/.
+   „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt noch auf dieses
+   Repo (`themes/saeksiboii/`, GPL-3.0-or-later). Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
    Claude schreibt die Demo-Texte; Foto und Name der Demo nach Checkpoint C
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
-   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 10 sind
-   erledigt (2026-12-01): Das Theme liegt in `themes/saeksiboii/` mit
-   Beispielseite, eigenem `scripts/check`, README und Screenshots;
-   tshia.ng baut daraus wie vorher. Wartet auf Checkpoint C (Niklas sieht
-   Demo, Texte, README, Bilder) und die Freigabe für Task 11 (eigenes Repo,
-   GitHub Pages, Release).
+   Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 11 sind
+   erledigt (2026-12-01). Bis Task 12 liegt das Theme doppelt: in
+   `themes/saeksiboii/` hier und im eigenen Repo. Jede Änderung hier muss
+   dorthin übertragen werden (Weg in `tasks/theme-todo.md`, Task 11).
+   Als Nächstes: Task 12 (Submodul), dann Task 13 (PR an themes.gohugo.io,
+   braucht Niklas' Freigabe).
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in
