@@ -160,7 +160,8 @@ Extras stehen in i18n und lassen sich überschreiben.
   veröffentlicht sie; `theme.toml` nennt sie als `demosite`.
 - Die Regel „nur eigener Server“ gilt für tshia.ng. Ein späterer Umzug,
   z. B. nach `saeksiboii.tshia.ng`, ändert nur `baseURL`, den Workflow und
-  `demosite`.
+  `demosite`. Niklas will diesen Umzug, wie bei Stickler (2026-12-01);
+  er steht in `tasks/todo.md`, „Nach V1“.
 
 ## Einbindung in tshia.ng
 
@@ -218,9 +219,12 @@ Dieselben Container-Versionen wie in tshia.ng.
 
 ## Releases und Pflege
 
-- Versionen nach SemVer als Git-Tags (`v1.0.0`). themes.gohugo.io liest
-  Metadaten und Bilder aus dem neuesten Release.
-- Ein Bruch in der Konfiguration ist eine neue Hauptversion und steht im
+- Versionen wie bei Stickler: Jedes Release zählt eins hoch und heißt
+  „Release N“ (Niklas, 2026-12-01). Die Tags lauten `vN.0.0` (`v1.0.0`,
+  `v2.0.0`, …), weil Hugo-Module nur Versionen mit drei Zahlen annehmen; ein
+  Tag `v2` würde ignoriert. themes.gohugo.io liest Metadaten und Bilder aus
+  dem neuesten Release.
+- Was eine Seite beim Update ändern muss, steht in den Release-Notes und im
   `CHANGELOG.md`.
 - themes.gohugo.io entfernt Themes ohne Update in 18 Monaten. Dependabot
   und das Anheben der Hugo-Version sorgen ohnehin für Releases; trotzdem

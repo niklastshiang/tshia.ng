@@ -291,3 +291,19 @@ die Änderung ist committet und alle sichtbaren Texte kommen aus `i18n/`.
     Liste von themes.gohugo.io frei (geprüft 2026-12-01).
   - Plan: [theme-plan.md](theme-plan.md), Tasks:
     [theme-todo.md](theme-todo.md) (13 Tasks in fünf Phasen).
+
+- [ ] **Demo von säksiboii auf den eigenen Server, wie Stickler**
+      (gewünscht: Niklas, 2026-12-01)
+  - Was: Die Demo zieht von GitHub Pages nach
+    `https://saeksiboii.tshia.ng`, so wie `stickler.tshia.ng`.
+  - Im Repo `infra` (andere Session, Niklas informieren): DNS-Eintrag,
+    Caddy-Site mit TLS und denselben Sicherheits-Headern, Deploy-Zugang
+    für das Theme-Repo.
+  - Im Theme-Repo: `baseURL` in `exampleSite/hugo.toml`, Deploy per rsync
+    statt Pages im Workflow (wie `site.yml` hier), `demosite` in
+    `theme.toml`, Links in README und Kolophon, `scripts/check` baut die
+    Demo dann ohne Unterpfad (`public/saeksiboii/` → `public/`). Danach
+    Pages abschalten und ein neues Release, damit themes.gohugo.io die
+    neue Adresse liest.
+  - Offen: vor oder nach der Einreichung bei themes.gohugo.io (Task 13)?
+    Davor spart ein Release mit Adresswechsel.
