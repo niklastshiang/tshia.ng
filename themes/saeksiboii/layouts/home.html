@@ -1,9 +1,7 @@
 {{ define "main" }}
-  {{- /* First screen: full-bleed photo with the name and jump links
-         (SPEC-design-r3.md, 2). The text position comes from hero_text. */}}
+  {{- /* First screen: full-bleed photo with the name and jump links. The text position comes from hero_text. */}}
   {{- $photo := false }}{{ with .Params.hero }}{{ $photo = $.Resources.GetMatch . }}{{ end }}
-  {{- /* Without a photo the name stands on the accent colour
-         (SPEC-theme.md, "Konfiguration"). */}}
+  {{- /* Without a photo the name stands on the accent colour. */}}
   {{- /* hero_text places the text on wide screens; hero_text_phone: top
          puts it at the top on phones, for photos that are light at the
          bottom (the default is the bottom). */}}

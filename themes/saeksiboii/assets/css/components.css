@@ -22,7 +22,7 @@
   color: var(--orange);
 }
 
-/* Monospace only for small things: status, date, tags, "New!" (ADR 0006).
+/* Monospace only for small things: status, date, tags, "New!".
    Only the regular weight is loaded, so no faux bold. */
 .badge,
 .project-meta,
@@ -197,7 +197,7 @@
   outline-color: var(--on-orange);
 }
 
-/* Blog list: dark rounded rows (ADR 0002). */
+/* Blog list: dark rounded rows. */
 
 .post-list {
   display: flex;

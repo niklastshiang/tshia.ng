@@ -1,4 +1,4 @@
-/* Extra "print_note" (SPEC-theme.md, "Extras"): a line at the end of a
+/* Extra "print_note": a line at the end of a
    printed page. The text comes from i18n (print_note) through the body's
    data-print-note attribute. */
 @media print {

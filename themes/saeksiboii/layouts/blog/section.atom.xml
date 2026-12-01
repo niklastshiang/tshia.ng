@@ -1,4 +1,4 @@
-{{- /* Atom feed of the blog per language (SPEC.md, RSS), beside the RSS feed of
+{{- /* Atom feed of the blog per language, beside the RSS feed of
        section.rss.xml and with the same entries. */ -}}
 {{- $title := printf "Blog · %s" site.Title -}}
 {{- $pages := .Pages.ByDate.Reverse -}}

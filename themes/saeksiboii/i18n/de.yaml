@@ -43,7 +43,7 @@ not_found_text: Diese Seite gibt es nicht (mehr).
 back_home: Zur Startseite
 counter_alt: "Besucherzähler: {{ .n }}"
 terminal_footer: Kein JavaScript, keine Cookies, nur Text.
-terminal_other: "English: curl tshia.ng/en/ · Im Browser: https://tshia.ng/"
+terminal_browser: "Im Browser"
 print_note: "Du druckst Websites aus? Okay? ಠ_ಠ"
 feed_what: "Das ist ein Feed. Was ist RSS?"
 feed_explain: "Ein Abo ohne Konto: Kopiere die Adresse dieser Seite in einen Feedreader, etwa NetNewsWire, Feedly oder Thunderbird. Neue Beiträge kommen dann von allein zu dir. Kein Algorithmus, keine Werbung, kein Newsletter."

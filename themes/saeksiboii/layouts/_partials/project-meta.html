@@ -1,5 +1,5 @@
 {{- /* Kind, status and year of a project. A new kind only needs an i18n
-       entry kind_<kind> with one/other (SPEC.md, "Projekte"). */ -}}
+       entry kind_<kind> with one/other. */ -}}
 <p class="project-meta">
   <span>{{ T (printf "kind_%s" .Params.kind) 1 }}</span>
   {{- with .Params.status }} · <span class="project-meta__status">{{ T (printf "status_%s" .) }}</span>{{ end }}

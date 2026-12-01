@@ -1,4 +1,4 @@
-{{- /* Tags of a post as links to their tag pages (SPEC-design-r3.md, 7). */ -}}
+{{- /* Tags of a post as links to their tag pages. */ -}}
 {{- with .GetTerms "tags" }}
 <ul class="post-tags" aria-label="{{ T "tags" }}">
   {{- range . }}

@@ -1,7 +1,7 @@
 {{- /*
   The projects of the current language, in display order: the highlighted
-  project first, then by weight (SPEC-design-r3.md, "Hervorgehobenes
-  Projekt"). Fails the build if more than one project has highlight: true.
+  project first, then by weight. Fails the build if more than one project
+  has highlight: true.
 */ -}}
 {{- $all := where site.RegularPages "Type" "projects" -}}
 {{- $highlighted := where $all "Params.highlight" true -}}

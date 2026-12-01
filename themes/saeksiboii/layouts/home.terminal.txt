@@ -1,12 +1,17 @@
-{{- /* tshia.ng for the terminal (SPEC.md, "Terminal"): `curl tshia.ng` gets
-       this text with ANSI colours instead of the HTML; the server picks it by
-       the User-Agent (infra, sites.yml, curl). Plain text, one file per
-       language: /terminal.txt and /en/terminal.txt. */ -}}
+{{- /* The start page for the terminal: `curl example.org` gets this text
+       with ANSI colours instead of the HTML, when the web server picks it by
+       the User-Agent (README, "Extras"). Plain text, one file per language:
+       /terminal.txt, /<lang>/terminal.txt. The accent is params.colors.accent
+       (a hex value), orange by default. */ -}}
 {{- $e := "\x1b" -}}
-{{- $o := printf "%s[1;38;2;232;135;58m" $e -}}
+{{- $hex := strings.TrimPrefix "#" ((site.Params.colors | default dict).accent | default "#e8873a") -}}
+{{- $rgb := slice 232 135 58 -}}
+{{- if eq (len $hex) 6 }}{{ $rgb = slice (int (printf "0x%s" (substr $hex 0 2))) (int (printf "0x%s" (substr $hex 2 2))) (int (printf "0x%s" (substr $hex 4 2))) }}{{ end -}}
+{{- $accent := delimit $rgb ";" -}}
+{{- $o := printf "%s[1;38;2;%sm" $e $accent -}}
 {{- $b := printf "%s[1m" $e -}}
 {{- $d := printf "%s[2m" $e -}}
-{{- $u := printf "%s[4;38;2;232;135;58m" $e -}}
+{{- $u := printf "%s[4;38;2;%sm" $e $accent -}}
 {{- $r := printf "%s[0m" $e -}}
 {{- define "_partials/inline/terminal-rule.txt" }}{{ .d }}── {{ .r }}{{ .b }}{{ .title }}{{ .r }} {{ .d }}{{ strings.Repeat (sub 62 (strings.RuneCount .title)) "─" }}{{ .r }}{{ end -}}
 {{- $style := dict "d" $d "b" $b "r" $r }}
@@ -62,5 +67,13 @@
 {{- end }}{{ end }}
 
   {{ $d }}{{ T "terminal_footer" }}{{ $r }} {{ $o }}/ᐠ. .ᐟ\ฅ{{ $r }}
-  {{ $d }}{{ T "terminal_other" }}{{ $r }}
+{{- /* The other languages for curl, then the address for a browser. */}}
+{{- $other := slice }}
+{{- range hugo.Sites }}{{ if ne .Language.Lang site.Language.Lang }}
+  {{- $u := .Home.Permalink | strings.TrimPrefix "https://" | strings.TrimPrefix "http://" }}
+  {{- if eq .Home.RelPermalink "/" }}{{ $u = strings.TrimSuffix "/" $u }}{{ end }}
+  {{- $other = $other | append (printf "%s: curl %s" .Language.Label $u) }}
+{{- end }}{{ end }}
+{{- $other = $other | append (printf "%s: %s" (T "terminal_browser") site.Home.Permalink) }}
+  {{ $d }}{{ delimit $other " · " }}{{ $r }}
 

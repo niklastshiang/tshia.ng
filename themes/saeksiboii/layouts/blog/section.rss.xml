@@ -1,4 +1,4 @@
-{{- /* Blog feed per language (SPEC.md, RSS). Based on Hugo's built-in
+{{- /* Blog feed per language. Based on Hugo's built-in
        template, with a title that works in both languages. */ -}}
 {{- $title := printf "Blog · %s" site.Title -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}

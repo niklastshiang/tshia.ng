@@ -1,4 +1,4 @@
-/* Printing (SPEC.md, "Druck"): light colours whatever the screen shows, no
+/* Printing: light colours whatever the screen shows, no
    navigation or buttons. The note at the end of the page is the extra
    print_note (extras/print-note.css). */
 @media print {

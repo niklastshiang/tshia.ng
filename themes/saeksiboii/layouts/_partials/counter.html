@@ -1,4 +1,4 @@
-{{- /* The made-up visitor counter in the footer (SPEC.md, "Besucherzähler"),
+{{- /* The made-up visitor counter in the footer,
        shown when the site sets params.counter to the number to show. */ -}}
 {{- $n := site.Params.counter -}}
 {{- $svg := resources.Get "counter.svg" | resources.ExecuteAsTemplate "counter.svg" (dict "n" $n) | minify | fingerprint -}}

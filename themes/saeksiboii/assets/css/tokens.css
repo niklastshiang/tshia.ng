@@ -1,6 +1,6 @@
 /*
- * Design tokens. Dark is the lead scheme (ADR 0002), light overrides only
- * the colours (ADR 0003). Without a system preference the page is dark.
+ * Design tokens. Dark is the lead scheme, light overrides only
+ * the colours. Without a system preference the page is dark.
  */
 :root {
   color-scheme: dark light;
@@ -22,10 +22,10 @@
   --on-photo: #f3ede6;
 
   --font: "Unbounded", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
-  /* Running text (ADR 0004). Headings, navigation, buttons and card titles
+  /* Running text. Headings, navigation, buttons and card titles
      use --font. */
   --font-text: "Figtree", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
-  /* Small things: status, date, tags, "New!", kaomojis (ADR 0006). */
+  /* Small things: status, date, tags, "New!", kaomojis. */
   --font-mono: "Space Mono", ui-monospace, monospace;
 
   --space: 1rem;

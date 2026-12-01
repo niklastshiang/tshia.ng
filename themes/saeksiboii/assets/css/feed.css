@@ -1,5 +1,4 @@
-{{- /* The look of the blog's feeds when someone opens one in a browser
-       (SPEC.md, RSS): an XML stylesheet, no XSLT and no JavaScript. Executed
+{{- /* The look of the blog's feeds when someone opens one in a browser: an XML stylesheet, no XSLT and no JavaScript. Executed
        as a template once per language (layouts/_partials/feed-css.html);
        fonts.css and tokens.css come before it. */ -}}
 {{- /* The words come from i18n, quoted as CSS strings. */ -}}

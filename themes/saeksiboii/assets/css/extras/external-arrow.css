@@ -1,5 +1,5 @@
-/* Extra "external_arrow" (SPEC-theme.md, "Extras"). */
-/* Links that leave the site get an arrow (Niklas, 2026-11-19). Internal
+/* Extra "external_arrow". */
+/* Links that leave the site get an arrow. Internal
    links are relative, so the scheme tells them apart. The arrow is an empty
    inline box with padding, painted with gradients: it cannot wrap away from
    the last word, is not underlined and takes the link's colour. The font

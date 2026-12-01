@@ -1,6 +1,6 @@
 <header class="site-header">
   {{- /* On the home page the photo carries the name and jump links, so the
-         header only keeps the language switch (ADR 0002, first screen). */}}
+         header only keeps the language switch. */}}
   {{- if not .IsHome }}
   <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
   {{- with site.Menus.main }}

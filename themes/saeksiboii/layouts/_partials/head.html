@@ -60,12 +60,16 @@
 {{- if partial "extra.html" "external_arrow" }}{{ $css = $css | append "css/extras/external-arrow.css" }}{{ end -}}
 {{- $css = $css | append (slice "css/layout.css" "css/components.css" "css/print.css") -}}
 {{- if partial "extra.html" "print_note" }}{{ $css = $css | append "css/extras/print-note.css" }}{{ end -}}
-{{- /* The site's own CSS comes last, so it can change tokens and rules
-       (SPEC-theme.md, "Farben"). The theme has none. */ -}}
+{{- /* The site's own CSS comes last, so it can change tokens and rules. The theme has none. */ -}}
 {{- with resources.Get "css/custom.css" }}{{ $css = $css | append "css/custom.css" }}{{ end -}}
-{{- $css = apply $css "resources.Get" "." -}}
-{{- with partial "colors-css.html" . }}{{ $css = first 2 $css | append . | append (after 2 $css) }}{{ end -}}
-{{- $css = $css | resources.Concat "css/site.css" | minify | fingerprint }}
+{{- /* The site's colours (params.colors) right after the tokens. */ -}}
+{{- $colors := partial "colors-css.html" . -}}
+{{- $res := slice -}}
+{{- range $css }}
+  {{- $res = $res | append (resources.Get .) }}
+  {{- if and (eq . "css/tokens.css") $colors }}{{ $res = $res | append $colors }}{{ end }}
+{{- end -}}
+{{- $css = $res | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">

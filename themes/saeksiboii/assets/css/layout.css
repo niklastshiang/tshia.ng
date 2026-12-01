@@ -258,7 +258,7 @@ main > article ul,
   font-weight: 500;
 }
 
-/* The blog's feeds as buttons under the blog's intro (SPEC.md, RSS). */
+/* The blog's feeds as buttons under the blog's intro. */
 .buttons.feed {
   margin-top: 24px;
 }
@@ -273,7 +273,7 @@ main > article ul,
 }
 
 /* Phones: the portrait crop fills the screen, name and links stay on the
-   photo at the bottom (Niklas, 2026-11-19, replaces "text below"). */
+   photo at the bottom. */
 @media (max-width: 720px) {
   .hero {
     height: 100vh;
@@ -304,7 +304,7 @@ main > article ul,
   }
 }
 
-/* The made-up visitor counter, in the style of 1999 (SPEC.md). */
+/* The made-up visitor counter, in the style of 1999. */
 .counter {
   display: flex;
   flex-wrap: wrap;
@@ -323,7 +323,7 @@ main > article ul,
   white-space: nowrap;
 }
 
-/* Home page without a photo (SPEC-theme.md, "Konfiguration"): the name and
+/* Home page without a photo: the name and
    jump links stand on the accent colour, the hero only as tall as its
    text. After the phone rules, so it wins over them. */
 .hero--plain {
