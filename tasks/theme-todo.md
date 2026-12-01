@@ -124,7 +124,7 @@ zu `main`, außer den in der Task genannten.
 
 ## Phase 3: Beispielseite, Prüfungen, Bilder
 
-- [ ] **Task 7: Beispielseite**
+- [x] **Task 7: Beispielseite**
   - Was: `themes/saeksiboii/exampleSite/` mit eigener `hugo.toml` (Englisch
     zuerst, Deutsch daneben), Startfoto „Into the Light“ (CC0), drei
     Projekten (eins hervorgehoben, eins mit Galerie, eins ohne Bild), drei
@@ -135,6 +135,15 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: Build, Sichtprüfung in Hell und Dunkel, Screenshots für Niklas.
   - Dateien: `themes/saeksiboii/exampleSite/**`
   - Größe: M · Abhängig von: 3, 4, 5, 6
+  - Erledigt 2026-12-01. Jane Doe mit Pocket Synth (App, hervorgehoben,
+    Galerie), Field Notes (Buch, Cover), Night Owl (Website, ohne Bild),
+    drei Posts, Jetzt, Werkzeuge, Kolophon mit Bildnachweis; Englisch und
+    Deutsch. Screenshots und Icon als SVG erzeugt, Post-Bild aus dem
+    Startfoto. Das Theme bringt jetzt Standard-Favicons mit (oranges
+    Quadrat), die eine Seite mit eigenen überschreibt. Unterwegs dazu:
+    Projektstatus mit englischen Schlüsseln, `hero_focus` für den
+    Handy-Ausschnitt, einstellbare Farben (`params.colors`, Niklas'
+    Wunsch).
 
 - [ ] **Task 8: Prüfskript des Themes**
   - Was: `themes/saeksiboii/scripts/hugo` (gepinnt) und `scripts/check`

@@ -5,3 +5,6 @@
 /tools/pa11y/node_modules/
 /tools/lighthouse/node_modules/
 /.lighthouse/
+/themes/saeksiboii/exampleSite/public/
+/themes/saeksiboii/exampleSite/resources/_gen/
+/themes/saeksiboii/exampleSite/.hugo_build.lock

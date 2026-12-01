@@ -1,0 +1,57 @@
+# Demo site of the theme säksiboii. Build it from this folder with
+#   hugo server --themesDir ../..
+# The texts are made up; the start photo is "Into the Light" by Chris B,
+# CC0 (see the colophon page).
+baseURL = "https://niklastshiang.github.io/saeksiboii/"
+title = "Jane Doe"
+theme = "saeksiboii"
+themesDir = "../.."
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+# Tags have one page each, there is no overview of all tags.
+disableKinds = ["taxonomy"]
+enableRobotsTXT = true
+
+[languages]
+  [languages.en]
+    weight = 1
+    locale = "en-US"
+    label = "English"
+    [languages.en.params]
+      description = "Jane Doe makes small apps and writes books. This is the demo of the Hugo theme säksiboii."
+  [languages.de]
+    weight = 2
+    locale = "de-DE"
+    label = "Deutsch"
+    [languages.de.params]
+      description = "Jane Doe baut kleine Apps und schreibt Bücher. Das ist die Demo des Hugo-Themes säksiboii."
+
+[params]
+  author = "Jane Doe"
+  # The page linked as "Now" from the start page.
+  now = "/now"
+  # The made-up visitor counter in the footer; leave it out for none.
+  counter = 1337
+
+  # Footer and JSON-LD sameAs. icon names a mark in the theme's data/icons.yaml.
+  [[params.profiles]]
+    name = "Mastodon"
+    icon = "mastodon"
+    url = "https://mastodon.example/@jane"
+  [[params.profiles]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.example/jane"
+
+# Hugo takes [outputs] only from the site, not from the theme.
+[outputs]
+  home = ["html", "rss"]
+  term = ["html"]
+
+# An Atom feed beside RSS for the blog.
+[[cascade]]
+  outputs = ["html", "rss", "atom"]
+  [cascade.target]
+    kind = "section"
+    path = "/blog"
