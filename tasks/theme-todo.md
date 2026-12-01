@@ -135,6 +135,11 @@ zu `main`, außer den in der Task genannten.
   - Prüfen: Build, Sichtprüfung in Hell und Dunkel, Screenshots für Niklas.
   - Dateien: `themes/saeksiboii/exampleSite/**`
   - Größe: M · Abhängig von: 3, 4, 5, 6
+  - Nach Checkpoint C (Niklas, 2026-12-01): statt Jane Doe heißt die Demo
+    „Mister Säksiboii“, Startfoto „Elegant man near a red wall“ von Ayo
+    Ogunseinde (CC0), Text rechts unten, `hero_focus: 0.25`, auf Telefonen
+    oben. Die Bilder für themes.gohugo.io schneiden die Startseite jetzt ab
+    200 px aus, damit der Name drauf ist.
   - Erledigt 2026-12-01. Jane Doe mit Pocket Synth (App, hervorgehoben,
     Galerie), Field Notes (Buch, Cover), Night Owl (Website, ohne Bild),
     drei Posts, Jetzt, Werkzeuge, Kolophon mit Bildnachweis; Englisch und

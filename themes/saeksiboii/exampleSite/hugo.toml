@@ -1,9 +1,9 @@
 # Demo site of the theme säksiboii. Build it from this folder with
 #   hugo server --themesDir ../..
-# The texts are made up; the start photo is "Into the Light" by Chris B,
-# CC0 (see the colophon page).
+# The texts are made up; the start photo is "Elegant man near a red wall"
+# by Ayo Ogunseinde, CC0 (see the colophon page).
 baseURL = "https://niklastshiang.github.io/saeksiboii/"
-title = "Jane Doe"
+title = "Mister Säksiboii"
 theme = "saeksiboii"
 themesDir = "../.."
 
@@ -19,16 +19,16 @@ enableRobotsTXT = true
     locale = "en-US"
     label = "English"
     [languages.en.params]
-      description = "Jane Doe makes small apps and writes books. This is the demo of the Hugo theme säksiboii."
+      description = "Mister Säksiboii makes small apps and writes books. This is the demo of the Hugo theme säksiboii."
   [languages.de]
     weight = 2
     locale = "de-DE"
     label = "Deutsch"
     [languages.de.params]
-      description = "Jane Doe baut kleine Apps und schreibt Bücher. Das ist die Demo des Hugo-Themes säksiboii."
+      description = "Mister Säksiboii baut kleine Apps und schreibt Bücher. Das ist die Demo des Hugo-Themes säksiboii."
 
 [params]
-  author = "Jane Doe"
+  author = "Mister Säksiboii"
   # The page linked as "Now" from the start page.
   now = "/now"
   # The made-up visitor counter in the footer; leave it out for none.
@@ -38,11 +38,11 @@ enableRobotsTXT = true
   [[params.profiles]]
     name = "Mastodon"
     icon = "mastodon"
-    url = "https://mastodon.example/@jane"
+    url = "https://mastodon.example/@saeksiboii"
   [[params.profiles]]
     name = "GitHub"
     icon = "github"
-    url = "https://github.example/jane"
+    url = "https://github.example/saeksiboii"
 
 # Hugo takes [outputs] only from the site, not from the theme.
 [outputs]

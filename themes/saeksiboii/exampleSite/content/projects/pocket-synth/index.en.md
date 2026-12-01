@@ -18,7 +18,7 @@ links:
     url: "https://pocket-synth.example/download"
     card: true
   - label: "Source code"
-    url: "https://github.example/jane/pocket-synth"
+    url: "https://github.example/saeksiboii/pocket-synth"
 gallery:
   - src: shot-1.png
     alt: "Pocket Synth with four orange knobs above a small keyboard"

@@ -24,9 +24,10 @@ podman run --rm --network none --user root -e PUPPETEER_CACHE_DIR=/home/pptruser
          sleep 1
          node /checks/theme_shots.js'
 
-# Left the start page on a desktop (its first 1000 of 1400 px: name, photo
-# and figure), right the projects on a phone; taken at twice the size.
-magick \( "$tmp/out/home-dark.png" -crop 2000x2000+0+0 +repage -filter Lanczos -resize 1000x1000 \) \
+# Left the start page on a desktop (1000 of its 1400 px, from 200 on: the
+# face and the name to its right), right the projects on a phone; taken at
+# twice the size.
+magick \( "$tmp/out/home-dark.png" -crop 2000x2000+400+0 +repage -filter Lanczos -resize 1000x1000 \) \
   \( "$tmp/out/projects-phone.png" -filter Lanczos -resize 500x1000 \) \
   +append -strip images/screenshot.png
 magick images/screenshot.png -filter Lanczos -resize 900x600 -strip images/tn.png

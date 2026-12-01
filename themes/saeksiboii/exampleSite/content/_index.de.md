@@ -1,15 +1,15 @@
 ---
 title: "Hallo!"
 hero: hero.jpg
-hero_alt: "Eine kleine Gestalt geht aus einem dunklen Tunnel in hellen Nebel"
-hero_text: left-bottom
-hero_focus: 0.63
+hero_alt: "Ein Mann in dunklem Anzug und mit Sonnenbrille schaut zur Seite, vor einer dunkelroten Wand"
+hero_text: right-bottom
+hero_focus: 0.25
 hero_text_phone: top
 build:
   publishResources: false
 ---
 
-## Hi, ich bin Jane
+## Hi, ich bin Mister Säksiboii
 
 Ich baue kleine Apps, die eine Sache gut können, und schreibe Bücher über
 das, was ich dabei lerne.

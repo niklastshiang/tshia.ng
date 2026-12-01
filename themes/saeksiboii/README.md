@@ -6,7 +6,7 @@ requests to anyone else. Light and dark follow the system setting.
 
 **Demo:** <https://niklastshiang.github.io/saeksiboii/>
 
-![The demo's start page: a figure walks out of a dark tunnel, the name Jane Doe on the left](https://raw.githubusercontent.com/niklastshiang/saeksiboii/main/images/screenshot.png)
+![The demo's start page: a man in a suit and sunglasses in front of a dark red wall, the name Mister Säksiboii on the right](https://raw.githubusercontent.com/niklastshiang/saeksiboii/main/images/screenshot.png)
 
 The theme comes from [tshia.ng](https://tshia.ng), the site of Niklas
 Tshiang Tshiananga, where it was built and where it still runs.
@@ -64,7 +64,7 @@ into your `hugo.toml` (the demo's
 
 ```toml
 baseURL = "https://example.org/"
-title = "Jane Doe"          # shown big on the start page, one word per line
+title = "Mister Säksiboii"  # shown big on the start page, one word per line
 theme = "saeksiboii"
 
 # Tags have one page each; there is no overview of all tags.
@@ -83,7 +83,7 @@ enableRobotsTXT = true
     path = "/blog"
 
 [params]
-  author = "Jane Doe"
+  author = "Mister Säksiboii"
   description = "One sentence about you, for search engines and link previews."
   now = "/now"              # a page linked as "Now" from the start page; leave out for none
 
@@ -92,7 +92,7 @@ enableRobotsTXT = true
   [[params.profiles]]
     name = "Mastodon"
     icon = "mastodon"
-    url = "https://mastodon.example/@jane"
+    url = "https://mastodon.example/@saeksiboii"
 ```
 
 Each profile link has `rel="me"`, which lets Mastodon verify your site.
@@ -264,7 +264,11 @@ Not covered, each under its own terms:
 - **Fonts** in `static/fonts/`: Unbounded, Figtree and Space Mono, SIL Open
   Font License 1.1 (texts next to the files).
 - **Icons** in `data/icons.yaml`: [Simple Icons](https://simpleicons.org), CC0.
-- **Demo photo** `exampleSite/content/hero.jpg`: "Into the Light" by Chris B,
+- **Demo photos**: `exampleSite/content/hero.jpg` is "Elegant man near a red
+  wall" by Ayo Ogunseinde,
   [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elegant_man_near_a_red_wall_(Unsplash).jpg);
+  `exampleSite/content/blog/small-apps/tunnel.jpg` is cut from "Into the
+  Light" by Chris B, CC0, via
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Into_the_Light_(Unsplash).jpg).
   Everything else in the demo was made for it and is under the GPL.

@@ -134,13 +134,17 @@ Extras stehen in i18n und lassen sich überschreiben.
   geprüft sind. Die Demo-Texte schreibt Claude, neutral und in beiden
   Sprachen (Niklas, 2026-12-01). Die Regel „Niklas schreibt alle Texte“
   gilt für tshia.ng, nicht für die Beispielseite.
-- Startfoto: „Into the Light“ von Chris B (scorpkris), CC0, 4288×2848,
-  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Into_the_Light_(Unsplash).jpg),
-  ursprünglich [Unsplash](https://unsplash.com/photos/RXWgx93tz8w) vom
-  2017-03-27, als Unsplash noch CC0 verwendete. Eine Silhouette im
-  Tunnelausgang, keine erkennbare Person. Herkunft und Lizenz stehen im
-  README; die Kontrastprüfung muss für den gewählten Platz des Textes grün
-  sein.
+- Startfoto: „Elegant man near a red wall“ von Ayo Ogunseinde
+  (armedshutter), CC0, 5760×3840,
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elegant_man_near_a_red_wall_(Unsplash).jpg),
+  ursprünglich [Unsplash](https://unsplash.com/photos/2Lm_Hb8sH4s) vom
+  2016-05-31, als Unsplash noch CC0 verwendete. Ein Mann in Anzug und mit
+  Sonnenbrille vor einer dunkelroten Wand, passend zum Namen des Themes;
+  die erfundene Person der Demo heißt „Mister Säksiboii“ (Niklas,
+  2026-12-01, statt „Into the Light“ und Jane Doe). Das Bild zum Post
+  über kleine Apps bleibt ein Ausschnitt aus „Into the Light“ von Chris B,
+  CC0. Herkunft und Lizenz stehen im README und im Kolophon der Demo; die
+  Kontrastprüfung muss für den gewählten Platz des Textes grün sein.
 - Inhalt: Startseite mit frei lizenziertem Foto, drei Projekte (eins
   hervorgehoben, eins mit Galerie, eins ohne Bild), drei Blogposts mit Tags,
   eine Jetzt-Seite, eine einfache Seite.

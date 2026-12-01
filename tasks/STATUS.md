@@ -69,7 +69,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Hugo-Theme in eigenem Repo wird, ist offen, siehe `tasks/todo.md`, „Nach V1“.
    Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
    beantwortet (Name `saeksiboii`, GPL wie ADR 0007, Demo auf GitHub Pages,
-   Claude schreibt die Demo-Texte, Foto „Into the Light“, CC0). Plan und
+   Claude schreibt die Demo-Texte; Foto und Name der Demo nach Checkpoint C
+   geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 10 sind
    erledigt (2026-12-01): Das Theme liegt in `themes/saeksiboii/` mit
    Beispielseite, eigenem `scripts/check`, README und Screenshots;
