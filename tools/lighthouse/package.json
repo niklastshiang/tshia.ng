@@ -2,6 +2,6 @@
   "private": true,
   "description": "Lighthouse for scripts/lighthouse, run inside the puppeteer container. Not part of the site.",
   "dependencies": {
-    "lighthouse": "13.6.0"
+    "lighthouse": "13.7.0"
   }
 }
