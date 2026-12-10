@@ -36,7 +36,7 @@ enableRobotsTXT = true
   # Linked from the start page and the terminal version.
   now = "/jetzt"
   # The made-up visitor counter in the footer: nothing is counted (SPEC.md).
-  counter = 42
+  counter = 666
 
   # Footer and JSON-LD sameAs, in this order (SPEC.md, "Inhalte für V1").
   # An entry without url is left out. `icon` names a mark in data/icons.yaml.
@@ -44,6 +44,10 @@ enableRobotsTXT = true
     name = "Mastodon"
     icon = "mastodon"
     url = "https://mastodon.social/@niklastshiang"
+  [[params.profiles]]
+    name = "Bluesky"
+    icon = "bluesky"
+    url = "https://bsky.app/profile/niklastshiang.bsky.social"
   [[params.profiles]]
     name = "Signal"
     icon = "signal"

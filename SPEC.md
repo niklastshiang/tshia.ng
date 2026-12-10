@@ -455,9 +455,9 @@ gelesen am 2026-11-28):
 
 - **Projekte:** Stickler (App), Menschen halten für Anfänger (Buch, Text folgt,
   bis dahin mit `draft: true` ausgeblendet, 2026-11-26).
-- **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Mastodon, Signal,
+- **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Mastodon, Bluesky, Signal,
   Telegram, GitHub, im Footer jeweils mit Icon vor dem Namen. (Codeberg entfällt,
-  2026-11-19; Mastodon dazu, 2026-11-29.) Jeder Link trägt `rel="me"`; damit
+  2026-11-19; Mastodon dazu, 2026-11-29; Bluesky dazu, 2026-12-10.) Jeder Link trägt `rel="me"`; damit
   bestätigt Mastodon die Website im Profil mit einem grünen Haken.
 
 ## Lizenz
