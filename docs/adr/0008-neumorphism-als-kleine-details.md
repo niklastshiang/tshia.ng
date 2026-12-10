@@ -1,6 +1,6 @@
 # ADR 0008: Neumorphism als kleine Details
 
-- Status: accepted
+- Status: superseded by [ADR 0010](0010-neumorphism-wieder-raus.md) (2026-12-10)
 - Date: 2026-12-10
 - Decided by: Niklas
 - Bezug: [ADR 0002](0002-design-r3.md), [ADR 0003](0003-hell-und-dunkel.md), [ADR 0007](0007-lizenz-theme.md)

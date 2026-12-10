@@ -65,7 +65,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
-   neuestes Release 4 (`v4.0.0`, 2026-12-10), Demo unter
+   neuestes Release 5 (`v5.0.0`, 2026-12-10), Demo unter
    https://saeksiboii.tshia.ng/. Versionen zählen wie bei
    Stickler eins hoch (Tags `vN.0.0`).
    „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
@@ -75,7 +75,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
-   `themes/saeksiboii`, seit 2026-12-10 auf `v4.0.0`; Änderungen am Theme gehören
+   `themes/saeksiboii`, seit 2026-12-10 auf `v5.0.0`; Änderungen am Theme gehören
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
    Klonen mit `git clone --recurse-submodules`. Task 13: PR
    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an
@@ -86,6 +86,11 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    seitdem das Bluesky-Profil, den Zähler 666 und Sticklers neues Icon. Offen:
    Niklas schaltet GitHub Pages für die alte Demo-Adresse ab. Offene Idee: ein
    Telegram-Kanal, eigenes Projekt „Taaada“ außerhalb dieses Repos.
+   **Neumorphism wieder raus (Niklas, 2026-12-10):**
+   [ADR 0010](../docs/adr/0010-neumorphism-wieder-raus.md), Release 5 des
+   Themes (`v5.0.0`, Aufhänger von Niklas: „This was a short trial: it's flat
+   again“). Bluesky-Icon, Code-Blöcke und Projektfarben
+   bleiben. Der Zähler bleibt Text, jetzt in einer flachen Anzeige (Niklas).
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in
