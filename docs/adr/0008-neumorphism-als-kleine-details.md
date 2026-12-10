@@ -25,7 +25,7 @@ Die zwölf Details:
 
 1. Zweitrangige Buttons: erhaben, unter Zeiger und Druck eingedrückt, Text in Akzentfarbe.
 2. Hauptbuttons: Orange bleibt, mit Lichtkante oben links und Schattenkante unten rechts; beim Druck eingedrückt. Auf der Orange-Karte dunkel.
-3. Projektbilder: Screenshot in eingedrücktem Rahmen, kleines Icon auf erhabenem Plättchen, Cover ohne Galerie und auf der Projektseite in einer eingedrückten Mulde.
+3. Projektbilder: kleines Icon auf erhabenem Plättchen, Cover ohne Galerie und auf der Projektseite in einer eingedrückten Mulde. Der Screenshot auf der Karte bleibt flach: Niklas hat den eingedrückten Rahmen am 2026-12-10 wieder herausgenommen, weil es zu viel war.
 4. Tags: eingedrückte Pillen ohne Akzentring.
 5. Blogzeilen: unter dem Zeiger eingedrückt statt Farbwechsel; Vorschaubild in eingedrücktem Rahmen.
 6. Besucherzähler: Text statt Pixelbild, sechsstellig in einer eingedrückten Anzeige.

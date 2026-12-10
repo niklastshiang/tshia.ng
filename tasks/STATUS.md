@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-12-01.
+Zuletzt aktualisiert: 2026-12-10.
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -65,8 +65,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
-   neuestes Release 2 (`v2.0.0`, Übersicht aller Tags), Demo unter
-   https://niklastshiang.github.io/saeksiboii/. Versionen zählen wie bei
+   neuestes Release 3 (`v3.0.0`, 2026-12-10), Demo unter
+   https://saeksiboii.tshia.ng/. Versionen zählen wie bei
    Stickler eins hoch (Tags `vN.0.0`).
    „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
    das Theme-Repo (GPL-3.0-or-later). Spec: `SPEC-theme.md`, Niklas hat die acht Fragen am 2026-12-01
@@ -75,11 +75,17 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
-   `themes/saeksiboii` auf `v2.0.0`; Änderungen am Theme gehören ab jetzt
+   `themes/saeksiboii`, seit 2026-12-10 auf `v3.0.0`; Änderungen am Theme gehören
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
    Klonen mit `git clone --recurse-submodules`. Task 13: PR
    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an
    themes.gohugo.io ist offen und wartet auf die Maintainer.
+   **Release 3 des Themes (2026-12-10):** kleine Neumorphismus-Details nach
+   [ADR 0008](../docs/adr/0008-neumorphism-als-kleine-details.md), Zähler als
+   Textanzeige, Bluesky-Icon, Code-Blöcke mit Innenabstand. Die Website zeigt
+   seitdem das Bluesky-Profil, den Zähler 666 und Sticklers neues Icon. Offen:
+   Niklas schaltet GitHub Pages für die alte Demo-Adresse ab. Offene Idee: ein
+   Telegram-Kanal, eigenes Projekt „Taaada“ außerhalb dieses Repos.
 
 4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in
@@ -105,6 +111,10 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    einer eigenen Seite, die ihn erklärt: erfundene Zahl, gezählt wird nichts,
    keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
    neben dem Zähler ist dafür entfallen.
+
+7. **Projektfarben von Stickler für die Unterseite anpassen (Niklas,
+   2026-12-10, geplant für Release 4):** Welche Farben es werden sollen, muss
+   Niklas noch sagen; bis dahin nichts ändern.
 
 ## Bekannte Platzhalter und Lücken
 
