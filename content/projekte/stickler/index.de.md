@@ -9,6 +9,13 @@ image: showcase.png
 weight: 10
 featured: true
 highlight: true
+# The colours of stickler.tshia.ng: night blue with white text, and the blue
+# text on light and on dark backgrounds.
+colors:
+  accent: "#183a63"
+  on_accent: "#ffffff"
+  accent_light: "#1a5fb4"
+  accent_dark: "#99c1f1"
 # Only the processed variants go to public/, not the original PNGs.
 build:
   publishResources: false

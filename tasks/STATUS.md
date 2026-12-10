@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-12-10.
+Zuletzt aktualisiert: 2026-12-10 (Projektfarben in Arbeit).
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -112,9 +112,15 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    keine Cookies, keine IP-Adressen. Den Text schreibt Niklas. Der kurze Satz
    neben dem Zähler ist dafür entfallen.
 
-7. **Projektfarben von Stickler für die Unterseite anpassen (Niklas,
-   2026-12-10, geplant für Release 4):** Welche Farben es werden sollen, muss
-   Niklas noch sagen; bis dahin nichts ändern.
+7. **Projektfarben von Stickler (Niklas, 2026-12-10, Release 4 des Themes):**
+   Entschieden, [ADR 0009](../docs/adr/0009-eigene-farben-pro-projekt.md):
+   Stickler bekommt die Farben von stickler.tshia.ng (Nachtblau `#183a63`,
+   Text `#ffffff`, Akzenttext hell `#1a5fb4`, dunkel `#99c1f1`) auf der ganzen
+   Projektseite samt Rahmen und auf seiner Karte. Alles andere bleibt
+   orange. Dafür gibt es im Theme einen vierten Wert `accent_dark`.
+   **In Arbeit auf dem Zweig `claude/project-colors`** (Site und Theme,
+   nicht committet, nicht veröffentlicht). Offen: Niklas prüft den Diff, dann
+   Theme-Release 4 und das Submodul darauf setzen.
 
 ## Bekannte Platzhalter und Lücken
 

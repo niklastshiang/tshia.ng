@@ -9,6 +9,13 @@ image: showcase.png
 weight: 10
 featured: true
 highlight: true
+# The colours of stickler.tshia.ng: night blue with white text, and the blue
+# text on light and on dark backgrounds.
+colors:
+  accent: "#183a63"
+  on_accent: "#ffffff"
+  accent_light: "#1a5fb4"
+  accent_dark: "#99c1f1"
 # Only the processed variants go to public/, not the original PNGs.
 build:
   publishResources: false
@@ -34,7 +41,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "be04a95cb95a13cb0eb63420f8cafa84674723736d129e77e93a45021baa7d78"
+source_hash: "2768fc9e8905521dcaa3a0728a1ea354d6dffda9c29a365da204a197e9997e85"
 ---
 
 How nice it would be to simply download the sheet music for a piece you like.
