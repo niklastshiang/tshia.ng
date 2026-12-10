@@ -65,7 +65,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
-   neuestes Release 3 (`v3.0.0`, 2026-12-10), Demo unter
+   neuestes Release 4 (`v4.0.0`, 2026-12-10), Demo unter
    https://saeksiboii.tshia.ng/. Versionen zählen wie bei
    Stickler eins hoch (Tags `vN.0.0`).
    „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
@@ -75,7 +75,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
-   `themes/saeksiboii`, seit 2026-12-10 auf `v3.0.0`; Änderungen am Theme gehören
+   `themes/saeksiboii`, seit 2026-12-10 auf `v4.0.0`; Änderungen am Theme gehören
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
    Klonen mit `git clone --recurse-submodules`. Task 13: PR
    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an
@@ -118,9 +118,9 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Text `#ffffff`, Akzenttext hell `#1a5fb4`, dunkel `#99c1f1`) auf der ganzen
    Projektseite samt Rahmen und auf seiner Karte. Alles andere bleibt
    orange. Dafür gibt es im Theme einen vierten Wert `accent_dark`.
-   **In Arbeit auf dem Zweig `claude/project-colors`** (Site und Theme,
-   nicht committet, nicht veröffentlicht). Offen: Niklas prüft den Diff, dann
-   Theme-Release 4 und das Submodul darauf setzen.
+   Erledigt 2026-12-10: Release 4 des Themes (`v4.0.0`), das Submodul steht
+   darauf, die Seite ist ausgeliefert. Andere Projekte bekommen eigene Farben
+   über `colors:` im Front Matter, in jeder Sprachdatei.
 
 ## Bekannte Platzhalter und Lücken
 
