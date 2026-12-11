@@ -55,7 +55,7 @@ enableRobotsTXT = true
   [[params.profiles]]
     name = "Telegram"
     icon = "telegram"
-    url = "https://t.me/niklastshiang"
+    url = "https://t.me/tshia_ng"
   [[params.profiles]]
     name = "GitHub"
     icon = "github"
