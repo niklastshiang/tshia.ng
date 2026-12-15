@@ -103,8 +103,12 @@ ein Eintrag in `i18n/` dazu.
 
 Das Projekt mit `highlight: true` erscheint als erste Karte, in Orange und mit
 dem Abzeichen „Neu!“. Haben zwei Projekte `highlight`, bricht der Build mit
-einer Fehlermeldung ab. `featured` bestimmt unabhängig davon, was auf die
-Startseite kommt.
+einer Fehlermeldung ab. Ist kein Projekt hervorgehoben (etwa weil es noch
+Entwurf ist), stehen alle Karten gleich da, nach `weight`. `featured` bestimmt
+unabhängig davon, was auf die Startseite kommt. Die Karte zeigt nur die Links
+mit `card: true`, wenn es welche gibt, sonst alle. `card_image` (Bild des
+Projekts) gibt der Karte ein Bild, das ganz zu sehen ist, mit runden Ecken,
+statt auf 10:7 beschnitten.
 
 Ein Projekt kann seine Seite zur Produktseite machen, wie stickler.tshia.ng:
 ein optionales `landing:` im Front Matter (jede Sprachdatei hat ihres). Ohne
