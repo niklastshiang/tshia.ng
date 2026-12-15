@@ -92,11 +92,13 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    again“). Bluesky-Icon, Code-Blöcke und Projektfarben
    bleiben. Der Zähler bleibt Text, jetzt in einer flachen Anzeige (Niklas).
 
-4. **Projektseite Website und Server (Niklas, 2026-11-29):** liegt unter
+4. **Projektseite Website, Server und Theme (Niklas, 2026-11-29; das Theme
+   säksiboii gehört seit 2026-12-15 dazu, keine eigene Seite):** liegt unter
    `content/projekte/tshia-ng/`, vorerst wieder als Entwurf (`draft: true` in
    beiden Sprachen), damit sie nicht auftaucht. Ohne `draft` steht sie auf der
    Startseite rechts neben Stickler, nicht hervorgehoben. Bilder, Icon („ntt“)
-   und die GitHub-Links auf `tshia.ng` und `infra` sind drin; die Bilder baut
+   und die Links auf `tshia.ng`, `infra`, `saeksiboii` und die Theme-Demo sind
+   drin; die Bilder außer `theme-*` baut
    `scripts/showcase-website` aus echten Ausgaben neu (scripts/check und die
    Aufgabenliste des Playbooks). Titel und Einzeiler stehen auf Deutsch, der
    Text noch als `[DEIN TEXT]`; Niklas schreibt ihn am Ende neu. Danach
