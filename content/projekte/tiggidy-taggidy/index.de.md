@@ -6,9 +6,10 @@ year: 2026
 summary: "Neue Songs machen sich auf dem Handy von selbst fertig: synchronisierte Lyrics, Genre, Stimmung, saubere Tags und ein gutes Cover (Android)."
 cover: icon.svg
 image: share.png
-weight: 15
+weight: 5
 featured: true
-highlight: false
+highlight: true
+card_image: share.png
 draft: true
 # Violet: the colours of the app.
 colors:
@@ -20,12 +21,9 @@ colors:
 build:
   publishResources: false
 links:
-  - label: "Obtainium"
-    url: "https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ng.tshia.tiggidytaggidy%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fniklastshiang%2Ftiggidy-taggidy%22%2C%22author%22%3A%22niklastshiang%22%2C%22name%22%3A%22Tiggidy%20Taggidy%22%7D"
+  - label: "Download"
+    ref: "/projekte/tiggidy-taggidy#get"
     card: true
-    page: false
-  - label: "GitHub, neuestes Release"
-    url: "https://github.com/niklastshiang/tiggidy-taggidy/releases/latest"
     page: false
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/tiggidy-taggidy"
@@ -35,7 +33,7 @@ landing:
   headline: "Lyrics drin. Tags fertig. Du hast nichts getan."
   lead: "Du lädst einen Song aufs Handy, und Tiggidy Taggidy macht ihn fertig: mit synchronisierten Lyrics, Genre, Stimmung, den fehlenden Tags und einem guten Cover."
   buttons:
-    - label: "Holen"
+    - label: "Herunterladen"
       url: "#get"
     - label: "So funktioniert’s"
       url: "#how"
@@ -114,11 +112,11 @@ landing:
     title: "Deine Songs verlassen nie dein Handy."
     text: "Du brauchst kein Konto. Zum Nachschlagen schickt die App Angaben wie Titel, Künstler, Album und Länge an LRCLIB und MusicBrainz, aber nie den Song. Nur wenn du einen AcoustID-Schlüssel verbindest, geht auch ein Fingerabdruck des Songs hinaus."
   get:
-    title: "Tiggidy Taggidy holen"
+    title: "Tiggidy Taggidy herunterladen"
     items:
       - title: "Obtainium"
         text: "Installiert die App und hält sie aktuell."
-        label: "Mit Obtainium holen"
+        label: "Mit Obtainium installieren"
         url: "https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ng.tshia.tiggidytaggidy%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fniklastshiang%2Ftiggidy-taggidy%22%2C%22author%22%3A%22niklastshiang%22%2C%22name%22%3A%22Tiggidy%20Taggidy%22%7D"
       - title: "GitHub"
         text: "Die APK aus dem neuesten Release, ohne automatische Updates."

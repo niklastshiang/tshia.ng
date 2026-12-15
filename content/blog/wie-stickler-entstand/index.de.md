@@ -2,7 +2,7 @@
 title: "Wie Stickler entstand"
 description: "Der Weg von einer Idee über AI-Coding zu einer (fertigen?) App."
 date: 2026-12-15
-tags: ["stickler", "ai-coding"]
+tags: ["stickler", "app", "aislop"]
 ---
 
 Wie schön es doch wäre, sich die Noten für ein Musikstück, das einem gefällt, einfach herunterzuladen.

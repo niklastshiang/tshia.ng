@@ -8,7 +8,7 @@ cover: icon.svg
 image: showcase.png
 weight: 10
 featured: true
-highlight: true
+highlight: false
 # The colours of stickler.tshia.ng: night blue with white text, and the blue
 # text on light and on dark backgrounds.
 colors:

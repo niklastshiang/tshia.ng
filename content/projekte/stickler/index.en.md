@@ -8,7 +8,7 @@ cover: icon.svg
 image: showcase.png
 weight: 10
 featured: true
-highlight: true
+highlight: false
 # The colours of stickler.tshia.ng: night blue with white text, and the blue
 # text on light and on dark backgrounds.
 colors:
@@ -148,5 +148,5 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "258d54a9bc3737ae732bacba1eb50a63d0cb709887a54347309ac61593ebb06b"
+source_hash: "eb12570645b0fa5dfc57060e2a9084f730f0c1021f564b0b59d837d4c00e1288"
 ---

@@ -6,9 +6,10 @@ year: 2026
 summary: "New songs finish themselves on your phone: synced lyrics, genre, mood, clean tags and a good cover (Android)."
 cover: icon.svg
 image: share.png
-weight: 15
+weight: 5
 featured: true
-highlight: false
+highlight: true
+card_image: share.png
 draft: true
 # Violet: the colours of the app.
 colors:
@@ -20,12 +21,9 @@ colors:
 build:
   publishResources: false
 links:
-  - label: "Obtainium"
-    url: "https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ng.tshia.tiggidytaggidy%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fniklastshiang%2Ftiggidy-taggidy%22%2C%22author%22%3A%22niklastshiang%22%2C%22name%22%3A%22Tiggidy%20Taggidy%22%7D"
+  - label: "Download"
+    ref: "/projekte/tiggidy-taggidy#get"
     card: true
-    page: false
-  - label: "GitHub, newest release"
-    url: "https://github.com/niklastshiang/tiggidy-taggidy/releases/latest"
     page: false
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/tiggidy-taggidy"
@@ -35,7 +33,7 @@ landing:
   headline: "Lyrics synced. Tags done. You did nothing."
   lead: "You download a song to your phone, and Tiggidy Taggidy finishes it: with synced lyrics, genre, mood, the missing tags and a good cover."
   buttons:
-    - label: "Get it"
+    - label: "Download"
       url: "#get"
     - label: "See how it works"
       url: "#how"
@@ -114,11 +112,11 @@ landing:
     title: "Your songs never leave your phone."
     text: "You need no account. To look a song up, the app sends details such as title, artist, album and length to LRCLIB and MusicBrainz, but never the song. Only if you connect an AcoustID key does a fingerprint of the song go out, too."
   get:
-    title: "Get Tiggidy Taggidy"
+    title: "Download Tiggidy Taggidy"
     items:
       - title: "Obtainium"
         text: "Installs the app and keeps it up to date."
-        label: "Get it with Obtainium"
+        label: "Install with Obtainium"
         url: "https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ng.tshia.tiggidytaggidy%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fniklastshiang%2Ftiggidy-taggidy%22%2C%22author%22%3A%22niklastshiang%22%2C%22name%22%3A%22Tiggidy%20Taggidy%22%7D"
       - title: "GitHub"
         text: "The APK from the newest release, without automatic updates."
@@ -131,5 +129,5 @@ gallery:
     alt: "The settings under “Your bar”: switches for title, artist, album, year, track number, cover, subgenre, mood, BPM, synced lyrics and quality"
   - src: everything.png
     alt: "Song page of “This Is Everything” by Josh Woodward: the cover in red and orange, “11 of 11 · meets the bar” and the recognition through MusicBrainz"
-source_hash: "e09b3965feaf5f39a64d099177473d66cbb7406c7299dc4abc1acf3680aa2f9e"
+source_hash: "aad4930a75efa3f43fef5cc3d5a2de59b8df3e92fc0670747f654b67e4dc7154"
 ---

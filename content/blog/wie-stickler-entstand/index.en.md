@@ -3,8 +3,8 @@ title: "How Stickler came about"
 description: "The road from an idea through AI coding to a (finished?) app."
 date: 2026-12-15
 slug: how-stickler-came-about
-tags: ["stickler", "ai-coding"]
-source_hash: "88512e92c31915980ddee1f282c3eb84edf19897e9dd49a86fb624080a6f8f01"
+tags: ["stickler", "app", "aislop"]
+source_hash: "4de6d9cc62304b54fa6c5d23f2175b12c6699290ae3cd5d65e11b893a9d4dd4d"
 ---
 
 How nice it would be to simply download the sheet music for a piece you like.
