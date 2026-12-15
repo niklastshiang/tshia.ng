@@ -3,7 +3,7 @@ title: "Stickler"
 kind: app
 status: published
 year: 2026
-summary: "Der Weg von einer Idee über AI-Coding zu einer (fertigen?) App"
+summary: "Songs lokal in Noten für Schlagzeug und Klavier verwandeln (Mac, Windows, Linux). Der Weg von einer Idee über AI-Coding zu einer (fertigen?) App."
 cover: icon.svg
 image: showcase.png
 weight: 10

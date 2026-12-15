@@ -3,7 +3,7 @@ title: "Stickler"
 kind: app
 status: published
 year: 2026
-summary: "The road from an idea through AI coding to a (finished?) app"
+summary: "Turn songs into sheet music for drums and piano, locally (Mac, Windows, Linux). The road from an idea through AI coding to a (finished?) app."
 cover: icon.svg
 image: showcase.png
 weight: 10
@@ -41,7 +41,7 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "2768fc9e8905521dcaa3a0728a1ea354d6dffda9c29a365da204a197e9997e85"
+source_hash: "6c1118f078b29c777b9e43269c0f9a2073627e1e25aa917d66edcb72f3eeb13d"
 ---
 
 How nice it would be to simply download the sheet music for a piece you like.
