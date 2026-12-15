@@ -20,18 +20,125 @@ colors:
 build:
   publishResources: false
 links:
+  - label: "Wie Stickler entstand"
+    ref: "/blog/wie-stickler-entstand"
   - label: "Website"
     url: "https://stickler.tshia.ng/de/"
   - label: "Download"
     url: "https://stickler.tshia.ng/de/#get"
     card: true
+    page: false
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/stickler"
 credit: "Song in den Bildern: „Eyesplit“ von Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de); die Noten sind Sticklers Transkription des Schlagzeugs."
-gallery:
-  - src: showcase.png
+landing:
+  badge: "Mac, Windows und Linux · Kostenlos"
+  headline: "Song rein, Noten raus."
+  lead: "Stickler hört sich einen Song an und schreibt auf, was dein Instrument spielt, Schlagzeug oder Klavier. Lies es am Bildschirm, spiel mit oder druck es aus."
+  buttons:
+    - label: "Stickler herunterladen"
+      url: "#get"
+    - label: "So funktioniert’s"
+      url: "#how"
+  facts:
+    - title: "Auf deinem Computer"
+      text: "Kein Konto, kein Upload"
+    - title: "Dein Instrument"
+      text: "Schlagzeug und Klavier"
+    - title: "Kostenlos, offener Code"
+      text: "GPL-Lizenz"
+    - title: "In vier Sprachen"
+      text: "Deutsch, English, Español, Français"
+  hero:
+    image: showcase.png
     dark: showcase-dark.png
+    trim: true
     alt: "Stickler auf drei Systemen, fünf Fenster als Fächer: links macOS, in der Mitte Linux mit den fertigen Schlagzeugnoten, rechts Windows mit den Korrekturen und der Analyse"
+  features:
+    title: "Dein Instrument"
+    intro: "Bisher Schlagzeug und Klavier. Du öffnest einen Song einmal und schaltest über den Noten um."
+    items:
+      - title: "Schlagzeug"
+        text: "Was Bass Drum, Snare, Toms, Hi-Hat und Becken spielen, in einem Notensystem. Takte, die sich wiederholen, stehen nur einmal da, mit Wiederholungszeichen."
+        details:
+          - label: "Zeit"
+            value: "etwa 15 Sekunden pro Song"
+          - label: "Zum Üben"
+            value: "Klicks zum Mitspielen oder die Schlagzeugspur zum Speichern"
+      - title: "Klavier"
+        text: "Was beide Hände spielen, in zwei Notensystemen. Stickler trennt das Klavier zuerst vom Rest der Band."
+        details:
+          - label: "Zeit"
+            value: "etwa 10 Minuten pro Song, auf einem langsameren Computer mehr"
+          - label: "Zum Üben"
+            value: "die Töne zum Mithören oder die Klavierspur zum Speichern"
+  steps:
+    title: "So funktioniert’s"
+    intro: "Beim ersten Mal lädt Stickler noch seine Modelle herunter. Danach geht es so."
+    items:
+      - title: "Song öffnen"
+        text: "Zieh eine MP3-, M4A-, FLAC- oder WAV-Datei auf Stickler oder wähl eine aus."
+        image: mac-empty.png
+        alt: "Das leere Stickler-Fenster unter macOS: Es wartet auf einen Song („Drop a Song Here“), darunter die zuletzt geöffneten Songs"
+      - title: "Stickler hört zu"
+        text: "Es hört heraus, was dein Instrument spielt, und findet dann Beat und Takte."
+        image: win-analysing.png
+        alt: "Stickler unter Windows bei der Analyse von „Eyesplit“: Die Schläge sind gefunden, Beat und Takte werden gesucht, die Noten warten"
+      - title: "Lesen und mitspielen"
+        text: "Die Noten laufen Takt für Takt mit dem Song mit."
+        image: mac-sheet.png
+        alt: "Stickler unter macOS zeigt die Schlagzeugnoten von „Eyesplit“, Takt 8 ist markiert, unten die Leiste zur Wiedergabe"
+      - title: "Speichern"
+        text: "Als PDF zum Drucken oder als MusicXML für MuseScore. Auch die Spur deines Instruments kannst du zum Üben speichern."
+  results:
+    title: "Wie genau ist es?"
+    intro: "Du kannst damit einen Song lernen, aber rechne mit Fehlern. Jedes Instrument wurde an eigenen Songs gemessen, die beiden Zahlen lassen sich also nicht vergleichen."
+    items:
+      - label: "Schlagzeug"
+        value: "0,87"
+        text: "von 1 bei 25 Rock-, Metal- und Pop-Aufnahmen, wenn man die Fehler in den Noten herausrechnet, mit denen verglichen wurde; sonst 0,77."
+      - label: "Klavier"
+        value: "0,91"
+        text: "von 1 bei 20 Band-Songs, die ein Computer spielt und bei denen jede Note bekannt ist. Echte Aufnahmen sind schwerer."
+  needs:
+    title: "Was es braucht"
+    intro: "Beim ersten Start fragt Stickler, ob es zwei Modelle herunterladen darf. Das Klavier braucht noch zwei; danach fragt es, wenn du es zum ersten Mal benutzt. Sind die Modelle da, funktioniert es ohne Internet."
+    items:
+      - label: "Mac"
+        value: "Apple Silicon, macOS 26"
+      - label: "Windows"
+        value: "Windows 11 auf einem 64-Bit-PC (x64)"
+      - label: "Linux"
+        value: "ein 64-Bit-PC (x86_64)"
+      - label: "Arbeitsspeicher"
+        value: "etwa 1 GB fürs Schlagzeug, bis etwa 4 GB fürs Klavier"
+      - label: "Zeit"
+        value: "für einen 4-Minuten-Song auf einem Laptop etwa 15 s fürs Schlagzeug und 10 Minuten fürs Klavier; auf einem langsameren PC kann das Klavier 25 dauern"
+      - label: "Speicherplatz"
+        value: "etwa 1,8 GB für die Modelle, 1,2 GB mehr für die Schlagzeugspur, 3 GB mehr fürs Klavier"
+  statement:
+    title: "Deine Songs verlassen nie deinen Computer."
+    text: "Du brauchst kein Konto, und Stickler sammelt nichts über dich. Es geht online, um seine Modelle zu laden (vorher fragt es) und um nach Updates zu sehen (das kannst du abschalten)."
+    link:
+      label: "Die Datenschutzerklärung"
+      url: "https://stickler.tshia.ng/de/privacy.html"
+  get:
+    title: "Stickler herunterladen"
+    intro: "Kostenlos – nur noch heute!!!11 (kleiner Scherz). Welche Version hättest du denn gerne?"
+    items:
+      - title: "Mac"
+        text: "Apple Silicon, macOS 26"
+        label: "Herunterladen"
+        url: "https://stickler.tshia.ng/de/#get"
+      - title: "Windows"
+        text: "Windows 11, Intel oder AMD (x64)"
+        label: "Herunterladen"
+        url: "https://stickler.tshia.ng/de/#get"
+      - title: "Linux"
+        text: "Ubuntu, Fedora, Flatpak, AppImage"
+        label: "Herunterladen"
+        url: "https://stickler.tshia.ng/de/#get"
+gallery:
   - src: sheet.png
     dark: sheet-dark.png
     alt: "Stickler zeigt die Schlagzeugnoten von Eyesplit, Takt 6 ist markiert"
@@ -42,63 +149,3 @@ gallery:
     dark: corrections-dark.png
     alt: "Die Seitenleiste für Korrekturen neben den Noten: Tempo, Schläge pro Takt, die Eins"
 ---
-
-Wie schön es doch wäre, sich die Noten für ein Musikstück, das einem gefällt, einfach herunterzuladen.
-Einige Songs, die ich gerne höre, sind nicht gerade von unbekannten Bands (nehmen wir doch beispielsweise Electric Callboy), aber die Noten für das Schlagzeug zu finden, ist in einigen Fällen dennoch ein Ding der Unmöglichkeit.
-Mit einer Menge Glück war jemand fleißig und hat die Noten auf MuseScore gestellt.
-Mit etwas weniger Glück will uns dieser Saftladen auch in ein Abo locken (kleiner Hint: nein, danke.
-Abos sind die Pest moderner Softwareentwicklung.)
-
-## Die Suche ging weiter
-
-Okay, was gibt es für Alternativen?
-Die Noten aus einem hübschen Büchlein nehmen, das nicht existiert?
-Mir die Drum-Playthroughs anschauen, sofern sie existieren, und schnell mitschreiben?
-Oder gar nach meinem Gehör vorgehen?
-Natürlich gibt es auch diverse Anbieter, die mir auf Basis einer MP3 Noten auswerfen können, für einen günstigen Zwanni im Monat (nochmal: nein, danke).
-Der Preis an sich ist akzeptabel, aber nicht, wenn ich ihn monatlich zahlen würde.
-Und ganz langsam hat sich in mir eine Idee gebildet.
-
-## Wie schwierig konnte es denn sein?
-
-Sich seine eigene App erstellen zu lassen?
-Warum nicht die böse AI verwenden, um einem lästigen Anbieter von Abo-Modellen kostengünstige Konkurrenz zu machen?
-Also habe ich ein paar Tage herumgehirnt und irgendwann beschlossen, Claude anzuwerfen.
-
-Ganz zu Beginn stand das Benchmarking an.
-Man mag es kaum glauben, doch es existieren überraschend viele Modelle, die darauf trainiert sind, aus Musik Noten zu bekommen.
-Ihr Benchmarking war ein Heidenaufwand, der meinen Laptop ordentlich zum Glühen gebracht hat.
-Deshalb beschloss ich, es auf Runpod auszulagern, wo man halbwegs günstig Grafikkarten für eine bestimmte Dauer anmieten kann.
-Lieber das, als dass mir mein Laptop abschmiert.
-Nach erfolgreichem Benchmarking der Modelle und der Festlegung, was es werden sollte, stand das eigentliche Projekt: eine App, die lokal läuft und die Musik, die ich hineinschmeiße, transkribiert.
-
-Am Anfang wollte ich eine reine GTK-App, weil mir die Optik gefällt und ich GNOME auf meinem OS nutze #linuxftw.
-Weil mein Schlagzeuglehrer einen Mac hat, auch noch macOS.
-Und was darf nicht fehlen?
-Das gute alte Windows, das so ungefähr jeder nutzt.
-
-Es war keine besonders gute Idee, alles auf einem Kern laufen zu lassen und jede Oberfläche bzw. jedes System einzeln zu unterstützen.
-Bei jedem neuen Teilstück mussten dann drei Teile gebaut werden, für jedes System einzeln.
-Obwohl mir dankenswerterweise der gute Herr Claude einen großen Teil der Arbeit abnimmt, ist das eher fehleranfällig und ein enormer Produktionsaufwand.
-Ein Framework wäre wohl die bessere Wahl gewesen und weniger zeitaufwändig -- tjaja, man lernt nie aus.
-
-Ich habe eine Menge herumprobiert, bis ich so weit war, wie ich es wollte:
-Mit den passenden Skills, den passenden Prompts, Test-Driven-Development und anderem Kuddelmuddel.
-Mit den passenden Features, die meines Erachtens ganz passabel geworden sind:
-
-- Ein hübscher Begrüßungsscreen
-- Die richtige Darstellung der Noten (hell und dunkel)
-- Export, ganz wichtig, um auch die Noten zu bearbeiten oder sich auf ein anderes Gerät zu laden
-- Das mitlaufende Playback der erkannten Noten
-- Wiederholungszeichen und aktivierte Vereinfachung, sodass nicht siebzehn Mal hintereinander das Gleiche angezeigt wird
-- Updates, Sicherung, Lokalisierung
-
-## In Zukunft
-
-Mal schauen, was ich noch so hineinbekommen kann.
-Die Erkennung von Ghost Notes ist noch interessant, dafür ist allerdings die Trennung der Lautstärken vielleicht nötig.
-Andere Sprachen, wenn sie jemand wünscht, füge ich gerne hinzu.
-Ebenfalls würde ich die App gerne in ein paar der größeren App Stores bekommen, damit sie auch Nutzer erreicht, die mir nicht gerade auf GitHub folgen.
-
-Und bis dahin klopfe ich eifrig auf mein E-Schlagzeug und versuche, ein paar komplexere Songs zu lernen.
-Happy Drumming!

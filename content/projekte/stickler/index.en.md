@@ -20,18 +20,125 @@ colors:
 build:
   publishResources: false
 links:
+  - label: "How Stickler came about"
+    ref: "/blog/wie-stickler-entstand"
   - label: "Website"
     url: "https://stickler.tshia.ng"
   - label: "Download"
     url: "https://stickler.tshia.ng/#get"
     card: true
+    page: false
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/stickler"
 credit: "Song in the images: “Eyesplit” by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en); the notes are Stickler’s transcription of its drums."
-gallery:
-  - src: showcase.png
+landing:
+  badge: "Mac, Windows and Linux · Free"
+  headline: "Drop a song, get the sheet music."
+  lead: "Stickler listens to a song and writes down what your instrument plays, the drums or the piano. Read it on screen, play along, or print it."
+  buttons:
+    - label: "Download Stickler"
+      url: "#get"
+    - label: "See how it works"
+      url: "#how"
+  facts:
+    - title: "On your computer"
+      text: "No account, no upload"
+    - title: "Your instrument"
+      text: "Drums and piano"
+    - title: "Free and open source"
+      text: "GPL licence"
+    - title: "In four languages"
+      text: "English, Deutsch, Español, Français"
+  hero:
+    image: showcase.png
     dark: showcase-dark.png
+    trim: true
     alt: "Stickler on three systems, five windows fanned out: macOS on the left, Linux in the middle with the finished drum sheet music, Windows on the right with the corrections and the analysis"
+  features:
+    title: "Your instrument"
+    intro: "Drums and piano, so far. You open a song once and switch above the sheet music."
+    items:
+      - title: "Drums"
+        text: "What the kick, snare, toms, hi-hat and cymbals play, on one staff. Bars that repeat are written once, with repeat signs."
+        details:
+          - label: "Time"
+            value: "about 15 seconds a song"
+          - label: "To practise"
+            value: "click along, or save the drum track"
+      - title: "Piano"
+        text: "What both hands play, on two staves. Stickler first separates the piano from the rest of the band."
+        details:
+          - label: "Time"
+            value: "about 10 minutes a song, more on a slower computer"
+          - label: "To practise"
+            value: "hear the notes, or save the piano track"
+  steps:
+    title: "How it works"
+    intro: "The first time, Stickler downloads its models. After that it goes like this."
+    items:
+      - title: "Open a song"
+        text: "Drop an MP3, M4A, FLAC or WAV on Stickler, or choose one."
+        image: mac-empty.png
+        alt: "The empty Stickler window on macOS: it waits for a song (“Drop a Song Here”), below it the recently opened songs"
+      - title: "Stickler listens"
+        text: "It works out what your instrument plays, then the beat and the bars."
+        image: win-analysing.png
+        alt: "Stickler on Windows analysing “Eyesplit”: the hits are found, the beat and the bars are being found, the notes wait"
+      - title: "Read and play along"
+        text: "The sheet music follows the song, bar by bar."
+        image: mac-sheet.png
+        alt: "Stickler on macOS showing the drum sheet music of “Eyesplit”, bar 8 marked, the playback bar at the bottom"
+      - title: "Save"
+        text: "As a PDF to print or as MusicXML for MuseScore. You can also save your instrument’s track to practise with."
+  results:
+    title: "How accurate is it?"
+    intro: "You can learn a song from it, but expect mistakes. Each instrument was measured on songs of its own, so the two numbers cannot be compared."
+    items:
+      - label: "Drums"
+        value: "0.87"
+        text: "out of 1 on 25 rock, metal and pop recordings, once mistakes in the sheet music they were compared with are taken out; otherwise 0.77."
+      - label: "Piano"
+        value: "0.91"
+        text: "out of 1 on 20 band songs played by a computer, where every note is known. Real recordings are harder."
+  needs:
+    title: "What it needs"
+    intro: "On its first start Stickler asks to download two models. The piano needs two more; it asks for those when you first use it. After that it works without the internet."
+    items:
+      - label: "Mac"
+        value: "Apple silicon, macOS 26"
+      - label: "Windows"
+        value: "Windows 11 on a 64-bit PC (x64)"
+      - label: "Linux"
+        value: "a 64-bit PC (x86_64)"
+      - label: "Memory"
+        value: "about 1 GB for the drums, up to about 4 GB for the piano"
+      - label: "Time"
+        value: "for a 4-minute song on a laptop about 15 s for the drums and 10 minutes for the piano; on a slower PC the piano can take 25"
+      - label: "Disk"
+        value: "about 1.8 GB for the models, 1.2 GB more for the drum track, 3 GB more for the piano"
+  statement:
+    title: "Your songs never leave your computer."
+    text: "You need no account, and Stickler collects nothing about you. It goes online to download its models (it asks first) and to look for updates (you can turn that off)."
+    link:
+      label: "The privacy statement"
+      url: "https://stickler.tshia.ng/privacy.html"
+  get:
+    title: "Download Stickler"
+    intro: "Free – today only!!!11 (just kidding). Which version would you like?"
+    items:
+      - title: "Mac"
+        text: "Apple silicon, macOS 26"
+        label: "Download"
+        url: "https://stickler.tshia.ng/#get"
+      - title: "Windows"
+        text: "Windows 11, Intel or AMD (x64)"
+        label: "Download"
+        url: "https://stickler.tshia.ng/#get"
+      - title: "Linux"
+        text: "Ubuntu, Fedora, Flatpak, AppImage"
+        label: "Download"
+        url: "https://stickler.tshia.ng/#get"
+gallery:
   - src: sheet.png
     dark: sheet-dark.png
     alt: "Stickler showing the drum sheet music of Eyesplit, bar 6 marked"
@@ -41,65 +148,5 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "6c1118f078b29c777b9e43269c0f9a2073627e1e25aa917d66edcb72f3eeb13d"
+source_hash: "258d54a9bc3737ae732bacba1eb50a63d0cb709887a54347309ac61593ebb06b"
 ---
-
-How nice it would be to simply download the sheet music for a piece you like.
-Some of the songs I like to listen to aren't exactly by unknown bands (take Electric Callboy, for example), yet finding the drum sheet music is, in some cases, still downright impossible.
-With a lot of luck, someone put in the work and uploaded the sheet music to MuseScore.
-With a bit less luck, that sorry outfit also wants to lure us into a subscription (little hint: no, thanks.
-Subscriptions are the plague of modern software development.)
-
-## The search went on
-
-Okay, so what are the alternatives?
-Take the sheet music from a pretty little book that doesn't exist?
-Watch the drum playthroughs, if they exist, and quickly jot everything down?
-Or even go by ear?
-Of course there are also various services that can spit out sheet music from an MP3, for a bargain twenty euros a month (again: no, thanks.).
-The price itself is fine, but not if I had to pay it every month.
-And very slowly, an idea began to take shape.
-
-## How hard could it be?
-
-To have my own app built for me?
-Why not use the evil AI to give an annoying subscription vendor some low-cost competition?
-So I racked my brain for a few days and eventually decided to fire up Claude.
-
-First up was benchmarking.
-Hard to believe, but there are surprisingly many models trained to get sheet music out of audio.
-Benchmarking them was a ton of work and made my laptop glow red hot.
-So I decided to move it to Runpod, where you can rent graphics cards for a set amount of time at a reasonable price.
-Better that than my laptop giving up the ghost.
-After benchmarking the models and settling on what it should become, the actual project took shape: an app that runs locally and transcribes whatever music I throw at it.
-
-At first I wanted a pure GTK app, because I like the look and I use GNOME on my OS #linuxftw.
-Because my drum teacher has a Mac, macOS too.
-And what can't be missing?
-Good old Windows, which pretty much everyone uses.
-
-Running everything on one core and supporting every interface, or rather every system, separately wasn't a particularly good idea.
-Every new piece then had to be built three times, once for each system.
-Even though good old Mr. Claude kindly takes a lot of the work off my hands, that's fairly error-prone and an enormous production effort.
-A framework would probably have been the better choice and less time-consuming -- oh well, you live and learn.
-
-I tried out a lot until I got where I wanted to be:
-with the right skills, the right prompts, test-driven development and all sorts of other jumble.
-With the right features, which in my opinion turned out pretty decent:
-
-- A pretty welcome screen
-- Proper rendering of the sheet music (light and dark)
-- Export, really important, so you can edit the sheet music or load it onto another device
-- Playback of the detected notes that follows along
-- Repeat signs and optional simplification, so the same thing isn't shown seventeen times in a row
-- Updates, backups, localisation
-
-## In the future
-
-Let's see what else I can squeeze in.
-Detecting ghost notes would still be interesting, though that might require separating the volume levels.
-I'm happy to add other languages if anyone wants them.
-I'd also like to get the app into a few of the bigger app stores, so it reaches users who don't happen to follow me on GitHub.
-
-And until then, I'll be busily hammering away at my electronic drum kit, trying to learn a few more complex songs.
-Happy drumming!
