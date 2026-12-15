@@ -10,7 +10,6 @@ weight: 5
 featured: true
 highlight: true
 card_image: share.png
-draft: true
 # Violet: the colours of the app.
 colors:
   accent: "#5B4AB8"

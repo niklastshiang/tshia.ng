@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-12-10 (Projektfarben in Arbeit).
+Zuletzt aktualisiert: 2026-12-15 (Produktseiten für Stickler und Tiggidy Taggidy).
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -65,7 +65,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
-   neuestes Release 5 (`v5.0.0`, 2026-12-10), Demo unter
+   neuestes Release 6 (`v6.0.0`, 2026-12-15), Demo unter
    https://saeksiboii.tshia.ng/. Versionen zählen wie bei
    Stickler eins hoch (Tags `vN.0.0`).
    „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
@@ -75,7 +75,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
-   `themes/saeksiboii`, seit 2026-12-10 auf `v5.0.0`; Änderungen am Theme gehören
+   `themes/saeksiboii`, seit 2026-12-15 auf `v6.0.0`; Änderungen am Theme gehören
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
    Klonen mit `git clone --recurse-submodules`. Task 13: PR
    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an
@@ -128,6 +128,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Erledigt 2026-12-10: Release 4 des Themes (`v4.0.0`), das Submodul steht
    darauf, die Seite ist ausgeliefert. Andere Projekte bekommen eigene Farben
    über `colors:` im Front Matter, in jeder Sprachdatei.
+
+8. **Projektseiten als Produktseiten (Niklas, 2026-12-15, Release 6 des Themes):** Stickler und Tiggidy Taggidy haben
+   Seiten im Aufbau von stickler.tshia.ng, über `landing:` im Front Matter (`SPEC.md`, Abschnitt „Projekte“).
+   Tiggidy Taggidy ist neu, lila (`#5B4AB8`) und trägt „Neu!“, Stickler steht daneben. Die kurzen Texte der
+   Tiggidy-Seite hat Claude vorgeschlagen, Niklas hat sie in der Vorschau freigegeben. Sticklers Text ist jetzt der erste
+   Blogpost, „Wie Stickler entstand“, unverändert.
 
 ## Bekannte Platzhalter und Lücken
 

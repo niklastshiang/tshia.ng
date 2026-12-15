@@ -10,7 +10,6 @@ weight: 5
 featured: true
 highlight: true
 card_image: share.png
-draft: true
 # Violet: the colours of the app.
 colors:
   accent: "#5B4AB8"
@@ -129,5 +128,5 @@ gallery:
     alt: "The settings under “Your bar”: switches for title, artist, album, year, track number, cover, subgenre, mood, BPM, synced lyrics and quality"
   - src: everything.png
     alt: "Song page of “This Is Everything” by Josh Woodward: the cover in red and orange, “11 of 11 · meets the bar” and the recognition through MusicBrainz"
-source_hash: "aad4930a75efa3f43fef5cc3d5a2de59b8df3e92fc0670747f654b67e4dc7154"
+source_hash: "5348ca8ae92a3d76bc8e79f3b39b9f76be34fec20a958d046eeae63872fd7f87"
 ---
