@@ -106,6 +106,23 @@ dem Abzeichen „Neu!“. Haben zwei Projekte `highlight`, bricht der Build mit
 einer Fehlermeldung ab. `featured` bestimmt unabhängig davon, was auf die
 Startseite kommt.
 
+Ein Projekt kann seine Seite zur Produktseite machen, wie stickler.tshia.ng:
+ein optionales `landing:` im Front Matter (jede Sprachdatei hat ihres). Ohne
+`landing:` bleibt die Seite, wie sie war. Die Teile sind alle optional und
+stehen in dieser Reihenfolge: Kopf (`badge`, `headline` als h1, `lead`,
+`buttons`, `facts`, `hero` mit einem Bild, `image` und `dark`, oder drei
+Handybildern, `phones`), `features` (Karten), `steps` (nummeriert, Text neben
+Bild), `results` (große Zahlen), `needs` (Bezeichnung und Wert), dann die
+`gallery`, `statement` (zentrierter Satz) und `get` (Download-Zeilen, die erste
+in der Projektfarbe), danach der Markdown-Text (darf fehlen) und die Links. Der Kopf steht
+linksbündig, nichts wirft Schatten. Ein Link mit `page: false` steht nicht unter dem
+Text (die Seite bietet ihn schon in den Teilen an), die Karte behält ihn mit
+`card: true`; ein Link mit `ref:` statt `url:` zeigt auf eine Seite der Site
+(fehlt sie, bricht der Build ab). Die Abschnitte liegen
+in Bändern über die volle Breite; `colors:` färbt sie mit. Unbekannte oder
+fehlende Schlüssel und Bilder, die nicht im Bundle liegen, brechen den Build ab.
+Der Aufbau und alle Schlüssel stehen in der README des Themes ("Landing parts").
+
 ### Blog
 
 - Jeder Post zeigt in Listen unter dem Titel einen Teaser aus `description`
