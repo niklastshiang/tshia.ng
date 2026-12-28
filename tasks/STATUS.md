@@ -137,8 +137,8 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 9. **Projekte zuerst (Niklas, 2026-12-28):** [ADR 0011](../docs/adr/0011-projekte-zuerst.md). Blog und
    Bannerbild sind aus und lassen sich in `hugo.toml` wieder einschalten, Mastodon und Bluesky sind raus.
-   Offen: das Theme als Release 7 veröffentlichen und das Submodul auf `v7.0.0` setzen (bis dahin zeigt es
-   auf den Commit des Zweigs), die Weiterleitungen aus `docs/redirects.md` in `infra` eintragen. Die Buchseite im
+   Offen: das Theme als Release 7 veröffentlichen (`v7.0.0` kommt auf den Commit `a4696df` in `main`, auf den
+   das Submodul schon zeigt), die Weiterleitungen aus `docs/redirects.md` in `infra` eintragen. Die Buchseite im
    Layout „Leseprobe zuerst“ ist im Theme fertig und wartet auf Text, Cover und Links (Punkt 1).
 
 ## Bekannte Platzhalter und Lücken
