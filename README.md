@@ -145,6 +145,9 @@ Not covered, each keeps its own terms:
 - **Start photo** (`content/hero.jpg`): by Demian Pleuler. He allowed Niklas to use it without
   attribution; that is a permission for this site, not a licence for others. All rights reserved.
 - **`content/werkzeuge/memes.jpg`**: a meme found online, author unknown. Not licensed here.
+- **Agent skills** (`.claude/skills/`): instructions for Claude Code by Addy Osmani, copied from
+  [agent-skills](https://github.com/addyosmani/agent-skills) under the MIT licence
+  ([`LICENSE`](.claude/skills/LICENSE)).
 - **Stickler images** (`content/projekte/stickler/*.png`, `icon.svg`): screenshots and icon of
   [Stickler](https://github.com/niklastshiang/stickler), taken from its repository, where the
   project (including its documentation) is under GPL-3.0-or-later. Here they stay under that
