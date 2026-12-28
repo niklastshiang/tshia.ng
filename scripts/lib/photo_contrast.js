@@ -13,8 +13,8 @@
 
 const puppeteer = require('/work/node_modules/puppeteer');
 
-const SELECTOR = '.hero__text h1 span, .hero__text a, .is-home .site-header a';
-const HIDE = '.hero__text, .is-home .site-header';
+const SELECTOR = '.hero__text h1 span, .hero__text a, .has-banner .site-header a';
+const HIDE = '.hero__text, .has-banner .site-header';
 const VIEWPORTS = [
   {width: 1440, height: 900},
   {width: 1280, height: 1024},
@@ -44,6 +44,11 @@ function luminance([r, g, b]) {
     for (const viewport of VIEWPORTS) {
       await page.setViewport(viewport);
       await page.goto(`http://localhost:8080/${path}`, {waitUntil: 'networkidle0'});
+      // params.banner = false in hugo.toml: no photo, nothing to measure.
+      if (!await page.$('.has-banner')) {
+        console.log(`ok   /${path} at ${viewport.width}px ${scheme}: no banner`);
+        continue;
+      }
       const items = await page.$$eval(SELECTOR, els => els.map(el => {
         const r = el.getBoundingClientRect();
         const s = getComputedStyle(el);

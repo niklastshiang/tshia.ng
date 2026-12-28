@@ -16,7 +16,7 @@ config = json.load(open(base, encoding="utf-8"))
 # only flags it for review, which pa11y counts as an error. These elements
 # are checked against the real pixels by photo_contrast.js instead
 # (Niklas, 2026-11-19).
-PHOTO_TEXT = ".hero__text, .is-home .site-header"
+PHOTO_TEXT = ".hero__text, .has-banner .site-header"
 HOME_PAGES = {"", "en/"}
 
 

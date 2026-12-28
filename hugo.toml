@@ -33,21 +33,16 @@ enableRobotsTXT = true
 
 [params]
   author = "Niklas Tshiang Tshiananga"
-  # Linked from the start page and the terminal version.
+  # The banner on the start page: the photo with the name on it, and the text
+  # of content/_index.*.md below. true brings both back (ADR 0011).
+  banner = false
+  # Linked from the banner and the terminal version.
   now = "/jetzt"
   # The made-up visitor counter in the footer: nothing is counted (SPEC.md).
   counter = 666
 
   # Footer and JSON-LD sameAs, in this order (SPEC.md, "Inhalte für V1").
   # An entry without url is left out. `icon` names a mark in data/icons.yaml.
-  [[params.profiles]]
-    name = "Mastodon"
-    icon = "mastodon"
-    url = "https://mastodon.social/@niklastshiang"
-  [[params.profiles]]
-    name = "Bluesky"
-    icon = "bluesky"
-    url = "https://bsky.app/profile/niklastshiang.bsky.social"
   [[params.profiles]]
     name = "Signal"
     icon = "signal"
@@ -78,3 +73,13 @@ enableRobotsTXT = true
   [cascade.target]
     kind = "section"
     path = "/blog"
+
+# The blog is hidden (ADR 0011): Hugo builds none of its pages and the theme
+# drops every link to it. Delete this block to bring the blog back.
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+    publishResources = false
+  [cascade.target]
+    path = "{/blog,/blog/**}"

@@ -20,8 +20,6 @@ colors:
 build:
   publishResources: false
 links:
-  - label: "Wie Stickler entstand"
-    ref: "/blog/wie-stickler-entstand"
   - label: "Website"
     url: "https://stickler.tshia.ng/de/"
   - label: "Download"
@@ -30,6 +28,8 @@ links:
     page: false
   - label: "Code auf GitHub"
     url: "https://github.com/niklastshiang/stickler"
+# The post about it: a link while the blog is on, its text on this page while it is hidden.
+story: "/blog/wie-stickler-entstand"
 credit: "Song in den Bildern: „Eyesplit“ von Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de); die Noten sind Sticklers Transkription des Schlagzeugs."
 landing:
   badge: "Mac, Windows und Linux · Kostenlos"
