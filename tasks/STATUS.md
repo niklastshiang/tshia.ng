@@ -65,7 +65,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    die Logos fremder Marken zeigt. Das Server-Repo `infra` rechnet schon damit.
 3. **Theme säksiboii, eigenes Repo seit 2026-12-01:**
    [`niklastshiang/saeksiboii`](https://github.com/niklastshiang/saeksiboii),
-   neuestes Release 6 (`v6.0.0`, 2026-12-15), Demo unter
+   neuestes Release 7 (`v7.0.0`, 2026-12-28), Demo unter
    https://saeksiboii.tshia.ng/. Versionen zählen wie bei
    Stickler eins hoch (Tags `vN.0.0`).
    „Mein eigenes Theme“ auf der Werkzeuge-Seite verlinkt seit 2026-12-01 auf
@@ -75,7 +75,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    geändert: „Elegant man near a red wall“, CC0, „Mister Säksiboii“). Plan und
    Tasks: `tasks/theme-plan.md`, `tasks/theme-todo.md`. Tasks 1 bis 12 sind
    erledigt (2026-12-01): tshia.ng holt das Theme als Git-Submodul
-   `themes/saeksiboii`, seit 2026-12-15 auf `v6.0.0`; Änderungen am Theme gehören
+   `themes/saeksiboii`, seit 2026-12-28 auf `v7.0.0`; Änderungen am Theme gehören
    ins Theme-Repo, danach ein neues Release und das Submodul darauf setzen.
    Klonen mit `git clone --recurse-submodules`. Task 13: PR
    [#864](https://github.com/gohugoio/hugoThemesSiteBuilder/pull/864) an
@@ -137,8 +137,7 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 
 9. **Projekte zuerst (Niklas, 2026-12-28):** [ADR 0011](../docs/adr/0011-projekte-zuerst.md). Blog und
    Bannerbild sind aus und lassen sich in `hugo.toml` wieder einschalten, Mastodon und Bluesky sind raus.
-   Offen: das Theme als Release 7 veröffentlichen (`v7.0.0` kommt auf den Commit `a4696df` in `main`, auf den
-   das Submodul schon zeigt), die Weiterleitungen aus `docs/redirects.md` in `infra` eintragen. Die Buchseite im
+   Offen: die Weiterleitungen aus `docs/redirects.md` in `infra` eintragen. Die Buchseite im
    Layout „Leseprobe zuerst“ ist im Theme fertig und wartet auf Text, Cover und Links (Punkt 1).
 
 ## Bekannte Platzhalter und Lücken
