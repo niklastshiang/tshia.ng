@@ -20,8 +20,6 @@ colors:
 build:
   publishResources: false
 links:
-  - label: "How Stickler came about"
-    ref: "/blog/wie-stickler-entstand"
   - label: "Website"
     url: "https://stickler.tshia.ng"
   - label: "Download"
@@ -30,6 +28,8 @@ links:
     page: false
   - label: "Code on GitHub"
     url: "https://github.com/niklastshiang/stickler"
+# The post about it: a link while the blog is on, its text on this page while it is hidden.
+story: "/blog/wie-stickler-entstand"
 credit: "Song in the images: “Eyesplit” by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en); the notes are Stickler’s transcription of its drums."
 landing:
   badge: "Mac, Windows and Linux · Free"
@@ -148,5 +148,5 @@ gallery:
   - src: corrections.png
     dark: corrections-dark.png
     alt: "The corrections sidebar next to the sheet: tempo, beats per bar, first beat"
-source_hash: "eb12570645b0fa5dfc57060e2a9084f730f0c1021f564b0b59d837d4c00e1288"
+source_hash: "644e70f84f5141633ca8d00a4bfb79c57f5809efc4f6517c208ffa64827eca62"
 ---

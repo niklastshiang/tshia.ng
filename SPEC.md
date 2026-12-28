@@ -50,7 +50,7 @@ ist Beiwerk.
 
 | Seite | DE | EN | Inhalt |
 |---|---|---|---|
-| Start | `/` | `/en/` | Vollbild-Foto mit Name und Sprunglinks, Kurzvorstellung, ausgewählte Projekte, neueste Posts |
+| Start | `/` | `/en/` | Ausgewählte Projekte nach Art; als Option Bannerbild und neueste Posts |
 | Projekte | `/projekte/` | `/en/projects/` | Übersicht aller Projekte, gruppiert nach Art (Apps, Bücher) |
 | Projekt | `/projekte/<slug>/` | `/en/projects/<slug>/` | Beschreibung, Bilder, Links, Status |
 | Blog | `/blog/` | `/en/blog/` | Liste der Posts, neueste zuerst, mit Datum, Teaser und Tags |
@@ -67,13 +67,18 @@ auf die neuen weiter.
 
 ### Startseite
 
-Die Startseite beginnt mit einem Foto über den ganzen Bildschirm (`hero` im
-Front Matter von `content/_index.*.md`, das Bild ist eine Page Resource). Name
-und Sprunglinks („Projekte ↓“, „Blog ↓“, „Jetzt“) liegen auf dem Foto, an einer
-im Front Matter festgelegten Stelle (`hero_text: right-bottom`). Auf schmalen
-Bildschirmen (bis 720 px) füllt ein Hochformat-Ausschnitt um Niklas den ganzen
-Bildschirm, Name und Links stehen unten auf dem Foto. Darunter folgen
-Kurzvorstellung, die Projekte mit `featured` und die neuesten Posts.
+Die Startseite zeigt die Projekte mit `featured`, gruppiert nach Art (Apps,
+Bücher), jedes als breite Karte. Die Arten sind auch die Navigation im Kopf,
+der Name steht dort klein. Der Fuß trägt den Satz `about` aus
+`content/_index.*.md` ([ADR 0011](docs/adr/0011-projekte-zuerst.md)).
+
+Zwei Teile sind Optionen in `hugo.toml` und seit 2026-12-28 aus:
+
+- **Bannerbild** (`params.banner`): ein Foto über den ganzen Bildschirm
+  (`hero` im Front Matter von `content/_index.*.md`), darauf Name und
+  Sprunglinks, darunter die Kurzvorstellung (der Markdown-Text).
+- **Blog** (letzter `[[cascade]]`-Block): die neuesten Posts, die Blog-Seiten,
+  Tags und Feeds samt allen Links darauf.
 
 ### Projekte
 
@@ -127,7 +132,18 @@ in Bändern über die volle Breite; `colors:` färbt sie mit. Unbekannte oder
 fehlende Schlüssel und Bilder, die nicht im Bundle liegen, brechen den Build ab.
 Der Aufbau und alle Schlüssel stehen in der README des Themes ("Landing parts").
 
+Ein Buch (`kind: book`) bekommt eine eigene Seite: Kopf mit Cover, dann
+Leseprobe, Klappentext (der Markdown-Text), Leserstimmen, Shops und Buchdaten.
+Alles außer dem Kopf ist optional und steht unter `book:` im Front Matter
+(README des Themes, "Books"). Leserstimmen nur von echten Lesern, mit dem
+Hinweis, ob und wie sie geprüft werden (`voices_note`).
+
+`story:` nennt den Blogpost zu einem Projekt: Ist das Blog an, verlinkt die
+Projektseite ihn, sonst trägt sie seinen Text selbst.
+
 ### Blog
+
+Seit 2026-12-28 ausgeblendet (ADR 0011). Das Folgende gilt, wenn es an ist.
 
 - Jeder Post zeigt in Listen unter dem Titel einen Teaser aus `description`
   im Front Matter, ersatzweise Hugos `.Summary`.
@@ -159,8 +175,8 @@ in ADR 0002 (Layout, dunkle Farben), ADR 0003 (helle Farben) und ADR 0004
 (Schrift für Fließtext).
 
 - **Haltung:** positive Aggressivität. Große, fette Typo, harte Kontraste,
-  selbstbewusste Sprache. Der erste Bildschirm ist ein Foto mit dem Namen, wie
-  bei der Seite eines Musikers.
+  selbstbewusste Sprache. Der erste Bildschirm gehört den Projekten, das Foto
+  mit dem Namen ist eine Option (ADR 0011).
 - **Hell und Dunkel** sind gleichwertig, das helle Schema ist keine bloße
   Invertierung. Orange ist der einzige Akzent. Das Vollbild-Foto und die
   orange „Neu!“-Karte sehen in beiden Schemata gleich aus.
@@ -294,7 +310,7 @@ fehlschlägt:
 6. **HTML valide:** Prüfung mit einem HTML-Validator.
 7. **Barrierefreiheit:** automatischer Check auf Kontraste, Alt-Texte, Labels
    und Überschriftenhierarchie, in Hell und Dunkel.
-8. **Kontrast auf dem Foto:** Text auf dem Startfoto kann axe nicht messen.
+8. **Kontrast auf dem Foto** (nur mit Bannerbild)**:** Text auf dem Startfoto kann axe nicht messen.
    `scripts/lib/photo_contrast.js` misst ihn gegen die echten Pixel (Desktop
    und Handy, hell und dunkel), pa11y lässt diese Elemente aus.
 9. **Größenbudget:** Die Startseite wird in einem Browser geladen und das
@@ -407,7 +423,7 @@ gelesen am 2026-11-28):
 - [x] Jede Seite hat `<title>`, Meta-Description, Canonical, `og:*`- und
       Twitter-Card-Tags mit Bild sowie `hreflang`-Verweise auf die andere
       Sprache und `x-default`.
-- [x] Die Startseite hat JSON-LD `Person` mit Name, Foto und Profil-Links
+- [x] Die Startseite hat JSON-LD `Person` mit Name, Foto (nur mit Bannerbild) und Profil-Links
       (`sameAs`), ohne Beschreibung. Der Rich-Results-Test entfällt (Niklas,
       2026-12-01): Er prüft nur Typen mit besonderen Suchergebnissen, `Person`
       gehört nicht dazu.
@@ -476,10 +492,9 @@ gelesen am 2026-11-28):
 
 - **Projekte:** Stickler (App), Menschen halten für Anfänger (Buch, Text folgt,
   bis dahin mit `draft: true` ausgeblendet, 2026-11-26).
-- **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Mastodon, Bluesky, Signal,
+- **Profile** (Footer und `sameAs`), in dieser Reihenfolge: Signal,
   Telegram, GitHub, im Footer jeweils mit Icon vor dem Namen. (Codeberg entfällt,
-  2026-11-19; Mastodon dazu, 2026-11-29; Bluesky dazu, 2026-12-10.) Jeder Link trägt `rel="me"`; damit
-  bestätigt Mastodon die Website im Profil mit einem grünen Haken.
+  2026-11-19; Mastodon und Bluesky seit 2026-12-28, ADR 0011.) Jeder Link trägt `rel="me"`.
 
 ## Lizenz
 

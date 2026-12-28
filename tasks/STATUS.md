@@ -1,6 +1,6 @@
 # Stand und Übergabe
 
-Zuletzt aktualisiert: 2026-12-15 (Produktseiten für Stickler und Tiggidy Taggidy).
+Zuletzt aktualisiert: 2026-12-28 (Projekte zuerst, Blog und Bannerbild als Option).
 Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
 `tasks/todo.md`.
 
@@ -134,6 +134,12 @@ Wer hier weitermacht (Mensch oder Claude), liest zuerst diese Datei, dann
    Tiggidy Taggidy ist neu, lila (`#5B4AB8`) und trägt „Neu!“, Stickler steht daneben. Die kurzen Texte der
    Tiggidy-Seite hat Claude vorgeschlagen, Niklas hat sie in der Vorschau freigegeben. Sticklers Text ist jetzt der erste
    Blogpost, „Wie Stickler entstand“, unverändert.
+
+9. **Projekte zuerst (Niklas, 2026-12-28):** [ADR 0011](../docs/adr/0011-projekte-zuerst.md). Blog und
+   Bannerbild sind aus und lassen sich in `hugo.toml` wieder einschalten, Mastodon und Bluesky sind raus.
+   Offen: das Theme als Release 7 veröffentlichen und das Submodul auf `v7.0.0` setzen (bis dahin zeigt es
+   auf den Commit des Zweigs), die Weiterleitungen aus `docs/redirects.md` in `infra` eintragen. Die Buchseite im
+   Layout „Leseprobe zuerst“ ist im Theme fertig und wartet auf Text, Cover und Links (Punkt 1).
 
 ## Bekannte Platzhalter und Lücken
 

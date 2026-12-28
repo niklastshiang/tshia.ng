@@ -15,6 +15,16 @@ JavaScript nicht selbst weiterleiten, das macht der Webserver.
 | `/rss.xml` | `/blog/index.xml` | Zolas Feed der ganzen Seite, enthielt nur Blogposts. |
 | `/atom.xml` | `/blog/atom.xml` | Zolas Atom-Feed; das neue Blog hat einen eigenen Atom-Feed neben RSS (2026-11-29). |
 
+Solange das Blog ausgeblendet ist ([ADR 0011](adr/0011-projekte-zuerst.md), 2026-12-28), **302** statt 301,
+damit die Adressen später wieder frei sind; `/rss.xml` und `/atom.xml` dann weglassen:
+
+| Alt | Neu |
+|---|---|
+| `/blog/` | `/` |
+| `/blog/wie-stickler-entstand/` | `/projekte/stickler/#story` |
+| `/en/blog/` | `/en/` |
+| `/en/blog/how-stickler-came-about/` | `/en/projects/stickler/#story` |
+
 Jede Regel gilt mit und ohne Schrägstrich am Ende (`/now` und `/now/`).
 
 ## Unverändert, keine Weiterleitung nötig

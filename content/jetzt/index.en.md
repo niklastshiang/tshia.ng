@@ -2,9 +2,9 @@
 title: "Now"
 slug: now
 menus:
-  main:
-    weight: 30
-source_hash: "9ff5ae9c9addd0390f818cbb4b05007983c39d839bef17ce86ff25beb717e6d3"
+  footer:
+    weight: 6
+source_hash: "2b234239d73722c3c3c95355afe58e6e384683e801eaa66f88d183251d216e98"
 ---
 
 Beep boop, nothing here yet.

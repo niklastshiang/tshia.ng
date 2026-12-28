@@ -1,6 +1,8 @@
 ---
 title: "Aloha!"
-image: hero.jpg
+# The line in the footer of every page.
+about: "Ich bin Niklas und ich schreibe gerne."
+# The banner (photo, name) and the text below show only while params.banner in hugo.toml is on.
 hero: hero.jpg
 hero_alt: "Niklas lehnt an einer Wand aus orangen Kacheln in einem dunklen Tunnel"
 hero_text: right-bottom
