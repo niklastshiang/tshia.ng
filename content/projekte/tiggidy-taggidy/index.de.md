@@ -61,11 +61,11 @@ landing:
       - title: "Genre und Stimmung"
         text: "Das Genre kommt von MusicBrainz, oder dein Handy hört es heraus, aus 400 Stilen. Dazu bis zu drei Stimmungen."
       - title: "Tags"
-        text: "Titel, Künstler, Album, Jahr und Tracknummer, wo sie fehlen. „(Official Video)“ fliegt raus."
+        text: "Titel, Künstler, Album, Jahr und Tracknummer, wo sie fehlen. „(Official Video)“ fliegt raus. Auf Wunsch auch Album-Künstler und Disc-Nummer."
       - title: "Cover"
         text: "Fehlt es oder ist es zu klein, sucht die App ein besseres. Gefällt es dir nicht, wischst du zum nächsten."
-      - title: "Tempo"
-        text: "Die App misst die BPM und trägt sie ein, wo noch keine stehen."
+      - title: "Tempo und Lautstärke"
+        text: "Die App misst die BPM und trägt sie ein, wo noch keine stehen. Auf Wunsch misst sie auch die Lautstärke, damit dein Player alle Songs gleich laut spielt."
       - title: "Qualität"
         text: "Deine FLAC war mal eine MP3? Die App sieht es am Spektrum und sagt es dir. Kaputte Stellen zählt sie auch."
   steps:
@@ -77,11 +77,11 @@ landing:
         image: list.png
         alt: "Die Songliste der App mit 14 Songs, oben ein Suchfeld und Filter"
       - title: "Handy ans Ladegerät"
-        text: "Im WLAN geht es von selbst los. Keine Geduld? Tipp auf „Jetzt synchronisieren“."
+        text: "Im WLAN geht es von selbst los. Keine Geduld? Tipp auf „Jetzt bearbeiten“."
         image: lyrics.png
         alt: "Ein Song mit fertig synchronisierten Lyrics: 23 Zeilen, alle mit Zeit"
       - title: "Musik hören"
-        text: "Alles steht im Song selbst. Dein Player zeigt an, was er davon kennt."
+        text: "Alles steht im Song selbst. Dein Player zeigt an, was er davon kennt. Was die App geändert hat, zeigt sie dir vorher und nachher."
         image: stickybee.png
         alt: "Die fertige Songseite von „Stickybee“: Cover, Erkennung über MusicBrainz und synchronisierte Lyrics"
   results:
@@ -98,15 +98,17 @@ landing:
     title: "Was es braucht"
     items:
       - label: "Handy"
-        value: "Android 16 oder neuer, 64-Bit-ARM; ausprobiert auf einem Pixel 6"
+        value: "Android 16 oder neuer, 64-Bit-ARM; ausprobiert auf einem Pixel 6 und einem Pixel 9 Pro XL"
       - label: "App"
         value: "44 MB"
       - label: "Modelle"
-        value: "441 MB für die Lyrics, 113 MB für Genre und Stimmung; nur für nicht-kommerzielle Nutzung"
+        value: "382 MB für die Lyrics, 113 MB für Genre und Stimmung; nur für nicht-kommerzielle Nutzung"
       - label: "Arbeitsspeicher"
-        value: "etwa 2,8 GB, während das Handy Zeiten setzt"
+        value: "bis zu 1,2 GB, während das Handy Zeiten setzt; gemessen auf einem Pixel 9 Pro XL"
       - label: "Zeit"
-        value: "meist Sekunden pro Song; 7 bis 14 Minuten auf einem Pixel 6, wenn das Handy die Zeiten selbst setzt"
+        value: "meist Sekunden pro Song; etwa 5 Minuten, wenn das Handy die Zeiten selbst setzt"
+      - label: "Sprachen"
+        value: "Deutsch, Englisch, Französisch, Italienisch, Spanisch, Polnisch, Rumänisch, Niederländisch, Portugiesisch, Türkisch und Ukrainisch"
   statement:
     title: "Deine Songs verlassen nie dein Handy."
     text: "Du brauchst kein Konto. Zum Nachschlagen schickt die App Angaben wie Titel, Künstler, Album und Länge an LRCLIB und MusicBrainz, aber nie den Song. Nur wenn du einen AcoustID-Schlüssel verbindest, geht auch ein Fingerabdruck des Songs hinaus."
@@ -125,7 +127,7 @@ gallery:
   - src: song.png
     alt: "Songseite von „Swansong“ von Josh Woodward: das Cover mit einem Seilknoten, „11 of 11 · meets the bar“, die Erkennung über MusicBrainz und die synchronisierten Lyrics"
   - src: settings.png
-    alt: "Die Einstellungen unter „Your bar“: Schalter für Titel, Künstler, Album, Jahr, Tracknummer, Cover, Subgenre, Stimmung, BPM, synchronisierte Lyrics und Qualität"
+    alt: "Die Einstellungen als Kacheln: oben „Your bar“ mit allen 11 Punkten, darunter Cover, Lyrics, Work, Leave out sowie Genre und Stimmung, jede mit einem Bild und einer Zeile zum Stand"
   - src: everything.png
     alt: "Songseite von „This Is Everything“ von Josh Woodward: das Cover in Rot und Orange, „11 of 11 · meets the bar“ und die Erkennung über MusicBrainz"
 ---

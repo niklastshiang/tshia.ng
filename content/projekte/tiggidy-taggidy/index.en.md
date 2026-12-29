@@ -61,11 +61,11 @@ landing:
       - title: "Genre and mood"
         text: "The genre comes from MusicBrainz, or your phone hears it, out of 400 styles. Plus up to three moods."
       - title: "Tags"
-        text: "Title, artist, album, year and track number where they are missing. “(Official Video)” gets thrown out."
+        text: "Title, artist, album, year and track number where they are missing. “(Official Video)” gets thrown out. Album artist and disc number too, if you like."
       - title: "Cover"
         text: "If it is missing or too small, the app looks for a better one. Don’t like it? Swipe to the next."
-      - title: "Tempo"
-        text: "The app measures the BPM and writes it where there is none yet."
+      - title: "Tempo and loudness"
+        text: "The app measures the BPM and writes it where there is none yet. If you like, it measures the loudness too, so your player plays all songs equally loud."
       - title: "Quality"
         text: "Your FLAC used to be an MP3? The app sees it in the spectrum and tells you. It counts damaged places, too."
   steps:
@@ -77,11 +77,11 @@ landing:
         image: list.png
         alt: "The app’s song list with 14 songs, a search field and filters on top"
       - title: "Plug the phone in"
-        text: "On Wi-Fi it starts by itself. No patience? Tap “Synchronise now”."
+        text: "On Wi-Fi it starts by itself. No patience? Tap “Work on songs now”."
         image: lyrics.png
         alt: "A song with its synced lyrics finished: 23 lines, all timed"
       - title: "Listen to music"
-        text: "Everything is in the song itself. Your player shows what it knows of it."
+        text: "Everything is in the song itself. Your player shows what it knows of it. The app shows you what it changed, before and after."
         image: stickybee.png
         alt: "The finished song page of “Stickybee”: cover, recognition through MusicBrainz and synced lyrics"
   results:
@@ -98,15 +98,17 @@ landing:
     title: "What it needs"
     items:
       - label: "Phone"
-        value: "Android 16 or newer, 64-bit ARM; tried on a Pixel 6"
+        value: "Android 16 or newer, 64-bit ARM; tried on a Pixel 6 and a Pixel 9 Pro XL"
       - label: "App"
         value: "44 MB"
       - label: "Models"
-        value: "441 MB for the lyrics, 113 MB for genre and mood; for non-commercial use only"
+        value: "382 MB for the lyrics, 113 MB for genre and mood; for non-commercial use only"
       - label: "Memory"
-        value: "about 2.8 GB while the phone sets times"
+        value: "up to 1.2 GB while the phone sets times; measured on a Pixel 9 Pro XL"
       - label: "Time"
-        value: "usually seconds a song; 7 to 14 minutes on a Pixel 6 when the phone sets the times itself"
+        value: "usually seconds a song; about 5 minutes when the phone sets the times itself"
+      - label: "Languages"
+        value: "English, German, French, Italian, Spanish, Polish, Romanian, Dutch, Portuguese, Turkish and Ukrainian"
   statement:
     title: "Your songs never leave your phone."
     text: "You need no account. To look a song up, the app sends details such as title, artist, album and length to LRCLIB and MusicBrainz, but never the song. Only if you connect an AcoustID key does a fingerprint of the song go out, too."
@@ -125,8 +127,8 @@ gallery:
   - src: song.png
     alt: "Song page of “Swansong” by Josh Woodward: the cover with a rope knot, “11 of 11 · meets the bar”, the recognition through MusicBrainz and the synced lyrics"
   - src: settings.png
-    alt: "The settings under “Your bar”: switches for title, artist, album, year, track number, cover, subgenre, mood, BPM, synced lyrics and quality"
+    alt: "The settings as tiles: “Your bar” with all 11 items at the top, below it Cover, Lyrics, Work, Leave out, and Genre and mood, each with a picture and a line that says how it is set"
   - src: everything.png
     alt: "Song page of “This Is Everything” by Josh Woodward: the cover in red and orange, “11 of 11 · meets the bar” and the recognition through MusicBrainz"
-source_hash: "5348ca8ae92a3d76bc8e79f3b39b9f76be34fec20a958d046eeae63872fd7f87"
+source_hash: "82fedc090a69b77a04ee3521a063e0469f63d9930e857fefd10981a6dc918a53"
 ---
