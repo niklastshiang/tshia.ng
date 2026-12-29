@@ -219,11 +219,16 @@ Dieselben Container-Versionen wie in tshia.ng.
 
 ## Releases und Pflege
 
-- Versionen wie bei Stickler: Jedes Release zählt eins hoch und heißt
-  „Release N“ (Niklas, 2026-12-01). Die Tags lauten `vN.0.0` (`v1.0.0`,
-  `v2.0.0`, …), weil Hugo-Module nur Versionen mit drei Zahlen annehmen; ein
-  Tag `v2` würde ignoriert. themes.gohugo.io liest Metadaten und Bilder aus
-  dem neuesten Release.
+- Versionen wie bei Stickler: `<major>.<minor>`, das Release heißt
+  „Release <major>.<minor>“ (Niklas, 2026-12-29; davor ganze Zahlen). Ein
+  Major-Release ist eines mit einem Aufhänger, der eine Ankündigung wert ist,
+  ein Minor-Release alles zwischen zwei davon; was es wird, sagt Niklas, wenn
+  der Aufhänger feststeht. Kein SemVer: Die Nummer verspricht nichts zur
+  Kompatibilität, und die Zählung läuft weiter. Die Tags lauten
+  `v<major>.<minor>.0`, weil Hugo-Module nur Versionen mit drei Zahlen
+  annehmen; ein Tag `v2`
+  würde ignoriert. themes.gohugo.io liest Metadaten und Bilder aus dem neuesten
+  Release.
 - Was eine Seite beim Update ändern muss, steht in den Release-Notes und im
   `CHANGELOG.md`.
 - themes.gohugo.io entfernt Themes ohne Update in 18 Monaten. Dependabot
